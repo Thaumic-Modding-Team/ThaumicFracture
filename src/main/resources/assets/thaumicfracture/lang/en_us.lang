@@ -1,1 +1,11 @@
 itemGroup.ThaumicFractureTab=Thaumic Fracture
+
+# ORES - VANILLA
+tile.thaumicfracture:void_ore_coal.name=Void Coal Ore
+tile.thaumicfracture:void_ore_diamond.name=Void Diamond Ore
+tile.thaumicfracture:void_ore_emerald.name=Void Emerald Ore
+tile.thaumicfracture:void_ore_gold.name=Void Gold Ore
+tile.thaumicfracture:void_ore_iron.name=Void Iron Ore
+tile.thaumicfracture:void_ore_lapis_lazuli.name=Void Lapis Lazuli Ore
+tile.thaumicfracture:void_ore_quartz.name=Void Quartz Ore
+tile.thaumicfracture:void_ore_redstone.name=Void Redstone Ore
