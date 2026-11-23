@@ -9,3 +9,7 @@ tile.thaumicfracture:void_ore_iron.name=Void Iron Ore
 tile.thaumicfracture:void_ore_lapis_lazuli.name=Void Lapis Lazuli Ore
 tile.thaumicfracture:void_ore_quartz.name=Void Quartz Ore
 tile.thaumicfracture:void_ore_redstone.name=Void Redstone Ore
+
+# ORES - THAUMCRAFT
+tile.thaumicfracture:void_ore_amber.name=Void Amber Bearing Stone
+tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore

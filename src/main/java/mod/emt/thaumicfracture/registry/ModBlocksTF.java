@@ -4,6 +4,7 @@ import mod.emt.thaumicfracture.blocks.BlockMaterialCopy;
 import mod.emt.thaumicfracture.blocks.BlockVoidRedstone;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import thaumcraft.api.blocks.BlocksTC;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,8 @@ public class ModBlocksTF {
         addVoidOre("quartz", Blocks.QUARTZ_ORE, 0);
         addVoidOre("diamond", Blocks.DIAMOND_ORE, 0);
         addVoidOre("emerald", Blocks.EMERALD_ORE, 0);
+        addVoidOre("amber", BlocksTC.oreAmber, 0);
+        addVoidOre("cinnabar", BlocksTC.oreCinnabar, 0);
     }
 
     public static void addVoidOre(BlockMaterialCopy block) {
