@@ -1,0 +1,34 @@
+package mod.emt.thaumicfracture.registry;
+
+import mod.emt.thaumicfracture.blocks.BlockMaterialCopy;
+import mod.emt.thaumicfracture.blocks.BlockVoidRedstone;
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ModBlocksTF {
+    public static final List<Block> MOD_BLOCKS = new ArrayList<>();
+    public static final List<BlockMaterialCopy> ORE_BLOCKS = new ArrayList<>();
+
+    public static void initBlocks() {
+        addVoidOre("coal", Blocks.COAL_ORE, 0);
+        addVoidOre("iron", Blocks.IRON_ORE, 0);
+        addVoidOre("gold", Blocks.GOLD_ORE, 0);
+        addVoidOre("lapis_lazuli", Blocks.LAPIS_ORE, 0);
+        addVoidOre(new BlockVoidRedstone());
+        addVoidOre("quartz", Blocks.QUARTZ_ORE, 0);
+        addVoidOre("diamond", Blocks.DIAMOND_ORE, 0);
+    }
+
+    public static void addVoidOre(BlockMaterialCopy block) {
+        MOD_BLOCKS.add(block);
+        //TODO: Need to figure out what information is needed for the ore blocks so it can be stored here.
+        ORE_BLOCKS.add(block);
+    }
+
+    public static void addVoidOre(String type, Block toCopy, int metaToCopy) {
+        addVoidOre(new BlockMaterialCopy("void_ore_" + type, toCopy, metaToCopy));
+    }
+}

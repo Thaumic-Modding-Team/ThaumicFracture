@@ -1,0 +1,84 @@
+package mod.emt.thaumicfracture.registry;
+
+import com.invadermonky.thaumicapi.utils.libs.ModIds;
+import mod.emt.thaumicfracture.ThaumicFracture;
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.world.biome.Biome;
+import net.minecraftforge.client.event.ModelRegistryEvent;
+import net.minecraftforge.client.model.ModelLoader;
+import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.registries.IForgeRegistry;
+
+import java.util.Objects;
+
+@Mod.EventBusSubscriber(modid = ThaumicFracture.MOD_ID)
+public class RegistrarTF {
+    private static int entityID = 0;
+
+    @SubscribeEvent
+    public static void registerBiomes(RegistryEvent.Register<Biome> event) {
+        // TODO: Configurable dimension?
+        if (ModIds.thaumic_augmentation.isLoaded) {
+            registerBiome(ModBiomesTF.WAYS_BETWEEN, "ways_between", BiomeDictionary.Type.COLD, BiomeDictionary.Type.SPARSE, BiomeDictionary.Type.SPOOKY, BiomeDictionary.Type.VOID);
+        }
+    }
+
+    @SubscribeEvent
+    public static void registerBlocks(RegistryEvent.Register<Block> event) {
+        IForgeRegistry<Block> registry = event.getRegistry();
+        ModBlocksTF.initBlocks();
+        ModBlocksTF.MOD_BLOCKS.forEach(registry::register);
+    }
+
+    @SubscribeEvent
+    public static void registerItems(RegistryEvent.Register<Item> event) {
+        IForgeRegistry<Item> registry = event.getRegistry();
+        ModItemsTF.initItems();
+        ModBlocksTF.MOD_BLOCKS.forEach(block -> registry.register(new ItemBlock(block)
+                        .setRegistryName(Objects.requireNonNull(block.getRegistryName()))
+                        .setTranslationKey(block.getTranslationKey())
+                        .setCreativeTab(block.getCreativeTab())
+        ));
+        ModItemsTF.MOD_ITEMS.forEach(registry::register);
+    }
+
+    @SideOnly(Side.CLIENT)
+    @SubscribeEvent
+    public static void registerModels(ModelRegistryEvent event) {
+        ModBlocksTF.MOD_BLOCKS.forEach(block -> {
+            ModelResourceLocation loc = new ModelResourceLocation(Objects.requireNonNull(block.getRegistryName()), "inventory");
+            ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0, loc);
+        });
+        ModItemsTF.MOD_ITEMS.forEach(item -> {
+            ModelResourceLocation loc = new ModelResourceLocation(Objects.requireNonNull(item.getRegistryName()), "inventory");
+            ModelLoader.setCustomModelResourceLocation(item, 0, loc);
+        });
+    }
+
+    /*@SubscribeEvent
+    public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
+        ModRecipesTF.initRecipes(event);
+    }*/
+
+    /*@SubscribeEvent
+    public static void onSoundEventRegistry(RegistryEvent.Register<SoundEvent> event) {
+        for (ModSoundsTF soundEvents : ModSoundsTF.values()) {
+            event.getRegistry().register(soundEvents.getSoundEvent());
+        }
+    }*/
+
+    private static void registerBiome(Biome biome, String name, BiomeDictionary.Type... types) {
+        biome.setRegistryName(name);
+        ForgeRegistries.BIOMES.register(biome);
+        BiomeDictionary.addTypes(biome, types);
+    }
+}

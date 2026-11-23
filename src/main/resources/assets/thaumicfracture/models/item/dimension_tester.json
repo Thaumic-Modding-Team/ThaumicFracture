@@ -1,0 +1,6 @@
+{
+  "parent": "Item/generated",
+  "textures": {
+    "layer0": "thaumicfracture:items/dimension_tester"
+  }
+}
