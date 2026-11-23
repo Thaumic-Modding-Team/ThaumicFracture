@@ -1,0 +1,36 @@
+- Applied Energistics 2
+  - Certus Quartz
+  - Charged Certus Quartz
+- Ars Magica 2: Rekindled
+  - Blue Topaz
+  - Chimerite
+  - Moonstone
+  - Sunstone
+  - Vinteum
+- Common
+  - Copper
+  - Aluminum
+  - Lead
+  - Nickel
+  - Platinum
+  - Silver
+  - Tin
+- Electroblob's Wizardry
+  - Crystal
+- Mekanism
+  - Osmium
+- Thaumcraft
+  - Strange Crystals (will spawn everywhere but a bit more uncommonly)
+  - Vis Crystals (all 6 colors and Vitium will spawn everywhere)
+  
+---
+
+- Maybe (need to see what mods rely on these)
+  - Cheese (might be a funny addition if you also have Galacticraft installed)
+  - Extreme Reactors Ores
+  - Galacticraft Ores
+  - Iridium
+  - Railcraft Ores
+  - RFTools Ores
+  - Tech Reborn Ores
+  - Uranium (used by IC2, Immersive Engineering, and NuclearCraft)
