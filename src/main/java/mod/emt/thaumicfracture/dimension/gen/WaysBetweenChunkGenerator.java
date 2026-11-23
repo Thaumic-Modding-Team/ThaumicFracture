@@ -1,6 +1,7 @@
 package mod.emt.thaumicfracture.dimension.gen;
 
 import mod.emt.thaumicfracture.dimension.world.MapGenVoidCaves;
+import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
@@ -18,6 +19,7 @@ import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType.StoneTyp
 import javax.annotation.Nullable;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class WaysBetweenChunkGenerator implements IChunkGenerator {
     private final World world;
@@ -45,7 +47,11 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
             }
         }
 
+        // Carve out caves
         CAVES.generate(world, chunkX, chunkZ, primer);
+
+        // Generate ore veins
+        generateOres(primer, chunkX, chunkZ);
 
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
@@ -64,6 +70,12 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
 
         chunk.generateSkylightMap();
         return chunk;
+    }
+
+    // TODO: Very early stage, should be made easier to control and add new ore veins
+    private void generateOres(ChunkPrimer primer, int chunkX, int chunkZ) {
+        Random random = new Random(world.getSeed() + chunkX * 341873128712L + chunkZ * 132897987541L);
+        OreVeinGenerator.generate(primer, chunkX, chunkZ, random, Blocks.DIAMOND_ORE.getDefaultState(), CAVE_STONE, 500, 5, 100);
     }
 
     @Override
