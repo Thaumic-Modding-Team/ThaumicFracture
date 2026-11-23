@@ -20,6 +20,7 @@ public class ModBlocksTF {
         addVoidOre(new BlockVoidRedstone());
         addVoidOre("quartz", Blocks.QUARTZ_ORE, 0);
         addVoidOre("diamond", Blocks.DIAMOND_ORE, 0);
+        addVoidOre("emerald", Blocks.EMERALD_ORE, 0);
     }
 
     public static void addVoidOre(BlockMaterialCopy block) {

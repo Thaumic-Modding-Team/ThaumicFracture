@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+// TODO: Should also have support for ores that drop experience (coal, diamond, emerald, lapis, etc)
 public class BlockMaterialCopy extends Block implements IOreDictProvider {
     private IBlockState cachedState;
     private final Block toCopyBlock;
