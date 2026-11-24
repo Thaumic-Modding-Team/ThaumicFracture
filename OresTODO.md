@@ -4,8 +4,6 @@
 - Ars Magica 2: Rekindled
   - Blue Topaz
   - Chimerite
-  - Moonstone
-  - Sunstone
   - Vinteum
 - Common
   - Copper
