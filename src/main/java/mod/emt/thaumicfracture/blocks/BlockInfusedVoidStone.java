@@ -26,7 +26,7 @@ public class BlockInfusedVoidStone extends AbstractBlockBase {
     public BlockInfusedVoidStone(Aspect aspect, @Nullable ShardType shardType) {
         super("infused_void_stone_" + aspect.getTag(), Material.ROCK, MapColor.STONE);
         this.setLightLevel(0.2f);
-        this.setHarvestLevel("pickaxe", 2);
+        this.setHarvestLevel("pickaxe", 1);
         this.aspect = aspect;
         this.shardType = shardType;
     }
