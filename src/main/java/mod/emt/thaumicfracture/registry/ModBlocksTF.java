@@ -1,10 +1,13 @@
 package mod.emt.thaumicfracture.registry;
 
+import mod.emt.thaumicfracture.blocks.BlockInfusedVoidStone;
 import mod.emt.thaumicfracture.blocks.BlockMaterialCopy;
 import mod.emt.thaumicfracture.blocks.BlockVoidRedstone;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.blocks.BlocksTC;
+import thaumcraft.common.blocks.world.ore.ShardType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,8 +15,13 @@ import java.util.List;
 public class ModBlocksTF {
     public static final List<Block> MOD_BLOCKS = new ArrayList<>();
     public static final List<BlockMaterialCopy> ORE_BLOCKS = new ArrayList<>();
+    public static final List<BlockInfusedVoidStone> INFUSED_STONE = new ArrayList<>();
 
     public static void initBlocks() {
+        for(ShardType shardType : ShardType.values()) {
+            addInfusedVoidStone(shardType);
+        }
+
         addVoidOre("coal", Blocks.COAL_ORE, 0);
         addVoidOre("iron", Blocks.IRON_ORE, 0);
         addVoidOre("gold", Blocks.GOLD_ORE, 0);
@@ -24,6 +32,20 @@ public class ModBlocksTF {
         addVoidOre("emerald", Blocks.EMERALD_ORE, 0);
         addVoidOre("amber", BlocksTC.oreAmber, 0);
         addVoidOre("cinnabar", BlocksTC.oreCinnabar, 0);
+    }
+
+    public static void addInfusedVoidStone(Aspect aspect, ShardType shardType) {
+        BlockInfusedVoidStone block = new BlockInfusedVoidStone(aspect, shardType);
+        MOD_BLOCKS.add(block);
+        INFUSED_STONE.add(block);
+    }
+
+    public static void addInfusedVoidStone(ShardType shardType) {
+        addInfusedVoidStone(shardType.getAspect(), shardType);
+    }
+
+    public static void addInfusedVoidStone(Aspect aspect) {
+        addInfusedVoidStone(aspect, null);
     }
 
     public static void addVoidOre(BlockMaterialCopy block) {

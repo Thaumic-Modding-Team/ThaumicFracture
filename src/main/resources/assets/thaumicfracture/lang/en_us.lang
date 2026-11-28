@@ -10,6 +10,25 @@ tile.thaumicfracture:void_ore_lapis_lazuli.name=Void Lapis Lazuli Ore
 tile.thaumicfracture:void_ore_quartz.name=Void Quartz Ore
 tile.thaumicfracture:void_ore_redstone.name=Void Redstone Ore
 
+# ORES - THAUMIC FRACTURE
+tile.thaumicfracture:infused_void_stone_aer.name=Aer Infused Void Stone
+tile.thaumicfracture:infused_void_stone_ignis.name=Ignis Infused Void Stone
+tile.thaumicfracture:infused_void_stone_aqua.name=Aqua Infused Void Stone
+tile.thaumicfracture:infused_void_stone_terra.name=Terra Infused Void Stone
+tile.thaumicfracture:infused_void_stone_ordo.name=Ordo Infused Void Stone
+tile.thaumicfracture:infused_void_stone_perditio.name=Perditio Infused Void Stone
+tile.thaumicfracture:infused_void_stone_vitium.name=Vitium Infused Void Stone
+
 # ORES - THAUMCRAFT
 tile.thaumicfracture:void_ore_amber.name=Void Amber Bearing Stone
 tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore
+
+# ORES - COMMON MODDED
+tile.thaumicfracture:void_ore_aluminum.name=Void Aluminum Ore
+tile.thaumicfracture:void_ore_copper.name=Void Copper Ore
+tile.thaumicfracture:void_ore_lead.name=Void Lead Ore
+tile.thaumicfracture:void_ore_nickel.name=Void Nickel Ore
+tile.thaumicfracture:void_ore_platinum.name=Void Platinum Ore
+tile.thaumicfracture:void_ore_silver.name=Void Silver Ore
+tile.thaumicfracture:void_ore_tin.name=Void Tin Ore
+tile.thaumicfracture:void_ore_uranium.name=Void Uranium Ore

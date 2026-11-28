@@ -23,15 +23,16 @@ public class BlockInfusedVoidStone extends AbstractBlockBase {
     private final Aspect aspect;
     private final ShardType shardType;
 
-    public BlockInfusedVoidStone(@Nullable ShardType shardType, Aspect aspect) {
+    public BlockInfusedVoidStone(Aspect aspect, @Nullable ShardType shardType) {
         super("infused_void_stone_" + aspect.getTag(), Material.ROCK, MapColor.STONE);
         this.setLightLevel(0.2f);
+        this.setHarvestLevel("pickaxe", 2);
         this.aspect = aspect;
         this.shardType = shardType;
     }
 
     public BlockInfusedVoidStone(Aspect aspect) {
-        this(null, aspect);
+        this(aspect, null);
     }
 
     public Aspect getAspect() {
@@ -79,7 +80,7 @@ public class BlockInfusedVoidStone extends AbstractBlockBase {
     @SideOnly(Side.CLIENT)
     @Override
     public int getPackedLightmapCoords(@NotNull IBlockState state, @NotNull IBlockAccess source, @NotNull BlockPos pos) {
-        //TODO: Custom light based on aspect?
+        //TODO: Custom lightmap based on aspect?
         return super.getPackedLightmapCoords(state, source, pos);
     }
 }

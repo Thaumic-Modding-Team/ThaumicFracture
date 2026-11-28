@@ -1,6 +1,5 @@
 package mod.emt.thaumicfracture.blocks;
 
-import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.api.item.IOreDictProvider;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -20,7 +19,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
 
 // TODO: Should also have support for ores that drop experience (coal, diamond, emerald, lapis, etc)
@@ -73,6 +71,12 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         } catch (Exception ignored) {
             return super.getExplosionResistance(world, pos, exploder, explosion);
         }
+    }
+
+    @Override
+    public int getHarvestLevel(@NotNull IBlockState state) {
+        IBlockState copied = this.getCopiedState();
+        return copied.getBlock().getHarvestLevel(copied);
     }
 
     @Override
