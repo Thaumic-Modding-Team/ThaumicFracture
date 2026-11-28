@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.items;
 
+import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.dimension.TeleporterWaysBetween;
 import mod.emt.thaumicfracture.items.base.ItemBase;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
@@ -26,7 +27,7 @@ public class ItemDimensionTester extends ItemBase {
         ItemStack stack = player.getHeldItem(hand);
 
         if (!world.isRemote && player instanceof EntityPlayerMP) {
-            int targetDimension = player.isSneaking() ? 0 : ModDimensionsTF.WAYS_BETWEEN_ID;
+            int targetDimension = player.isSneaking() ? 0 : ConfigHandlerTF.theWaysBetween.dimensionId;
 
             if (player.dimension != targetDimension) {
                 DimensionManager.initDimension(targetDimension);
