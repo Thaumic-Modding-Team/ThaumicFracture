@@ -1,13 +1,14 @@
 package mod.emt.thaumicfracture.dimension.world;
 
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.world.World;
 import net.minecraft.world.chunk.ChunkPrimer;
 
 import java.util.Random;
 
 // TODO: Very early stage, should be made easier to control and add new ore veins
 public class OreVeinGenerator {
-    public static void generate(ChunkPrimer primer, int chunkX, int chunkZ, Random random, IBlockState target, IBlockState replace, int veinSize, int minY, int maxY) {
+    public static void generate(World world, ChunkPrimer primer, int chunkX, int chunkZ, Random random, IBlockState target, IBlockState replace, int veinSize, int minY, int maxY) {
         int centerX = random.nextInt(16);
         int centerY = minY + random.nextInt(maxY - minY + 1);
         int centerZ = random.nextInt(16);
@@ -37,7 +38,7 @@ public class OreVeinGenerator {
                     int py = centerY + y;
                     int pz = centerZ + z;
 
-                    if (py <= 0 || py >= 255) {
+                    if (py <= 0 || py >= world.getHeight() - 1) {
                         continue;
                     }
 

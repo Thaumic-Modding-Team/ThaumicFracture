@@ -39,11 +39,11 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
             for (int z = 0; z < 16; z++) {
                 primer.setBlockState(x, 0, z, BEDROCK);
 
-                for (int y = 1; y < 255; y++) {
+                for (int y = 1; y < this.world.getHeight() - 1; y++) {
                     primer.setBlockState(x, y, z, CAVE_STONE);
                 }
 
-                primer.setBlockState(x, 255, z, BEDROCK);
+                primer.setBlockState(x, this.world.getHeight() - 1, z, BEDROCK);
             }
         }
 
@@ -56,7 +56,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
                 primer.setBlockState(x, 0, z, BEDROCK);
-                primer.setBlockState(x, 255, z, BEDROCK);
+                primer.setBlockState(x, this.world.getHeight() - 1, z, BEDROCK);
             }
         }
 
@@ -75,7 +75,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
     // TODO: Very early stage, should be made easier to control and add new ore veins
     private void generateOres(ChunkPrimer primer, int chunkX, int chunkZ) {
         Random random = new Random(world.getSeed() + chunkX * 341873128712L + chunkZ * 132897987541L);
-        OreVeinGenerator.generate(primer, chunkX, chunkZ, random, Blocks.DIAMOND_ORE.getDefaultState(), CAVE_STONE, 500, 5, 100);
+        OreVeinGenerator.generate(this.world, primer, chunkX, chunkZ, random, Blocks.DIAMOND_ORE.getDefaultState(), CAVE_STONE, 500, 5, 100);
     }
 
     @Override
