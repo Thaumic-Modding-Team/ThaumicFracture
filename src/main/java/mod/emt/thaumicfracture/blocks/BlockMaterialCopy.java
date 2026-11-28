@@ -24,20 +24,14 @@ import java.util.Objects;
 import java.util.Random;
 
 // TODO: Should also have support for ores that drop experience (coal, diamond, emerald, lapis, etc)
-public class BlockMaterialCopy extends Block implements IOreDictProvider {
+public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProvider {
     private IBlockState cachedState;
     private final Block toCopyBlock;
     private final int toCopyMeta;
     private String[] oreDicts;
 
     public BlockMaterialCopy(String unlocName, Block toCopyBlock, int toCopyMeta) {
-        super(Material.ROCK);
-        this.setRegistryName(ThaumicFracture.MOD_ID, unlocName);
-        this.setTranslationKey(Objects.requireNonNull(this.getRegistryName()).toString());
-        this.setCreativeTab(ThaumicFracture.tabTF);
-        this.setHardness(3.0f);
-        this.setResistance(5.0f);
-        this.setSoundType(SoundType.STONE);
+        super(unlocName, Material.ROCK);
         this.toCopyBlock = toCopyBlock;
         this.toCopyMeta = toCopyMeta;
         this.oreDicts = null;
