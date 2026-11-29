@@ -26,9 +26,11 @@
 - Mods with common metals
 	- AbyssalCraft
 	- Base Metals
+	- BuildCraft
 	- Bewitchment
 	- Blue Power
 	- Embers
+	- Forestry
 	- Galacticraft
 	- IC2 / IC2 Classic (Uranium acts differently)
 	- Immersive Engineering
