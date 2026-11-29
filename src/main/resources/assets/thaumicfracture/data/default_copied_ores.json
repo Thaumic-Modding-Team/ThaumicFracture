@@ -3,139 +3,182 @@
     "type": "aluminum",
     "modIds": [
       "embers",
+      "galacticraftcore",
       "immersiveengineering",
+      "tconstruct",
       "thermalfoundation"
     ],
     "copiedMaterials": [
-      {
-        "block": "embers:ore_aluminum",
-        "meta": 0
-      },
-      {
-        "block": "immersiveengineering:ore",
-        "meta": 1
-      },
-      {
-        "block": "thermalfoundation:ore",
-        "meta": 4
-      }
+      {"block": "embers:ore_aluminum", "meta": 0},
+      {"block": "galacticraftcore:basic_block_core", "meta": 7},
+      {"block": "immersiveengineering:ore", "meta": 1},
+      {"block": "tconstruct:common_ore", "meta": 2},
+      {"block": "thermalfoundation:ore", "meta": 4}
     ]
   },
   {
     "type": "copper",
     "modIds": [
+      "abyssalcraft",
+      "basemetals",
+      "bluepower",
       "embers",
+      "forestry",
+      "galacticraftcore",
+      "ic2",
       "immersiveengineering",
+      "mekanism",
+      "metallurgy",
+      "mysticalworld",
+      "nuclearcraft",
+      "railcraft",
+      "tconstruct",
+      "techreborn",
       "thermalfoundation"
     ],
     "copiedMaterials": [
-      {
-        "block": "embers:ore_copper",
-        "meta": 0
-      },
-      {
-        "block": "immersiveengineering:ore",
-        "meta": 0
-      },
-      {
-        "block": "thermalfoundation:ore",
-        "meta": 0
-      }
+      {"block": "basemetals:copper_ore", "meta": 0},
+      {"block": "embers:ore_copper", "meta": 0},
+      {"block": "forestry:resources", "meta": 1},
+      {"block": "galacticraftcore:basic_block_core", "meta": 5},
+      {"block": "ic2:resource", "meta": 1},
+      {"block": "immersiveengineering:ore", "meta": 0},
+      {"block": "mekanism:oreblock", "meta": 1},
+      {"block": "nuclearcraft:ore", "meta": 0},
+      {"block": "railcraft:ore_metal", "meta": 0},
+      {"block": "tconstruct:common_ore", "meta": 0},
+      {"block": "techreborn:ore", "meta": 2},
+      {"block": "thermalfoundation:ore", "meta": 0},
+      {"block": "abyssalcraft:abycopore", "meta": 0},
+      {"block": "bluepower:copper_ore", "meta": 0},
+      {"block": "metallurgy:copper_ore", "meta": 0},
+      {"block": "mysticalworld:copper_ore", "meta": 0}
     ]
   },
   {
     "type": "lead",
     "modIds": [
+      "basemetals",
       "embers",
+      "ic2",
       "immersiveengineering",
+      "mekanism",
+      "nuclearcraft",
+      "railcraft",
+      "techreborn",
       "thermalfoundation"
     ],
     "copiedMaterials": [
-      {
-        "block": "embers:ore_lead",
-        "meta": 0
-      },
-      {
-        "block": "immersiveengineering:ore",
-        "meta": 2
-      },
-      {
-        "block": "thermalfoundation:ore",
-        "meta": 3
-      }
+      {"block": "basemetals:lead_ore", "meta": 0},
+      {"block": "embers:ore_lead", "meta": 0},
+      {"block": "ic2:resource", "meta": 2},
+      {"block": "immersiveengineering:ore", "meta": 2},
+      {"block": "mekanism:oreblock", "meta": 4},
+      {"block": "nuclearcraft:ore", "meta": 2},
+      {"block": "railcraft:ore_metal", "meta": 2},
+      {"block": "techreborn:ore", "meta": 12},
+      {"block": "thermalfoundation:ore", "meta": 3}
     ]
   },
   {
     "type": "nickel",
     "modIds": [
+      "basemetals",
       "embers",
       "immersiveengineering",
+      "railcraft",
       "thermalfoundation"
     ],
     "copiedMaterials": [
-      {
-        "block": "embers:ore_nickel",
-        "meta": 0
-      },
-      {
-        "block": "immersiveengineering:ore",
-        "meta": 4
-      },
-      {
-        "block": "thermalfoundation:ore",
-        "meta": 5
-      }
+      {"block": "basemetals:nickel_ore", "meta": 0},
+      {"block": "embers:ore_nickel", "meta": 0},
+      {"block": "immersiveengineering:ore", "meta": 4},
+      {"block": "railcraft:ore_metal", "meta": 4},
+      {"block": "thermalfoundation:ore", "meta": 5}
+    ]
+  },
+  {
+    "type": "osmium",
+    "modIds": [
+      "mekanism",
+      "metallurgy"
+    ],
+    "copiedMaterials": [
+      {"block": "mekanism:oreblock", "meta": 0},
+      {"block": "metallurgy:osmium_ore", "meta": 0}
     ]
   },
   {
     "type": "platinum",
     "modIds": [
+      "basemetals",
+      "metallurgy",
       "thermalfoundation"
     ],
     "copiedMaterials": [
-      {
-        "block": "thermalfoundation:ore",
-        "meta": 8
-      }
+      {"block": "basemetals:platinum_ore", "meta": 0},
+      {"block": "metallurgy:platinum_ore", "meta": 0},
+      {"block": "thermalfoundation:ore", "meta": 6}
     ]
   },
   {
     "type": "silver",
     "modIds": [
+      "basemetals",
+      "bewitchment",
+      "bluepower",
       "embers",
       "immersiveengineering",
+      "metallurgy",
+      "mysticalworld",
+      "railcraft",
+      "techreborn",
       "thermalfoundation"
     ],
     "copiedMaterials": [
-      {
-        "block": "embers:ore_silver",
-        "meta": 0
-      },
-      {
-        "block": "immersiveengineering:ore",
-        "meta": 3
-      },
-      {
-        "block": "thermalfoundation:ore",
-        "meta": 2
-      }
+      {"block": "basemetals:silver_ore", "meta": 0},
+      {"block": "embers:ore_silver", "meta": 0},
+      {"block": "immersiveengineering:ore", "meta": 3},
+      {"block": "railcraft:ore_metal", "meta": 3},
+      {"block": "techreborn:ore", "meta": 13},
+      {"block": "thermalfoundation:ore", "meta": 2},
+      {"block": "bewitchment:silver_ore", "meta": 0},
+      {"block": "bluepower:silver_ore", "meta": 0},
+      {"block": "metallurgy:silver_ore", "meta": 0},
+      {"block": "mysticalworld:silver_ore", "meta": 0}
     ]
   },
   {
     "type": "tin",
     "modIds": [
+      "abyssalcraft",
+      "basemetals",
       "embers",
+      "forestry",
+      "galacticraftcore",
+      "ic2",
+      "mekanism",
+      "metallurgy",
+      "nuclearcraft",
+      "railcraft",
+      "tconstruct",
+      "techreborn",
       "thermalfoundation"
     ],
     "copiedMaterials": [
-      {
-        "block": "embers:ore_tin",
-        "meta": 0
-      },
-      {
-        "block": "thermalfoundation:ore",
-        "meta": 1
-      }
+      {"block": "basemetals:tin_ore", "meta": 0},
+      {"block": "embers:ore_tin", "meta": 0},
+      {"block": "forestry:resources", "meta": 2},
+      {"block": "galacticraftcore:basic_block_core", "meta": 6},
+      {"block": "ic2:resource", "meta": 3},
+      {"block": "mekanism:oreblock", "meta": 2},
+      {"block": "metallurgy:tin_ore", "meta": 0},
+      {"block": "railcraft:ore_metal", "meta": 1},
+      {"block": "tconstruct:common_ore", "meta": 1},
+      {"block": "techreborn:ore2", "meta": 1},
+      {"block": "thermalfoundation:ore", "meta": 1},
+      {"block": "abyssalcraft:abytinore", "meta": 0},
+      {"block": "nuclearcraft:ore", "meta": 1}
     ]
   },
   {
@@ -148,6 +191,21 @@
         "block": "immersiveengineering:ore",
         "meta": 5
       }
+    ]
+  },
+  {
+    "type": "zinc",
+    "modIds": [
+      "basemetals",
+      "bluepower",
+      "metallurgy",
+      "railcraft"
+    ],
+    "copiedMaterials": [
+      {"block": "basemetals:zinc_ore", "meta": 0},
+      {"block": "bluepower:zinc_ore", "meta": 0},
+      {"block": "metallurgy:zinc_ore", "meta": 0},
+      {"block": "railcraft:ore_metal", "meta": 5}
     ]
   }
 ]
