@@ -23,6 +23,24 @@
   
 ---
 
+- Mods with common metals
+	- AbyssalCraft
+	- Base Metals
+	- Bewitchment
+	- Blue Power
+	- Embers
+	- Galacticraft
+	- IC2 / IC2 Classic (Uranium acts differently)
+	- Immersive Engineering
+	- Mekanism
+	- Metallurgy 4: Reforged
+	- Mystical World
+	- NuclearCraft (Uranium acts differently?)
+	- Railcraft
+	- Tech Reborn
+	- Thermal Foundation
+	- Tinkers' Antique (will be removed soon but they can still be listed for now)
+
 - Maybe (need to see what mods rely on these)
   - Cheese (might be a funny addition if you also have Galacticraft installed)
   - Extreme Reactors Ores
