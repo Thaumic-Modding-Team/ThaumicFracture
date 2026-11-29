@@ -3,6 +3,8 @@ package mod.emt.thaumicfracture.registry;
 import mod.emt.thaumicfracture.blocks.BlockInfusedVoidStone;
 import mod.emt.thaumicfracture.blocks.BlockMaterialCopy;
 import mod.emt.thaumicfracture.blocks.BlockVoidRedstone;
+import mod.emt.thaumicfracture.config.ConfigParser;
+import mod.emt.thaumicfracture.utils.misc.MaterialCopyWrapper;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import thaumcraft.api.aspects.Aspect;
@@ -32,6 +34,12 @@ public class ModBlocksTF {
         addVoidOre("emerald", Blocks.EMERALD_ORE, 0);
         addVoidOre("amber", BlocksTC.oreAmber, 0);
         addVoidOre("cinnabar", BlocksTC.oreCinnabar, 0);
+
+        for(MaterialCopyWrapper wrapper : ConfigParser.loadCopiedOreConfig()) {
+            if(wrapper.shouldLoad(true)) {
+                addVoidOre(wrapper.getTypeString(), wrapper.getCopiedBlock(), wrapper.getCopiedMeta());
+            }
+        }
     }
 
     public static void addInfusedVoidStone(Aspect aspect, ShardType shardType) {

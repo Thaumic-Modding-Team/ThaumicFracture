@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.dimension.gen;
 
 import mod.emt.thaumicfracture.dimension.world.MapGenVoidCaves;
 import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
+import mod.emt.thaumicfracture.utils.misc.OreGenObjectWrapper;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
@@ -74,6 +75,9 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
 
     // TODO: Very early stage, should be made easier to control and add new ore veins
     private void generateOres(ChunkPrimer primer, int chunkX, int chunkZ) {
+
+        List<OreGenObjectWrapper> wrappers = OreVeinGenerator.getOreGenSettings();
+
         //TODO: Ore generation should fire the TerrainGen.generateOre() event
         Random random = new Random(world.getSeed() + chunkX * 341873128712L + chunkZ * 132897987541L);
         OreVeinGenerator.generate(this.world, primer, chunkX, chunkZ, random, Blocks.DIAMOND_ORE.getDefaultState(), CAVE_STONE, 500, 5, 100);

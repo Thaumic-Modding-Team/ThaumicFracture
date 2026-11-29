@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.utils.misc;
 
+import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.config.objects.OreGenObject;
 import mod.emt.thaumicfracture.config.objects.WeightedOreObject;
 import net.minecraft.block.state.IBlockState;
@@ -21,6 +22,17 @@ public class OreGenObjectWrapper {
         this.totalWeight = -1;
     }
 
+    public boolean isInvalid() {
+        if(this.getAllOres().isEmpty()) {
+            ThaumicFracture.LOGGER.info("Skipping ore vein: {}. No valid ores found.", this.jsonObject.name);
+            return true;
+        } else if(this.getTotalWeight() <= 0) {
+            ThaumicFracture.LOGGER.info("Skipping ore vein: {}. Total ore weight is less than 1.", this.jsonObject.name);
+            return true;
+        }
+        return false;
+    }
+
     public List<WeightedOre> getAllOres() {
         if(this.weightedOres == null) {
             this.weightedOres = new ArrayList<>();
@@ -34,15 +46,19 @@ public class OreGenObjectWrapper {
         return this.weightedOres;
     }
 
-    public int getVeinSize(Random rand) {
-        return rand.nextInt(this.getMaxVeinSize() - this.getMinVeinSize()) + this.getMaxVeinSize();
-    }
-
-    public IBlockState getRandomOre(Random rand) {
+    public int getTotalWeight() {
         if(this.totalWeight < 0) {
             this.totalWeight = WeightedRandom.getTotalWeight(this.getAllOres());
         }
-        return WeightedRandom.getRandomItem(rand, this.getAllOres(), this.totalWeight).oreState;
+        return this.totalWeight;
+    }
+
+    public IBlockState getRandomOre(Random rand) {
+        return WeightedRandom.getRandomItem(rand, this.getAllOres(), this.getTotalWeight()).oreState;
+    }
+
+    public int getVeinSize(Random rand) {
+        return rand.nextInt(this.getMaxVeinSize() - this.getMinVeinSize()) + this.getMaxVeinSize();
     }
 
     public int getMinVeinsPerChunk() {

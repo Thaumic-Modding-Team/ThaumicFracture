@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.proxy;
 
 import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.dimension.ambience.WaysBetweenSoundEventHandler;
+import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -22,5 +23,6 @@ public class CommonProxy {
     }
 
     public void postInit() {
+        OreVeinGenerator.loadOreGenSettingsFromConfig();
     }
 }

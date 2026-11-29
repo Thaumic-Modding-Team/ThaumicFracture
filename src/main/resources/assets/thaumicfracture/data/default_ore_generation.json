@@ -1,5 +1,6 @@
 [
   {
+    "name": "large_coal",
     "oreBlocks": [
       {
         "block": "minecraft:coal_ore",

@@ -1,6 +1,14 @@
 package mod.emt.thaumicfracture.config.objects;
 
+import mod.emt.thaumicfracture.ThaumicFracture;
+import net.minecraft.util.math.MathHelper;
+
+import java.util.Arrays;
+
 public class OreGenObject {
+    /** A name for this ore vein. Mostly used for debugging. */
+    public String name;
+
     //Ore Blocks that spawn within this ore vein
     /** A list of blocks that make up this ore vein. */
     public WeightedOreObject[] oreBlocks;
@@ -21,38 +29,61 @@ public class OreGenObject {
     /** The maximum ore vein size. */
     public int maxVeinSize;
 
-    public boolean validateEntry() {
-        boolean failed = false;
-        if(this.minVeins < 0) {
+    public boolean validate() {
+        boolean valid = true;
 
+        if(this.name == null || this.name.isEmpty()) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein. `name` cannot be null or empty.");
+            return false;
         }
-        if(this.maxVeins < 0) {
-
+        if(this.oreBlocks.length == 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `oreBlocks` must have at least one entry.", this.name);
+            valid = false;
+        }
+        if(Arrays.stream(this.oreBlocks).mapToInt(ore -> ore.weight).sum() <= 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. Total `oreBlocks` weight must be greater than 0", this.name);
+            valid = false;
+        }
+        if(this.minVeins < 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `minVeins` must be greater than or equal to 0", this.name);
+            this.minVeins = 0;
+        }
+        if(this.maxVeins <= 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxVeins must be greater than 0", this.name);
+            this.maxVeins = 1;
         }
         if(this.minVeins > this.maxVeins) {
-
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxVeins` must be greater than or equal to `minVeins`", this.name);
+            this.maxVeins = this.minVeins;
         }
-        if(this.veinChance < 0 || this.veinChance > 1.0f) {
-
+        if(this.veinChance <= 0 || this.veinChance > 1.0f) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `veinChance` must be greater than 0 and less than or equal to 1.0", this.name);
+            this.veinChance = MathHelper.clamp(this.veinChance, 0.01f, 1.0f);
         }
-        if(this.minY < 0) {
-
+        if(this.minY <= 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `minY` must be greater than 0", this.name);
+            this.minY = 1;
         }
-        if(this.maxY < 0) {
-
+        if(this.maxY <= 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxY` must be greater than 0", this.name);
+            this.maxY = 1;
         }
         if(this.minY > this.maxY) {
-
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxY` must be greater than or equal to `minY`", this.name);
+            this.maxY = this.minY;
         }
-        if(this.minVeinSize < 0) {
-
+        if(this.minVeinSize <= 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `minVeinSize` must be greater than 0", this.name);
+            this.minVeinSize = 1;
         }
-        if(this.maxVeinSize < 0) {
-
+        if(this.maxVeinSize <= 0) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxVeinSize` must be greater than 0", this.name);
+            this.maxVeinSize = 1;
         }
         if(this.minVeinSize > this.maxVeinSize) {
-
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxVeinSize` must be greater than or equal to `minVeinSize`", this.name);
+            this.maxVeinSize = this.minVeinSize;
         }
-        return !failed;
+        return valid;
     }
 }
