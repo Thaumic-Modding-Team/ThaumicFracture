@@ -1,0 +1,153 @@
+[
+  {
+    "type": "aluminum",
+    "modIds": [
+      "embers",
+      "immersiveengineering",
+      "thermalfoundation"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "embers:ore_aluminum",
+        "meta": 0
+      },
+      {
+        "block": "immersiveengineering:ore",
+        "meta": 1
+      },
+      {
+        "block": "thermalfoundation:ore",
+        "meta": 4
+      }
+    ]
+  },
+  {
+    "type": "copper",
+    "modIds": [
+      "embers",
+      "immersiveengineering",
+      "thermalfoundation"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "embers:ore_copper",
+        "meta": 0
+      },
+      {
+        "block": "immersiveengineering:ore",
+        "meta": 0
+      },
+      {
+        "block": "thermalfoundation:ore",
+        "meta": 0
+      }
+    ]
+  },
+  {
+    "type": "lead",
+    "modIds": [
+      "embers",
+      "immersiveengineering",
+      "thermalfoundation"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "embers:ore_lead",
+        "meta": 0
+      },
+      {
+        "block": "immersiveengineering:ore",
+        "meta": 2
+      },
+      {
+        "block": "thermalfoundation:ore",
+        "meta": 3
+      }
+    ]
+  },
+  {
+    "type": "nickel",
+    "modIds": [
+      "embers",
+      "immersiveengineering",
+      "thermalfoundation"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "embers:ore_nickel",
+        "meta": 0
+      },
+      {
+        "block": "immersiveengineering:ore",
+        "meta": 4
+      },
+      {
+        "block": "thermalfoundation:ore",
+        "meta": 5
+      }
+    ]
+  },
+  {
+    "type": "platinum",
+    "modIds": [
+      "thermalfoundation"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "thermalfoundation:ore",
+        "meta": 8
+      }
+    ]
+  },
+  {
+    "type": "silver",
+    "modIds": [
+      "embers",
+      "immersiveengineering",
+      "thermalfoundation"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "embers:ore_silver",
+        "meta": 0
+      },
+      {
+        "block": "immersiveengineering:ore",
+        "meta": 3
+      },
+      {
+        "block": "thermalfoundation:ore",
+        "meta": 2
+      }
+    ]
+  },
+  {
+    "type": "tin",
+    "modIds": [
+      "embers",
+      "thermalfoundation"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "embers:ore_tin",
+        "meta": 0
+      },
+      {
+        "block": "thermalfoundation:ore",
+        "meta": 1
+      }
+    ]
+  },
+  {
+    "type": "uranium",
+    "modIds": [
+      "immersiveengineering"
+    ],
+    "copiedMaterials": [
+      {
+        "block": "immersiveengineering:ore",
+        "meta": 5
+      }
+    ]
+  }
+]

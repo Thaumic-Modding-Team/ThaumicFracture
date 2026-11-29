@@ -1,0 +1,23 @@
+[
+  {
+    "oreBlocks": [
+      {
+        "block": "minecraft:coal_ore",
+        "meta": 0,
+        "weight": 50
+      },
+      {
+        "block": "minecraft:diamond_ore",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "minVeins": 20,
+    "maxVeins": 30,
+    "veinChance": 1.0,
+    "minY": 0,
+    "maxY": 255,
+    "minVeinSize": 250,
+    "maxVeinSize": 500
+  }
+]

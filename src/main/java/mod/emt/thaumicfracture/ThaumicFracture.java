@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture;
 
+import mod.emt.thaumicfracture.config.ConfigParser;
 import mod.emt.thaumicfracture.proxy.CommonProxy;
 import mod.emt.thaumicfracture.registry.CreativeTabsTF;
 import net.minecraft.creativetab.CreativeTabs;
@@ -41,6 +42,8 @@ public class ThaumicFracture {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         LOGGER.info("Starting " + MOD_NAME);
+        ConfigParser.setConfigDirectory(event.getModConfigurationDirectory());
+        ConfigParser.initConfig();
         proxy.preInit();
         LOGGER.debug("Finished preInit phase.");
     }
