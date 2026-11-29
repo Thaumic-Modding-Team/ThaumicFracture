@@ -63,7 +63,7 @@ public class BlockInfusedVoidStone extends AbstractBlockBase {
         if(!seedDrop.isEmpty()) {
             //Crystal seeds have a 5% chance to drop
             for (int i = 0; i < fortune + 1; i++) {
-                if (rand.nextInt(20) == 0) {
+                if (rand.nextInt(50) == 0) {
                     drops.add(seedDrop);
                     break;
                 }
