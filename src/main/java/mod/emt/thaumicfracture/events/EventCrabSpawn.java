@@ -25,7 +25,7 @@ public class EventCrabSpawn {
             UrnType type = state.getValue(IUrnType.URN_TYPE);
             //Using the maxY for the highest y-level spawning urn
             double maxY = UrnGenerator.getMaxY(UrnType.URN_COMMON);
-            float urnChance = (type.getMeta() * URN_MULTIPLIER);
+            float urnChance = ((type.getMeta() + 1) * URN_MULTIPLIER);
             //Do not account for minY since we want the highest spawn chance closer to the bottom of the dimension
             float depthChance = (float) Math.max(0, (maxY - pos.getY()) / maxY) * DEPTH_MULTIPLIER;
             return urnChance + depthChance;
