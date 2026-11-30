@@ -1,5 +1,13 @@
 itemGroup.ThaumicFractureTab=Thaumic Fracture
 
+# COMMANDS
+command.thaumicfracture:invalid=Usage: /tfrac <reset|reload>
+command.thaumicfracture:reset.copied_ores.success=Loaded default copied ores. Restart game for changes to take effect.
+command.thaumicfracture:reset.invalid=Usage: /tfrac reset <customOres|oreGen>
+command.thaumicfracture:reset.ore_gen.success=Loaded default ore generation configuration settings.
+command.thaumicfracture:reload.invalid=Usage: /tfrac reload <oreGen>
+command.thaumicfracture:reload.ore_gen.success=Reloaded ore generation configuration settings.
+
 # ORES - VANILLA
 tile.thaumicfracture:void_ore_coal.name=Void Coal Ore
 tile.thaumicfracture:void_ore_diamond.name=Void Diamond Ore
