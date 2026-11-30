@@ -1,6 +1,7 @@
 package mod.emt.thaumicfracture.utils.misc;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
+import mod.emt.thaumicfracture.config.objects.BlockObject;
 import mod.emt.thaumicfracture.config.objects.OreGenObject;
 import mod.emt.thaumicfracture.config.objects.WeightedOreObject;
 import net.minecraft.block.state.IBlockState;
@@ -14,11 +15,13 @@ import java.util.Random;
 public class OreGenObjectWrapper {
     private final OreGenObject jsonObject;
     private List<WeightedOre> weightedOres;
+    private List<IBlockState> requiredBlocks;
     private int totalWeight;
 
     public OreGenObjectWrapper(OreGenObject object) {
         this.jsonObject = object;
         this.weightedOres = null;
+        this.requiredBlocks = null;
         this.totalWeight = -1;
     }
 
@@ -29,8 +32,17 @@ public class OreGenObjectWrapper {
         } else if(this.getTotalWeight() <= 0) {
             ThaumicFracture.LOGGER.info("Skipping ore vein: {}. Total ore weight is less than 1.", this.jsonObject.name);
             return true;
+        } else {
+            List<IBlockState> blocks = this.getRequiredBlocks();
+            for (int i = 0; i < blocks.size(); i++) {
+                IBlockState state = blocks.get(i);
+                if (state.getBlock() == Blocks.AIR) {
+                    ThaumicFracture.LOGGER.info("Skipping ore vein: {}. Required block {} not found.", this.jsonObject.name, this.jsonObject.requiredBlocks[i].block);
+                    return true;
+                }
+            }
+            return false;
         }
-        return false;
     }
 
     public List<WeightedOre> getAllOres() {
@@ -44,6 +56,16 @@ public class OreGenObjectWrapper {
             }
         }
         return this.weightedOres;
+    }
+
+    public List<IBlockState> getRequiredBlocks() {
+        if(this.requiredBlocks == null) {
+            this.requiredBlocks = new ArrayList<>();
+            for(BlockObject object : this.jsonObject.requiredBlocks) {
+                this.requiredBlocks.add(object.getState());
+            }
+        }
+        return this.requiredBlocks;
     }
 
     public int getTotalWeight() {

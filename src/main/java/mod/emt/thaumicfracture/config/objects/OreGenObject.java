@@ -13,6 +13,9 @@ public class OreGenObject {
     /** A list of blocks that make up this ore vein. */
     public WeightedOreObject[] oreBlocks;
 
+    /** A list of blocks that must be registered for this ore vein to spawn. Leaving this blank will always attempt to spawn this ore vein. */
+    public BlockObject[] requiredBlocks;
+
     //Ore Vein Settings
     /** The minimum number of checks when attempting to generate an ore vein of this type. */
     public int minVeins;

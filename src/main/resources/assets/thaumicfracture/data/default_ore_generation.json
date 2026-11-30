@@ -13,6 +13,7 @@
         "weight": 1
       }
     ],
+    "requiredBlocks": [],
     "minVeins": 20,
     "maxVeins": 30,
     "veinChance": 1.0,
