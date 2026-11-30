@@ -3,6 +3,7 @@ package mod.emt.thaumicfracture.dimension.gen;
 import mod.emt.thaumicfracture.dimension.world.CrystalGenerator;
 import mod.emt.thaumicfracture.dimension.world.MapGenVoidCaves;
 import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
+import mod.emt.thaumicfracture.dimension.world.UrnGenerator;
 import mod.emt.thaumicfracture.utils.misc.OreGenObjectWrapper;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
@@ -30,6 +31,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
     private static final IBlockState CAVE_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_VOID);
     private final MapGenVoidCaves CAVES = new MapGenVoidCaves();
     private final CrystalGenerator CRYSTALS = new CrystalGenerator();
+    private final UrnGenerator URNS = new UrnGenerator();
 
     public WaysBetweenChunkGenerator(World world) {
         this.world = world;
@@ -95,6 +97,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
         BlockPos position = new BlockPos(chunkX * 16, 0, chunkZ * 16);
         ForgeEventFactory.onChunkPopulate(true, this, world, random, chunkX, chunkZ, false);
         CRYSTALS.generate(world, random, position);
+        URNS.generate(world, random, position);
         ForgeEventFactory.onChunkPopulate(false, this, world, random, chunkX, chunkZ, false);
     }
 
