@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/infused_void_stone_vitium"
+      "all": "thaumicfracture:blocks/infused_stone/infused_void_stone_vitium"
     }
   },
   "variants": {
