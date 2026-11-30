@@ -18,7 +18,7 @@ import thecodex6824.thaumicaugmentation.api.block.property.IUrnType.UrnType;
 @Mod.EventBusSubscriber(modid = ThaumicFracture.MOD_ID)
 public class EventCrabSpawn {
     private static final float URN_MULTIPLIER = 0.05F;
-    private static final float DEPTH_MULTIPLIER = 0.35F;
+    private static final float DEPTH_MULTIPLIER = 0.4F;
 
     private static float getMobSpawnChance(IBlockState state, BlockPos pos) {
         if (state.getBlock() == TABlocks.URN) {
