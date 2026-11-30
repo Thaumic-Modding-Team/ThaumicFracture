@@ -1,8 +1,6 @@
 package mod.emt.thaumicfracture.events;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
-import mod.emt.thaumicfracture.blocks.BlockInfusedVoidStone;
-import mod.emt.thaumicfracture.blocks.BlockMaterialCopy;
 import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
@@ -21,7 +19,6 @@ public class EventCrabSpawn {
     private static final float COMMON_URN_MOB_CHANCE = 0.15F;
     private static final float UNCOMMON_URN_MOB_CHANCE = 0.3F;
     private static final float RARE_URN_MOB_CHANCE = 0.5F;
-    private static final float VOID_ORE_MOB_CHANCE = 0.05F;
 
     private static float getUrnMobSpawnChance(UrnType type) {
         switch (type) {
@@ -39,15 +36,7 @@ public class EventCrabSpawn {
             return getUrnMobSpawnChance(state.getValue(IUrnType.URN_TYPE));
         }
 
-        if (isVoidOre(state)) {
-            return VOID_ORE_MOB_CHANCE;
-        }
-
         return 0.0F;
-    }
-
-    private static boolean isVoidOre(IBlockState state) {
-        return state.getBlock() instanceof BlockMaterialCopy || state.getBlock() instanceof BlockInfusedVoidStone;
     }
 
     @SubscribeEvent
