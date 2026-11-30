@@ -1,9 +1,6 @@
 package mod.emt.thaumicfracture.dimension.gen;
 
-import mod.emt.thaumicfracture.dimension.world.CrystalGenerator;
-import mod.emt.thaumicfracture.dimension.world.MapGenVoidCaves;
-import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
-import mod.emt.thaumicfracture.dimension.world.UrnGenerator;
+import mod.emt.thaumicfracture.dimension.world.*;
 import mod.emt.thaumicfracture.utils.misc.OreGenObjectWrapper;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
@@ -29,7 +26,10 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
     private final World world;
     private static final IBlockState BEDROCK = Blocks.BEDROCK.getDefaultState();
     private static final IBlockState CAVE_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_VOID);
+    private static final IBlockState CRUSTED_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_CRUSTED);
+    private static final IBlockState GLOWING_CRUSTED_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_CRUSTED_GLOWING);
     private final MapGenVoidCaves CAVES = new MapGenVoidCaves();
+    private final MapGenCrustedChambers CHAMBERS = new MapGenCrustedChambers(CRUSTED_STONE, GLOWING_CRUSTED_STONE);
     private final CrystalGenerator CRYSTALS = new CrystalGenerator();
     private final UrnGenerator URNS = new UrnGenerator();
 
@@ -55,6 +55,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
 
         // Carve out caves
         CAVES.generate(world, chunkX, chunkZ, primer);
+        CHAMBERS.generate(world, chunkX, chunkZ, primer);
 
         // Generate ore veins
         generateOres(primer, chunkX, chunkZ);
@@ -96,6 +97,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
         random.setSeed((chunkX * xSeed + chunkZ * zSeed) ^ world.getSeed());
         BlockPos position = new BlockPos(chunkX * 16, 0, chunkZ * 16);
         ForgeEventFactory.onChunkPopulate(true, this, world, random, chunkX, chunkZ, false);
+        CHAMBERS.populate(world, chunkX, chunkZ);
         CRYSTALS.generate(world, random, position);
         URNS.generate(world, random, position);
         ForgeEventFactory.onChunkPopulate(false, this, world, random, chunkX, chunkZ, false);
