@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.events;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.config.ConfigHandlerTF;
+import mod.emt.thaumicfracture.dimension.world.UrnGenerator;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
@@ -16,26 +17,19 @@ import thecodex6824.thaumicaugmentation.api.block.property.IUrnType.UrnType;
 
 @Mod.EventBusSubscriber(modid = ThaumicFracture.MOD_ID)
 public class EventCrabSpawn {
-    private static final float COMMON_URN_MOB_CHANCE = 0.15F;
-    private static final float UNCOMMON_URN_MOB_CHANCE = 0.3F;
-    private static final float RARE_URN_MOB_CHANCE = 0.5F;
+    private static final float URN_MULTIPLIER = 0.05F;
+    private static final float DEPTH_MULTIPLIER = 0.35F;
 
-    private static float getUrnMobSpawnChance(UrnType type) {
-        switch (type) {
-            case URN_RARE:
-                return RARE_URN_MOB_CHANCE;
-            case URN_UNCOMMON:
-                return UNCOMMON_URN_MOB_CHANCE;
-            default:
-                return COMMON_URN_MOB_CHANCE;
-        }
-    }
-
-    private static float getMobSpawnChance(IBlockState state) {
+    private static float getMobSpawnChance(IBlockState state, BlockPos pos) {
         if (state.getBlock() == TABlocks.URN) {
-            return getUrnMobSpawnChance(state.getValue(IUrnType.URN_TYPE));
+            UrnType type = state.getValue(IUrnType.URN_TYPE);
+            //Using the maxY for the highest y-level spawning urn
+            double maxY = UrnGenerator.getMaxY(UrnType.URN_COMMON);
+            float urnChance = (type.getMeta() * URN_MULTIPLIER);
+            //Do not account for minY since we want the highest spawn chance closer to the bottom of the dimension
+            float depthChance = (float) Math.max(0, (maxY - pos.getY()) / maxY) * DEPTH_MULTIPLIER;
+            return urnChance + depthChance;
         }
-
         return 0.0F;
     }
 
@@ -46,7 +40,7 @@ public class EventCrabSpawn {
             return;
         }
 
-        float chance = getMobSpawnChance(event.getState());
+        float chance = getMobSpawnChance(event.getState(), event.getPos());
         if (chance <= 0.0F || world.rand.nextFloat() >= chance) {
             return;
         }

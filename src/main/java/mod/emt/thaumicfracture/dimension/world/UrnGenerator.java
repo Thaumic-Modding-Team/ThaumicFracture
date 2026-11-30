@@ -50,7 +50,7 @@ public class UrnGenerator extends WorldGenerator {
         return UrnType.URN_COMMON;
     }
 
-    protected int getMinY(UrnType type) {
+    public static int getMinY(UrnType type) {
         switch (type) {
             case URN_RARE:
                 return RARE_MIN_Y;
@@ -61,7 +61,7 @@ public class UrnGenerator extends WorldGenerator {
         }
     }
 
-    protected int getMaxY(UrnType type) {
+    public static int getMaxY(UrnType type) {
         switch (type) {
             case URN_RARE:
                 return RARE_MAX_Y;
