@@ -16,15 +16,21 @@ import java.util.Random;
 
 public class UrnGenerator extends WorldGenerator {
     // Min and Max Y for spawning
-    private static final int MIN_Y = 1;
-    private static final int MAX_Y = 192;
+    private static final int COMMON_MIN_Y = 96;
+    private static final int COMMON_MAX_Y = 192;
+
+    private static final int UNCOMMON_MIN_Y = 1;
+    private static final int UNCOMMON_MAX_Y = 128;
+
+    private static final int RARE_MIN_Y = 1;
+    private static final int RARE_MAX_Y = 64;
 
     // Urn Spawn Attempts
-    private static final int MAX_ATTEMPTS = 4;
+    private static final int MAX_ATTEMPTS = 6;
 
     // Urn Spawn Frequency
-    private static final double URN_TYPE_CHANCE = 0.05D;
-    private static final double MAX_DEPTH_BONUS = 0.2D;
+    private static final double URN_TYPE_CHANCE = 0.1D;
+    private static final double MAX_DEPTH_BONUS = 0.4D;
 
     // Urn Rarity
     private static final float UNCOMMON_CHANCE = 0.17F;
@@ -44,27 +50,55 @@ public class UrnGenerator extends WorldGenerator {
         return UrnType.URN_COMMON;
     }
 
+    protected int getMinY(UrnType type) {
+        switch (type) {
+            case URN_RARE:
+                return RARE_MIN_Y;
+            case URN_UNCOMMON:
+                return UNCOMMON_MIN_Y;
+            default:
+                return COMMON_MIN_Y;
+        }
+    }
+
+    protected int getMaxY(UrnType type) {
+        switch (type) {
+            case URN_RARE:
+                return RARE_MAX_Y;
+            case URN_UNCOMMON:
+                return UNCOMMON_MAX_Y;
+            default:
+                return COMMON_MAX_Y;
+        }
+    }
+
     protected double getSpawnChance(UrnType type, int y) {
-        double depth = (MAX_Y - y) / (double) (MAX_Y - MIN_Y);
-        depth = Math.max(0.0, Math.min(1.0, depth));
-        return ((type.ordinal() + 1) * 0.05) + (depth * 0.20);
+        int minY = getMinY(type);
+        int maxY = getMaxY(type);
+
+        if (y < minY || y > maxY) {
+            return 0.0D;
+        }
+
+        double depth = (maxY - y) / (double) (maxY - minY);
+        return ((type.ordinal() + 1) * URN_TYPE_CHANCE) + (depth * MAX_DEPTH_BONUS);
     }
 
     @Nullable
-    protected BlockPos findCave(World world, Random rand, int x, int z) {
-        int maxY = Math.min(MAX_Y, world.getHeight() - 2);
+    protected BlockPos findCave(World world, Random rand, int x, int z, UrnType type) {
+        int minY = getMinY(type);
+        int maxY = Math.min(getMaxY(type), world.getHeight() - 2);
 
-        if (maxY < MIN_Y) {
+        if (maxY < minY) {
             return null;
         }
 
-        int heightRange = maxY - MIN_Y + 1;
+        int heightRange = maxY - minY + 1;
         int start = rand.nextInt(heightRange);
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 
         for (int i = 0; i < heightRange; i++) {
-            int y = MIN_Y + (start + i) % heightRange;
-
+            int y = minY + (start + i) % heightRange;
             mutable.setPos(x, y, z);
 
             if (!world.isAirBlock(mutable)) {
@@ -91,24 +125,25 @@ public class UrnGenerator extends WorldGenerator {
 
     @Override
     public boolean generate(@NotNull World world, @NotNull Random rand, @NotNull BlockPos position) {
+        UrnType type = getRandomUrnType(rand);
+
         for (int i = 0; i < MAX_ATTEMPTS; i++) {
             int x = position.getX() + rand.nextInt(16) + 8;
             int z = position.getZ() + rand.nextInt(16) + 8;
 
-            BlockPos urnPos = findCave(world, rand, x, z);
+            BlockPos urnPos = findCave(world, rand, x, z, type);
             if (urnPos == null) {
                 continue;
             }
 
-            UrnType type = getRandomUrnType(rand);
-            double chance = getSpawnChance(type, urnPos.getY());
-
-            if (rand.nextDouble() >= chance) {
+            if (rand.nextDouble() >= getSpawnChance(type, urnPos.getY())) {
                 return false;
             }
 
             IBlockState state = TABlocks.URN.getDefaultState().withProperty(IUrnType.URN_TYPE, type);
-            return world.setBlockState(urnPos, state, BlockFlags.SEND_TO_CLIENTS | BlockFlags.NO_OBSERVERS);
+            if (world.setBlockState(urnPos, state, BlockFlags.SEND_TO_CLIENTS | BlockFlags.NO_OBSERVERS)) {
+                return true;
+            }
         }
 
         return false;
