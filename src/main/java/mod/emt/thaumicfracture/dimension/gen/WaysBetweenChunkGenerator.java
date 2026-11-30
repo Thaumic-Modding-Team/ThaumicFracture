@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.dimension.gen;
 
+import mod.emt.thaumicfracture.dimension.world.CrystalGenerator;
 import mod.emt.thaumicfracture.dimension.world.MapGenVoidCaves;
 import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
 import mod.emt.thaumicfracture.utils.misc.OreGenObjectWrapper;
@@ -12,6 +13,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.IChunkGenerator;
+import net.minecraftforge.event.ForgeEventFactory;
 import org.jetbrains.annotations.NotNull;
 import thecodex6824.thaumicaugmentation.api.TABlocks;
 import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType;
@@ -27,6 +29,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
     private static final IBlockState BEDROCK = Blocks.BEDROCK.getDefaultState();
     private static final IBlockState CAVE_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_VOID);
     private final MapGenVoidCaves CAVES = new MapGenVoidCaves();
+    private final CrystalGenerator CRYSTALS = new CrystalGenerator();
 
     public WaysBetweenChunkGenerator(World world) {
         this.world = world;
@@ -85,6 +88,14 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
 
     @Override
     public void populate(int chunkX, int chunkZ) {
+        Random random = new Random(world.getSeed());
+        long xSeed = random.nextLong() / 2L * 2L + 1L;
+        long zSeed = random.nextLong() / 2L * 2L + 1L;
+        random.setSeed((chunkX * xSeed + chunkZ * zSeed) ^ world.getSeed());
+        BlockPos position = new BlockPos(chunkX * 16, 0, chunkZ * 16);
+        ForgeEventFactory.onChunkPopulate(true, this, world, random, chunkX, chunkZ, false);
+        CRYSTALS.generate(world, random, position);
+        ForgeEventFactory.onChunkPopulate(false, this, world, random, chunkX, chunkZ, false);
     }
 
     @Override
