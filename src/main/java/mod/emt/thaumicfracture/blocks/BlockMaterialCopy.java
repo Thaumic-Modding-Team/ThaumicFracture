@@ -3,6 +3,7 @@ package mod.emt.thaumicfracture.blocks;
 import mod.emt.thaumicfracture.api.item.IOreDictProvider;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -17,6 +18,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.ThaumcraftMaterials;
 
 import java.util.List;
 import java.util.Random;
@@ -29,7 +31,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
     private String[] oreDicts;
 
     public BlockMaterialCopy(String unlocName, Block toCopyBlock, int toCopyMeta) {
-        super(unlocName, Material.ROCK);
+        super(unlocName, ThaumcraftMaterials.MATERIAL_TAINT, MapColor.OBSIDIAN);
         this.toCopyBlock = toCopyBlock;
         this.toCopyMeta = toCopyMeta;
         this.oreDicts = null;
