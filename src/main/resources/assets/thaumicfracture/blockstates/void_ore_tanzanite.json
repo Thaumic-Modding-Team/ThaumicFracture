@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/biomesoplenty/void_ore_tanzanite"
+      "all": "thaumicfracture:blocks/voidore/gems/void_ore_tanzanite"
     }
   },
   "variants": {

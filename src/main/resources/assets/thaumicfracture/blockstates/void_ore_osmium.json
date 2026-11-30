@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/mekanism/void_ore_osmium"
+      "all": "thaumicfracture:blocks/voidore/metals/void_ore_osmium"
     }
   },
   "variants": {

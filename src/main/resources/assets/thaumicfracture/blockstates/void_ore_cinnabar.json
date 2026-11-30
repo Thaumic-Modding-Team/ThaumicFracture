@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/void_ore_cinnabar"
+      "all": "thaumicfracture:blocks/voidore/thaumcraft/void_ore_cinnabar"
     }
   },
   "variants": {

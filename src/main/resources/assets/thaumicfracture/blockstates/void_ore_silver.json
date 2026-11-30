@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/common/void_ore_silver"
+      "all": "thaumicfracture:blocks/voidore/metals/void_ore_silver"
     }
   },
   "variants": {

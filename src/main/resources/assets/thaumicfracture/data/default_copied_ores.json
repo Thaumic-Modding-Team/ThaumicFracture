@@ -152,6 +152,15 @@
     ]
   },
   {
+    "type": "magic_crystal",
+    "modIds": [
+      "ebwizardry"
+    ],
+    "copiedMaterials": [
+      {"block": "ebwizardry:crystal_ore", "meta": 0}
+    ]
+  },
+  {
     "type": "malachite",
     "modIds": [
       "biomesoplenty"

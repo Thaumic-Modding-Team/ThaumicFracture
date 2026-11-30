@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/ae2/void_ore_charged_certus_quartz"
+      "all": "thaumicfracture:blocks/voidore/appliedenergistics/void_ore_charged_certus_quartz"
     }
   },
   "variants": {

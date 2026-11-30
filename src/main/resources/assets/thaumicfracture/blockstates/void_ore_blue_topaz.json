@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/am2/void_ore_blue_topaz"
+      "all": "thaumicfracture:blocks/voidore/arsmagica/void_ore_blue_topaz"
     }
   },
   "variants": {

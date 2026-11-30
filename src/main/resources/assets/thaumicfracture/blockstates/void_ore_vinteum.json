@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/am2/void_ore_vinteum"
+      "all": "thaumicfracture:blocks/voidore/arsmagica/void_ore_vinteum"
     }
   },
   "variants": {

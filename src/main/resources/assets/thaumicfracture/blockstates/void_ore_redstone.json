@@ -3,20 +3,20 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/void_ore_redstone"
+      "all": "thaumicfracture:blocks/voidore/vanilla/void_ore_redstone"
     }
   },
   "variants": {
     "enabled=true": {
       "model": "cube_all",
       "textures": {
-        "all": "thaumicfracture:blocks/voidore/void_ore_redstone"
+        "all": "thaumicfracture:blocks/voidore/vanilla/void_ore_redstone"
       }
     },
     "enabled=false": {
       "model": "cube_all",
       "textures": {
-        "all": "thaumicfracture:blocks/voidore/void_ore_redstone"
+        "all": "thaumicfracture:blocks/voidore/vanilla/void_ore_redstone"
       }
     },
     "inventory": [{}]

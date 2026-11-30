@@ -23,12 +23,44 @@ tile.thaumicfracture:infused_void_stone_vitium.name=Vitium Infused Void Stone
 tile.thaumicfracture:void_ore_amber.name=Void Amber Bearing Stone
 tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore
 
-# ORES - COMMON MODDED
+# ORES - APPLIED ENERGISTICS
+tile.thaumicfracture:void_ore_certus_quartz.name=Void Certus Quartz Ore
+tile.thaumicfracture:void_ore_certus_quartz_charged.name=Void Charged Certus Quartz Ore
+
+# ORES - ARS MAGICA 2
+tile.thaumicfracture:void_ore_blue_topaz.name=Void Blue Topaz Ore
+tile.thaumicfracture:void_ore_chimerite.name=Void Chimerite Ore
+tile.thaumicfracture:void_ore_vinteum.name=Void Vinteum Ore
+
+# ORES - EB WIZARDRY
+tile.thaumicfracture:void_ore_magic_crystal.name=Void Crystal Ore
+
+# ORES - FORESTRY
+tile.thaumicfracture:void_ore_apatite.name=Void Apatite Ore
+
+# ORES - GEMS
+tile.thaumicfracture:void_ore_amethyst.name=Void Amethyst Ore
+tile.thaumicfracture:void_ore_malachite.name=Void Malachite Ore
+tile.thaumicfracture:void_ore_peridot.name=Void Peridot Ore
+tile.thaumicfracture:void_ore_ruby.name=Void Ruby Ore
+tile.thaumicfracture:void_ore_sapphire.name=Void Sapphire Ore
+tile.thaumicfracture:void_ore_tanzanite.name=Void Tanzanite Ore
+tile.thaumicfracture:void_ore_topaz.name=Void Topaz Ore
+
+# ORES - METALS
 tile.thaumicfracture:void_ore_aluminum.name=Void Aluminum Ore
 tile.thaumicfracture:void_ore_copper.name=Void Copper Ore
+tile.thaumicfracture:void_ore_iridium.name=Void Iridium Ore
 tile.thaumicfracture:void_ore_lead.name=Void Lead Ore
+tile.thaumicfracture:void_ore_mithril.name=Void Mithril Ore
 tile.thaumicfracture:void_ore_nickel.name=Void Nickel Ore
+tile.thaumicfracture:void_ore_osmium.name=Void Osmium Ore
 tile.thaumicfracture:void_ore_platinum.name=Void Platinum Ore
 tile.thaumicfracture:void_ore_silver.name=Void Silver Ore
 tile.thaumicfracture:void_ore_tin.name=Void Tin Ore
 tile.thaumicfracture:void_ore_uranium.name=Void Uranium Ore
+tile.thaumicfracture:void_ore_zinc.name=Void Zinc Ore
+
+# ORES - MISCELLANEOUS
+tile.thaumicfracture:void_ore_saltpeter.name=Void Saltpeter Ore
+tile.thaumicfracture:void_ore_sulfur.name=Void Sulfur Ore

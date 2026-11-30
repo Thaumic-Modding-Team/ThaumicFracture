@@ -3,7 +3,7 @@
   "defaults": {
     "model": "cube_all",
     "textures": {
-      "all": "thaumicfracture:blocks/voidore/biomesoplenty/void_ore_peridot"
+      "all": "thaumicfracture:blocks/voidore/gems/void_ore_peridot"
     }
   },
   "variants": {
