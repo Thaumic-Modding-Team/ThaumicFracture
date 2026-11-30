@@ -23,7 +23,8 @@ public class UrnGenerator extends WorldGenerator {
     private static final int MAX_ATTEMPTS = 4;
 
     // Urn Spawn Frequency
-    private static final float URN_CHANCE = 0.5F;
+    private static final double URN_TYPE_CHANCE = 0.05D;
+    private static final double MAX_DEPTH_BONUS = 0.2D;
 
     // Urn Rarity
     private static final float UNCOMMON_CHANCE = 0.17F;
@@ -41,6 +42,12 @@ public class UrnGenerator extends WorldGenerator {
         }
 
         return UrnType.URN_COMMON;
+    }
+
+    protected double getSpawnChance(UrnType type, int y) {
+        double depth = (MAX_Y - y) / (double) (MAX_Y - MIN_Y);
+        depth = Math.max(0.0, Math.min(1.0, depth));
+        return ((type.ordinal() + 1) * 0.05) + (depth * 0.20);
     }
 
     @Nullable
@@ -84,10 +91,6 @@ public class UrnGenerator extends WorldGenerator {
 
     @Override
     public boolean generate(@NotNull World world, @NotNull Random rand, @NotNull BlockPos position) {
-        if (rand.nextFloat() >= URN_CHANCE) {
-            return false;
-        }
-
         for (int i = 0; i < MAX_ATTEMPTS; i++) {
             int x = position.getX() + rand.nextInt(16) + 8;
             int z = position.getZ() + rand.nextInt(16) + 8;
@@ -97,10 +100,15 @@ public class UrnGenerator extends WorldGenerator {
                 continue;
             }
 
-            IBlockState state = TABlocks.URN.getDefaultState().withProperty(IUrnType.URN_TYPE, getRandomUrnType(rand));
-            if (world.setBlockState(urnPos, state, BlockFlags.SEND_TO_CLIENTS | BlockFlags.NO_OBSERVERS)) {
-                return true;
+            UrnType type = getRandomUrnType(rand);
+            double chance = getSpawnChance(type, urnPos.getY());
+
+            if (rand.nextDouble() >= chance) {
+                return false;
             }
+
+            IBlockState state = TABlocks.URN.getDefaultState().withProperty(IUrnType.URN_TYPE, type);
+            return world.setBlockState(urnPos, state, BlockFlags.SEND_TO_CLIENTS | BlockFlags.NO_OBSERVERS);
         }
 
         return false;
