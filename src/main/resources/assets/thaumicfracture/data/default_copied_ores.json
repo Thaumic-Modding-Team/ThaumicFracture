@@ -2,12 +2,14 @@
   {
     "type": "amethyst",
     "modIds": [
+      "bewitchment",
       "biomesoplenty",
       "bluepower",
       "mysticalworld"
     ],
     "copiedMaterials": [
       {"block": "biomesoplenty:gem_ore", "meta": 0},
+      {"block": "bewitchment:amethyst_ore", "meta": 0},
       {"block": "bluepower:amethyst_ore", "meta": 0},
       {"block": "mysticalworld:amethyst_ore", "meta": 0}
     ]
