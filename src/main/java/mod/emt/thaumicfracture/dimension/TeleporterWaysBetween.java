@@ -48,7 +48,7 @@ public class TeleporterWaysBetween implements ITeleporter {
 
     public void teleportPlayerToPortal(TileEldritchPlatformCenter tile, Entity entity, float yaw) {
         double x = tile.getPos().getX() + 0.5;
-        double y = tile.getPos().getY();
+        double y = tile.getPos().getY() + 1.0;
         double z = tile.getPos().getZ() + 0.5;
         entity.setLocationAndAngles(x, y, z, yaw, entity.rotationPitch);
         entity.motionX = 0;
@@ -77,6 +77,11 @@ public class TeleporterWaysBetween implements ITeleporter {
         return null;
     }
 
+    public BlockPos findValidPortalPosition(World world, BlockPos start) {
+        //TODO: Scan for an empty area that can fit the portal.
+        return start;
+    }
+
     public TileEldritchPlatformCenter createPortalStructure(World world, BlockPos center) {
         IBlockState border = ModBlocksTF.ELDRITCH_PLATFORM.getDefaultState();
         for(int x = -1; x <= 1; x++) {
@@ -90,11 +95,13 @@ public class TeleporterWaysBetween implements ITeleporter {
             }
         }
 
-        for(int offset = -1; offset <= 1; offset += 2) {
-            BlockPos xOffset = center.add(offset * 2, 1, 0);
-            BlockPos zOffset = center.add(0, 1, offset * 2);
-            this.tryPlaceNitor(world, xOffset);
-            this.tryPlaceNitor(world, zOffset);
+        for(int offsetX = -1; offsetX <= 1; offsetX += 2) {
+            for (int offsetZ = -1; offsetZ <= 1; offsetZ += 2) {
+                BlockPos xOffset = center.add(offsetX * 2, 1, offsetZ * 2);
+                BlockPos zOffset = center.add(offsetX * 2, 1, offsetZ * 2);
+                this.tryPlaceNitor(world, xOffset);
+                this.tryPlaceNitor(world, zOffset);
+            }
         }
 
         WorldHelper.setStructurePosition(world, center, LibNames.STRUCTURE_PORTAL);
@@ -102,13 +109,13 @@ public class TeleporterWaysBetween implements ITeleporter {
         return (TileEldritchPlatformCenter) world.getTileEntity(center);
     }
 
-    public void tryPlaceNitor(World world, BlockPos pos) {
+    private void tryPlaceNitor(World world, BlockPos pos) {
         if(world.isAirBlock(pos)) {
-            world.setBlockState(pos, BlocksTC.nitor.get(EnumDyeColor.YELLOW).getDefaultState());
+            world.setBlockState(pos, BlocksTC.nitor.get(EnumDyeColor.PURPLE).getDefaultState());
         } else {
             pos = pos.up();
             if(world.isAirBlock(pos)) {
-                world.setBlockState(pos, BlocksTC.nitor.get(EnumDyeColor.YELLOW).getDefaultState());
+                world.setBlockState(pos, BlocksTC.nitor.get(EnumDyeColor.PURPLE).getDefaultState());
             }
         }
     }
