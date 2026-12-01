@@ -1,5 +1,5 @@
 {
-  "parent": "Item/generated",
+  "parent": "Item/handheld",
   "textures": {
     "layer0": "thaumicfracture:items/fracture_knife"
   }
