@@ -1,6 +1,7 @@
 package mod.emt.thaumicfracture.dimension.world;
 
 import mod.emt.thaumicfracture.registry.ModBlocksTF;
+import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
 import net.minecraft.block.BlockStairs;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.EnumDyeColor;
@@ -58,6 +59,8 @@ public class MapGenObeliskRooms extends MapGenBase {
     private static final int OBELISK_HEIGHT = 5;
     private static final int OBELISK_OFFSET = 4;
     private static final int PLATFORM_RADIUS = 3;
+
+    public static final String STRUCTURE_ID = "ways_between_portal";
 
     public MapGenObeliskRooms() {
         range = (int) Math.ceil((MAX_RADIUS + SHELL_SIZE + OUTER_SHELL_SIZE + MAX_ENTRANCE_LENGTH + ENTRANCE_RADIUS * 2.0D) / 16.0D);
@@ -379,6 +382,7 @@ public class MapGenObeliskRooms extends MapGenBase {
             }
 
             world.setBlockState(obelisk.up(i), obeliskState.withProperty(IObeliskPart.OBELISK_PART, part), 2);
+            WorldHelper.setStructurePosition(world, center, STRUCTURE_ID);
         }
     }
 
