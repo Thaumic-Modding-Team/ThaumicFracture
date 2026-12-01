@@ -34,6 +34,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
     private final MapGenVoidCaves CAVES = new MapGenVoidCaves();
     private final MapGenCrustedChambers CHAMBERS = new MapGenCrustedChambers(CRUSTED_STONE, GLOWING_CRUSTED_STONE);
     private final CrystalGenerator CRYSTALS = new CrystalGenerator();
+    private final MapGenObeliskRooms OBELISK_ROOMS = new MapGenObeliskRooms();
     private final UrnGenerator URNS = new UrnGenerator();
 
     public WaysBetweenChunkGenerator(World world) {
@@ -59,6 +60,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
         // Carve out caves
         CAVES.generate(world, chunkX, chunkZ, primer);
         CHAMBERS.generate(world, chunkX, chunkZ, primer);
+        OBELISK_ROOMS.generate(world, chunkX, chunkZ, primer);
 
         // Generate ore veins
         generateOres(primer, chunkX, chunkZ);
@@ -101,6 +103,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
         BlockPos position = new BlockPos(chunkX * 16, 0, chunkZ * 16);
         ForgeEventFactory.onChunkPopulate(true, this, world, random, chunkX, chunkZ, false);
         CHAMBERS.populate(world, chunkX, chunkZ);
+        OBELISK_ROOMS.populate(world, chunkX, chunkZ);
         CRYSTALS.generate(world, random, position);
         URNS.generate(world, random, position);
         ForgeEventFactory.onChunkPopulate(false, this, world, random, chunkX, chunkZ, false);
