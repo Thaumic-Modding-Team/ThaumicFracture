@@ -1,11 +1,16 @@
 package mod.emt.thaumicfracture.utils.helpers;
 
+import mod.emt.thaumicfracture.utils.misc.SerializablePosition;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.SoundEvents;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -75,5 +80,21 @@ public class PlayerHelper {
             trace = new RayTraceResult(closestEntity, closestHitPos);
         }
         return trace;
+    }
+
+    public static boolean teleportPlayer(EntityPlayer player, SerializablePosition targetPos, boolean playSound) {
+        World targetWorld = targetPos.getWorld(true);
+        if(targetWorld != null && player instanceof EntityPlayerMP) {
+            EntityPlayerMP playerMP = (EntityPlayerMP) player;
+            if (player.world.provider.getDimension() != targetWorld.provider.getDimension()) {
+                player.changeDimension(targetWorld.provider.getDimension(), (world1, entity, yaw) -> {});
+            }
+            playerMP.connection.setPlayerLocation(targetPos.getPosX(), targetPos.getPosY(), targetPos.getPosZ(), targetPos.getYaw(), targetPos.getPitch());
+            if(playSound) {
+                targetWorld.playSound(null, targetPos.getPosition(), SoundEvents.BLOCK_PORTAL_TRAVEL, SoundCategory.PLAYERS, 0.6f, 1.0f);
+            }
+            return true;
+        }
+        return false;
     }
 }
