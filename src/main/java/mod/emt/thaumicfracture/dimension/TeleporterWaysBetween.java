@@ -71,10 +71,12 @@ public class TeleporterWaysBetween implements ITeleporter {
             double distSq = pos.distanceSq(nearby);
             if(distSq <= maxDistSq) {
                 TileEntity tile = world.getTileEntity(nearby);
-                return tile instanceof TileEldritchPlatformCenter ? (TileEldritchPlatformCenter) tile : null;
+                if (tile instanceof TileEldritchPlatformCenter) {
+                    return (TileEldritchPlatformCenter) tile;
+                }
             }
         }
-        return null;
+        return this.createPortalStructure(world, this.findValidPortalPosition(world, pos));
     }
 
     public BlockPos findValidPortalPosition(World world, BlockPos start) {
