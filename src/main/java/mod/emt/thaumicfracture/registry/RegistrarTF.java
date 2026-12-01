@@ -2,11 +2,17 @@ package mod.emt.thaumicfracture.registry;
 
 import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.ThaumicFracture;
+import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
+import mod.emt.thaumicfracture.client.model.BuiltInPortalFrameModel;
+import mod.emt.thaumicfracture.client.renderer.item.RenderItemPortalFrame;
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.client.renderer.block.statemap.StateMap;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.world.biome.Biome;
+import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.BiomeDictionary;
@@ -18,6 +24,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.registries.IForgeRegistry;
+import thecodex6824.thaumicaugmentation.api.block.property.IStarfieldGlassType;
 
 import java.util.Objects;
 
@@ -45,9 +52,9 @@ public class RegistrarTF {
         IForgeRegistry<Item> registry = event.getRegistry();
         ModItemsTF.initItems();
         ModBlocksTF.MOD_BLOCKS.forEach(block -> registry.register(new ItemBlock(block)
-                        .setRegistryName(Objects.requireNonNull(block.getRegistryName()))
-                        .setTranslationKey(block.getTranslationKey())
-                        .setCreativeTab(block.getCreativeTab())
+                .setRegistryName(Objects.requireNonNull(block.getRegistryName()))
+                .setTranslationKey(block.getTranslationKey())
+                .setCreativeTab(block.getCreativeTab())
         ));
         ModItemsTF.MOD_ITEMS.forEach(registry::register);
     }
@@ -56,12 +63,31 @@ public class RegistrarTF {
     @SubscribeEvent
     public static void registerModels(ModelRegistryEvent event) {
         ModBlocksTF.MOD_BLOCKS.forEach(block -> {
+            Item item = Item.getItemFromBlock(block);
             ModelResourceLocation loc = new ModelResourceLocation(Objects.requireNonNull(block.getRegistryName()), "inventory");
-            ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0, loc);
+            ModelLoader.setCustomModelResourceLocation(item, 0, loc);
+            if (block instanceof BlockPortalFrame) {
+                ModelLoader.setCustomStateMapper(block, new StateMap.Builder().ignore(IStarfieldGlassType.GLASS_TYPE).build());
+                item.setTileEntityItemStackRenderer(new RenderItemPortalFrame(block));
+            }
         });
         ModItemsTF.MOD_ITEMS.forEach(item -> {
             ModelResourceLocation loc = new ModelResourceLocation(Objects.requireNonNull(item.getRegistryName()), "inventory");
             ModelLoader.setCustomModelResourceLocation(item, 0, loc);
+        });
+    }
+
+    @SideOnly(Side.CLIENT)
+    @SubscribeEvent
+    public static void onModelBake(ModelBakeEvent event) {
+        ModBlocksTF.MOD_BLOCKS.forEach(block -> {
+            if (block instanceof BlockPortalFrame) {
+                ModelResourceLocation loc = new ModelResourceLocation(Objects.requireNonNull(block.getRegistryName()), "inventory");
+                IBakedModel model = event.getModelRegistry().getObject(loc);
+                if (model != null) {
+                    event.getModelRegistry().putObject(loc, new BuiltInPortalFrameModel(model));
+                }
+            }
         });
     }
 

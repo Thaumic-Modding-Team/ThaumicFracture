@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.registry;
 
 import mod.emt.thaumicfracture.blocks.BlockInfusedVoidStone;
 import mod.emt.thaumicfracture.blocks.BlockMaterialCopy;
+import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
 import mod.emt.thaumicfracture.blocks.BlockVoidRedstone;
 import mod.emt.thaumicfracture.config.ConfigParser;
 import mod.emt.thaumicfracture.utils.misc.MaterialCopyWrapper;
@@ -15,12 +16,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ModBlocksTF {
+    public static Block ELDRITCH_PLATFORM;
     public static final List<Block> MOD_BLOCKS = new ArrayList<>();
     public static final List<BlockMaterialCopy> ORE_BLOCKS = new ArrayList<>();
     public static final List<BlockInfusedVoidStone> INFUSED_STONE = new ArrayList<>();
 
     public static void initBlocks() {
-        for(ShardType shardType : ShardType.values()) {
+        MOD_BLOCKS.add(ELDRITCH_PLATFORM = new BlockPortalFrame("eldritch_platform"));
+        MOD_BLOCKS.add(ELDRITCH_PLATFORM = new BlockPortalFrame("eldritch_platform_center"));
+
+        for (ShardType shardType : ShardType.values()) {
             addInfusedVoidStone(shardType);
         }
 
@@ -35,8 +40,8 @@ public class ModBlocksTF {
         addVoidOre("amber", BlocksTC.oreAmber, 0);
         addVoidOre("cinnabar", BlocksTC.oreCinnabar, 0);
 
-        for(MaterialCopyWrapper wrapper : ConfigParser.loadCopiedOreConfig()) {
-            if(wrapper.shouldLoad(true)) {
+        for (MaterialCopyWrapper wrapper : ConfigParser.loadCopiedOreConfig()) {
+            if (wrapper.shouldLoad(true)) {
                 addVoidOre(wrapper.getTypeString(), wrapper.getCopiedBlock(), wrapper.getCopiedMeta());
             }
         }
