@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.utils.misc;
 
+import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;

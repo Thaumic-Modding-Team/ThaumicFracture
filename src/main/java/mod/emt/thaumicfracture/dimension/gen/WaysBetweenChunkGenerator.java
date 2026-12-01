@@ -1,7 +1,10 @@
 package mod.emt.thaumicfracture.dimension.gen;
 
+import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.dimension.world.*;
+import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
 import mod.emt.thaumicfracture.utils.misc.OreGenObjectWrapper;
+import mod.emt.thaumicfracture.utils.world.WorldSavedDataTF;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
@@ -116,7 +119,24 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
     @Nullable
     @Override
     public BlockPos getNearestStructurePos(@NotNull World world, @NotNull String structureName, @NotNull BlockPos pos, boolean findUnexplored) {
-        return null;
+        BlockPos closest = null;
+        double distSq = Double.MAX_VALUE;
+        WorldSavedDataTF data = WorldHelper.getWorldSaveDataTF(ConfigHandlerTF.theWaysBetween.dimensionId);
+        if(data != null) {
+            for(BlockPos structPos : data.getStructurePositions(structureName)) {
+                if (closest == null) {
+                    closest = structPos;
+                    distSq = structPos.distanceSq(pos);
+                } else {
+                    double check = structPos.distanceSq(pos);
+                    if(distSq > check) {
+                        closest = structPos;
+                        distSq = check;
+                    }
+                }
+            }
+        }
+        return closest;
     }
 
     @Override

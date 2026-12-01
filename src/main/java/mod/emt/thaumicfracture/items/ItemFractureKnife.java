@@ -113,7 +113,7 @@ public class ItemFractureKnife extends Item {
         int waysBetweenId = ConfigHandlerTF.theWaysBetween.dimensionId;
         World targetWorld = WorldHelper.getWorldObject(waysBetweenId, true);
         if (targetWorld != null) {
-            player.changeDimension(waysBetweenId, new TeleporterWaysBetween(new SerializablePosition(player)));
+            player.changeDimension(waysBetweenId, new TeleporterWaysBetween(new SerializablePosition(player), stack));
         }
         //TODO: Sound effect?
     }

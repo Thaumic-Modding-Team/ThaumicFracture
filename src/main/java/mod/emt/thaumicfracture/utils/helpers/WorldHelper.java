@@ -1,5 +1,8 @@
 package mod.emt.thaumicfracture.utils.helpers;
 
+import mod.emt.thaumicfracture.config.ConfigHandlerTF;
+import mod.emt.thaumicfracture.utils.world.WorldSavedDataTF;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DimensionType;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -33,5 +36,26 @@ public class WorldHelper {
             name += " " + dimensionId;
         }
         return WordUtils.capitalizeFully(name.replace("_", " "));
+    }
+
+    @Nullable
+    public static WorldSavedDataTF getWorldSaveDataTF(int dimensionId) {
+        World world = DimensionManager.getWorld(dimensionId);
+        if(world == null || world.getMapStorage() == null)
+            return null;
+
+        WorldSavedDataTF saveData = (WorldSavedDataTF) world.getMapStorage().getOrLoadData(WorldSavedDataTF.class, WorldSavedDataTF.ID);
+        if(saveData == null) {
+            saveData = new WorldSavedDataTF();
+            world.getMapStorage().setData(WorldSavedDataTF.ID, saveData);
+        }
+        return saveData;
+    }
+
+    public static void setStructurePosition(World world, BlockPos pos, String structureName) {
+        WorldSavedDataTF data = getWorldSaveDataTF(world.provider.getDimension());
+        if(data != null) {
+            data.setStructurePosition(structureName, pos);
+        }
     }
 }
