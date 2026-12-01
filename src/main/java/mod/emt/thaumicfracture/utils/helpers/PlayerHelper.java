@@ -1,6 +1,7 @@
 package mod.emt.thaumicfracture.utils.helpers;
 
 import mod.emt.thaumicfracture.utils.misc.SerializablePosition;
+import mod.emt.thaumicfracture.utils.world.WorldSavedDataTF;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -96,5 +97,17 @@ public class PlayerHelper {
             return true;
         }
         return false;
+    }
+
+    public static void savePlayerPosition(int destinationDimension, EntityPlayer player, SerializablePosition originalPos) {
+        WorldSavedDataTF data = WorldHelper.getWorldSaveDataTF(destinationDimension);
+        if(data != null) {
+            data.setSavedPlayerPosition(player, originalPos);
+        }
+    }
+
+    public static SerializablePosition getSavedPlayerPosition(int currDimension, EntityPlayer player) {
+        WorldSavedDataTF data = WorldHelper.getWorldSaveDataTF(currDimension);
+        return data != null ? data.getSavedPlayerPosition(player) : SerializablePosition.EMPTY;
     }
 }

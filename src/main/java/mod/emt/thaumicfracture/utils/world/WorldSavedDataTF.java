@@ -1,5 +1,7 @@
 package mod.emt.thaumicfracture.utils.world;
 
+import mod.emt.thaumicfracture.utils.misc.SerializablePosition;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagLong;
@@ -13,6 +15,7 @@ import java.util.*;
 public class WorldSavedDataTF extends WorldSavedData {
     public static final String ID = "ThaumicFracture-SaveData";
     private final Map<String, Set<BlockPos>> structurePositions = new HashMap<>();
+    private final Map<UUID, SerializablePosition> savedPlayerPositions = new HashMap<>();
 
     public WorldSavedDataTF(String name) {
         super(name);
@@ -29,6 +32,15 @@ public class WorldSavedDataTF extends WorldSavedData {
     public void setStructurePosition(String structure, BlockPos pos) {
         this.structurePositions.putIfAbsent(structure, new HashSet<>());
         this.structurePositions.get(structure).add(pos);
+        this.markDirty();
+    }
+
+    public SerializablePosition getSavedPlayerPosition(EntityPlayer player) {
+        return this.savedPlayerPositions.getOrDefault(player.getGameProfile().getId(), SerializablePosition.EMPTY);
+    }
+
+    public void setSavedPlayerPosition(EntityPlayer player, SerializablePosition position) {
+        this.savedPlayerPositions.put(player.getGameProfile().getId(), position);
         this.markDirty();
     }
 

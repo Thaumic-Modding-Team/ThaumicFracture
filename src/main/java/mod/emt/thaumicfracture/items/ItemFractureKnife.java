@@ -4,22 +4,18 @@ import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
 import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.dimension.TeleporterWaysBetween;
-import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import mod.emt.thaumicfracture.utils.helpers.PlayerHelper;
 import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
+import mod.emt.thaumicfracture.utils.libs.LibNames;
 import mod.emt.thaumicfracture.utils.misc.SerializablePosition;
-import net.minecraft.block.BlockEndPortal;
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.EntityTracker;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagLong;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
@@ -27,8 +23,6 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
-import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.IRarity;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.fml.relauncher.Side;
@@ -59,40 +53,19 @@ public class ItemFractureKnife extends Item {
             if(player.isCreative() && player.isSneaking()) {
                 //Creative teleporting
                 if(currDimension == waysBetweenId) {
-                    BlockPos portalPos = this.getPortalPosition(stack);
-                    TileEntity tile = world.getTileEntity(portalPos);
-
-                    if (tile instanceof TileEldritchPlatformCenter) {
-                        SerializablePosition position = ((TileEldritchPlatformCenter) tile).getSavedPosition(player);
-                        PlayerHelper.teleportPlayer(player, position, false);
-                    } else {
-                        World targetWorld = WorldHelper.getWorldObject(0, true);
-                        SerializablePosition position = new SerializablePosition(targetWorld, player.getBedLocation(0));
-                        PlayerHelper.teleportPlayer(player, position, false);
-                    }
+                    this.leaveTheWaysBetween(world, player);
                 } else {
                     this.teleportToTheWaysBetween(world, player, stack);
                 }
-
                 return new ActionResult<>(EnumActionResult.SUCCESS, stack);
             } else {
                 if(currDimension == waysBetweenId) {
-                    //TODO:
-                    //  If not in The Ways Between, right-clicking on a rift will teleport the player to the dimension.
-                    //  If in The Ways Between, right-clicking while standing on the teleport platform will teleport the player to the overworld.
-                    //  If in The Ways Between, right-clicking while not standing on the teleport platform will spawn a particle indicating the
-                    //      direction of the platform from the player.
-
-
-
-
-                    TileEldritchPlatformCenter tile = this.getPlatformTileEntity(world, player);
-                    if(tile != null) {
+                    if(this.isOnPlatform(world, player)) {
                         //Teleporting from platform to original dimension and position
-                        this.leaveTheWaysBetween(world, player, stack, tile);
+                        this.leaveTheWaysBetween(world, player);
                     } else {
                         //Particles pointing to portal
-                        this.pointToPortal(player, stack);
+                        this.pointToPortal(player);
                     }
                     return new ActionResult<>(EnumActionResult.SUCCESS, stack);
                 } else {
@@ -113,81 +86,42 @@ public class ItemFractureKnife extends Item {
         int waysBetweenId = ConfigHandlerTF.theWaysBetween.dimensionId;
         World targetWorld = WorldHelper.getWorldObject(waysBetweenId, true);
         if (targetWorld != null) {
-            player.changeDimension(waysBetweenId, new TeleporterWaysBetween(new SerializablePosition(player), stack));
+            player.changeDimension(waysBetweenId, new TeleporterWaysBetween(new SerializablePosition(player)));
         }
         //TODO: Sound effect?
     }
 
-    public void leaveTheWaysBetween(World world, EntityPlayer player, ItemStack stack, TileEldritchPlatformCenter tile) {
+    public void leaveTheWaysBetween(World world, EntityPlayer player) {
         //Teleporting from platform to original dimension and position
-        SerializablePosition tpPosition = tile.getSavedPosition(player);
+        SerializablePosition tpPosition = PlayerHelper.getSavedPlayerPosition(world.provider.getDimension(), player);
         if (tpPosition.isEmpty()) {
             ThaumicFracture.LOGGER.error("Unable to find saved teleport position for {}. Teleporting player to spawn.", player.getGameProfile().getName());
-            tpPosition = new SerializablePosition(WorldHelper.getWorldObject(0, true), player.getBedLocation(0));
+            World overworld = WorldHelper.getWorldObject(0, true);
+            BlockPos spawnPos = player.getBedLocation(0);
+            if(spawnPos == null) {
+                spawnPos = world.getTopSolidOrLiquidBlock(overworld.getSpawnPoint());
+            }
+            tpPosition = new SerializablePosition(overworld, spawnPos);
         }
         PlayerHelper.teleportPlayer(player, tpPosition, false);
 
         //TODO: Sound effect?
     }
 
-    public void pointToPortal(EntityPlayer player, ItemStack stack) {
+    public void pointToPortal(EntityPlayer player) {
         //Particles pointing to portal
-        BlockPos portalPos = this.getPortalPosition(stack);
-        if(portalPos != BlockPos.ORIGIN) {
+        BlockPos portalPos = player.world.findNearestStructure(LibNames.STRUCTURE_PORTAL, player.getPosition(), false);
+        if(portalPos != null) {
             double x = portalPos.getX() + 0.5;
             double y = portalPos.getY() + 0.5;
             double z = portalPos.getZ() + 0.5;
-            //TODO: Particles pointing to the portal
-
+            //TODO: Network message spawning particles pointing to the portal
         }
     }
 
-
-
-
-
-
-
-    @Nullable
-    public TileEldritchPlatformCenter getPlatformTileEntity(World world, EntityPlayer player) {
-        BlockPos down = player.getPosition().offset(EnumFacing.DOWN);
-        IBlockState state = world.getBlockState(down);
-        if(state.getBlock() instanceof BlockPortalFrame) {
-            for(int x = -1; x <= 1; x++) {
-                for(int z = -1; z <= 1; z++) {
-                    BlockPos checkPos = down.add(x, 0, z);
-                    TileEntity tile = world.getTileEntity(checkPos);
-                    if(tile instanceof TileEldritchPlatformCenter) {
-                        return (TileEldritchPlatformCenter) tile;
-                    }
-                }
-            }
-        }
-        return null;
+    public boolean isOnPlatform(World world, EntityPlayer player) {
+        return world.getBlockState(player.getPosition().offset(EnumFacing.DOWN)).getBlock() instanceof BlockPortalFrame;
     }
-
-    public BlockPos getPortalPosition(ItemStack stack) {
-        return stack.getTagCompound() != null ? BlockPos.fromLong(stack.getTagCompound().getLong("portalPos")) : BlockPos.ORIGIN;
-    }
-
-    public void setPortalPosition(ItemStack stack, BlockPos pos) {
-        stack.setTagInfo("portalPos", new NBTTagLong(pos.toLong()));
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     @Override
     public @NotNull IRarity getForgeRarity(@NotNull ItemStack stack) {
@@ -198,7 +132,7 @@ public class ItemFractureKnife extends Item {
     @Override
     public void addInformation(@NotNull ItemStack stack, @Nullable World worldIn, @NotNull List<String> tooltip, @NotNull ITooltipFlag flagIn) {
         if(Minecraft.getMinecraft().player != null && Minecraft.getMinecraft().player.isCreative()) {
-            tooltip.add("tooltip.thaumicfracture:fracture_knife.creative");
+            tooltip.add(I18n.format("tooltip.thaumicfracture:fracture_knife.creative"));
         }
     }
 }
