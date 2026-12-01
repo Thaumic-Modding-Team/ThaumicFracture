@@ -36,7 +36,7 @@ public class MapGenObeliskRooms extends MapGenBase {
     private static final int MIN_CHAMBER_DISTANCE = 96;
 
     // Chamber Height Limits
-    private static final int MIN_Y = 20;
+    private static final int MIN_Y = 200;
     private static final int MAX_Y = 240;
 
     // Chamber Entrances
