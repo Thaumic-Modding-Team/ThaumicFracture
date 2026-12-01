@@ -1,6 +1,10 @@
 itemGroup.ThaumicFractureTab=Thaumic Fracture
 
-# Commands
+# BLOCKS
+tile.thaumicfracture:eldritch_platform_center.name=Eldritch Platform Center
+tile.thaumicfracture:eldritch_platform.name=Eldritch Platform
+
+# COMMANDS
 command.thaumicfracture:invalid=Usage: /tfrac <reset|reload>
 command.thaumicfracture:reset.copied_ores.success=Loaded default copied ores. Restart game for changes to take effect.
 command.thaumicfracture:reset.invalid=Usage: /tfrac reset <customOres|oreGen>

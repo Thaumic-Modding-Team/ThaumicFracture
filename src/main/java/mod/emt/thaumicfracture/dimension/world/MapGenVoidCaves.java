@@ -38,13 +38,11 @@ public class MapGenVoidCaves extends MapGenBase {
     private static final int BOTTOM_TRANSITION_HEIGHT = 48;
     private static final int TOP_TRANSITION_HEIGHT = 48;
 
-    private World world;
-
     public MapGenVoidCaves() {
         range = 0;
     }
 
-    protected boolean generateCaveRoom(int x, int y, int z) {
+    protected static boolean generateCaveRoom(World world, int x, int y, int z) {
         float roomNoise = NoiseGeneratorOpenSimplex2.generate(world.getSeed(), 4, x, y, z, ROOM_SCALE_X, ROOM_SCALE_Y, ROOM_SCALE_Z);
         float bottomHeight = Math.min(1.0F, (y - MIN_CARVE_Y) / (float) BOTTOM_TRANSITION_HEIGHT);
         float topHeight = Math.min(1.0F, (MAX_CARVE_Y - y) / (float) TOP_TRANSITION_HEIGHT);
@@ -52,16 +50,17 @@ public class MapGenVoidCaves extends MapGenBase {
         return roomNoise > heightFactor;
     }
 
-    protected boolean generateTunnel(int x, int y, int z) {
+    protected static boolean generateTunnel(World world, int x, int y, int z) {
         float tunnelNoiseSimplex1 = NoiseGeneratorOpenSimplex2.generate(world.getSeed() + 1000, 4, x, y, z, TUNNEL_SCALE_1, TUNNEL_SCALE_1, TUNNEL_SCALE_1);
         float tunnelNoiseSimplex2 = NoiseGeneratorOpenSimplex2.generate(~world.getSeed(), 4, x, y, z, TUNNEL_SCALE_2, TUNNEL_SCALE_2, TUNNEL_SCALE_2);
         float tunnelNoiseWorley = NoiseGeneratorWorley.generate(world.getSeed(), x + 0.5, y + 0.5, z + 0.5);
         float tunnelFactor = getTunnelFactor(y);
         return ((tunnelNoiseSimplex1 > -TUNNEL_THRESHOLD_1 * tunnelFactor && tunnelNoiseSimplex1 < TUNNEL_THRESHOLD_1 * tunnelFactor)
-                || (tunnelNoiseSimplex2 > -TUNNEL_THRESHOLD_2 * tunnelFactor && tunnelNoiseSimplex2 < TUNNEL_THRESHOLD_2 * tunnelFactor)) && tunnelNoiseWorley < WORLEY_THRESHOLD;
+                || (tunnelNoiseSimplex2 > -TUNNEL_THRESHOLD_2 * tunnelFactor && tunnelNoiseSimplex2 < TUNNEL_THRESHOLD_2 * tunnelFactor))
+                && tunnelNoiseWorley < WORLEY_THRESHOLD;
     }
 
-    private float getTunnelFactor(int y) {
+    private static float getTunnelFactor(int y) {
         float bottomFactor = (y - MIN_CARVE_Y) / (float) BOTTOM_TRANSITION_HEIGHT;
         float topFactor = (MAX_CARVE_Y - y) / (float) TOP_TRANSITION_HEIGHT;
         bottomFactor = Math.max(0.45F, Math.min(1.0F, bottomFactor));
@@ -69,10 +68,12 @@ public class MapGenVoidCaves extends MapGenBase {
         return Math.min(bottomFactor, topFactor);
     }
 
+    public static boolean isCaveAt(World world, int x, int y, int z) {
+        return y >= MIN_CARVE_Y && y <= MAX_CARVE_Y && (generateCaveRoom(world, x, y, z) || generateTunnel(world, x, y, z));
+    }
+
     @Override
     public void generate(@NotNull World world, int chunkX, int chunkZ, @NotNull ChunkPrimer primer) {
-        this.world = world;
-
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
                 int realX = chunkX * 16 + x;
@@ -85,7 +86,7 @@ public class MapGenVoidCaves extends MapGenBase {
                         continue;
                     }
 
-                    if (generateCaveRoom(realX, y, realZ) || generateTunnel(realX, y, realZ)) {
+                    if (isCaveAt(world, realX, y, realZ)) {
                         primer.setBlockState(x, y, z, AIR);
                     }
                 }
