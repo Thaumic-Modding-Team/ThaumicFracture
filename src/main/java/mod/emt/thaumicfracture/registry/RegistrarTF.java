@@ -45,6 +45,7 @@ public class RegistrarTF {
         IForgeRegistry<Block> registry = event.getRegistry();
         ModBlocksTF.initBlocks();
         ModBlocksTF.MOD_BLOCKS.forEach(registry::register);
+        ModBlocksTF.registerTileEntities();
     }
 
     @SubscribeEvent

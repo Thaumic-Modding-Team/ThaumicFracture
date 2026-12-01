@@ -4,6 +4,7 @@ import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.dimension.ambience.WaysBetweenSoundEventHandler;
 import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
+import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import net.minecraftforge.common.MinecraftForge;
 
 public class CommonProxy {
@@ -25,4 +26,6 @@ public class CommonProxy {
     public void postInit() {
         OreVeinGenerator.loadOreGenSettingsFromConfig();
     }
+
+    public void playKeystoneSound(TileEldritchPlatformCenter tile) {}
 }
