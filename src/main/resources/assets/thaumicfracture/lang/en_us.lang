@@ -1,6 +1,6 @@
 itemGroup.ThaumicFractureTab=Thaumic Fracture
 
-# COMMANDS
+# Commands
 command.thaumicfracture:invalid=Usage: /tfrac <reset|reload>
 command.thaumicfracture:reset.copied_ores.success=Loaded default copied ores. Restart game for changes to take effect.
 command.thaumicfracture:reset.invalid=Usage: /tfrac reset <customOres|oreGen>
@@ -8,7 +8,13 @@ command.thaumicfracture:reset.ore_gen.success=Loaded default ore generation conf
 command.thaumicfracture:reload.invalid=Usage: /tfrac reload <oreGen>
 command.thaumicfracture:reload.ore_gen.success=Reloaded ore generation configuration settings.
 
-# ORES - VANILLA
+# Config
+
+# Items
+item.thaumicfracture:fracture_knife.name=Fracture Knife
+
+# Blocks
+# -- ORES - VANILLA
 tile.thaumicfracture:void_ore_coal.name=Void Coal Ore
 tile.thaumicfracture:void_ore_diamond.name=Void Diamond Ore
 tile.thaumicfracture:void_ore_emerald.name=Void Emerald Ore
@@ -18,7 +24,7 @@ tile.thaumicfracture:void_ore_lapis_lazuli.name=Void Lapis Lazuli Ore
 tile.thaumicfracture:void_ore_quartz.name=Void Quartz Ore
 tile.thaumicfracture:void_ore_redstone.name=Void Redstone Ore
 
-# ORES - THAUMIC FRACTURE
+# -- ORES - THAUMIC FRACTURE
 tile.thaumicfracture:infused_void_stone_aer.name=Aer Infused Void Stone
 tile.thaumicfracture:infused_void_stone_ignis.name=Ignis Infused Void Stone
 tile.thaumicfracture:infused_void_stone_aqua.name=Aqua Infused Void Stone
@@ -27,26 +33,22 @@ tile.thaumicfracture:infused_void_stone_ordo.name=Ordo Infused Void Stone
 tile.thaumicfracture:infused_void_stone_perditio.name=Perditio Infused Void Stone
 tile.thaumicfracture:infused_void_stone_vitium.name=Vitium Infused Void Stone
 
-# ORES - THAUMCRAFT
-tile.thaumicfracture:void_ore_amber.name=Void Amber Bearing Stone
-tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore
-
-# ORES - APPLIED ENERGISTICS
+# -- ORES - APPLIED ENERGISTICS
 tile.thaumicfracture:void_ore_certus_quartz.name=Void Certus Quartz Ore
 tile.thaumicfracture:void_ore_certus_quartz_charged.name=Void Charged Certus Quartz Ore
 
-# ORES - ARS MAGICA 2
+# -- ORES - ARS MAGICA 2
 tile.thaumicfracture:void_ore_blue_topaz.name=Void Blue Topaz Ore
 tile.thaumicfracture:void_ore_chimerite.name=Void Chimerite Ore
 tile.thaumicfracture:void_ore_vinteum.name=Void Vinteum Ore
 
-# ORES - EB WIZARDRY
+# -- ORES - EB WIZARDRY
 tile.thaumicfracture:void_ore_magic_crystal.name=Void Crystal Ore
 
-# ORES - FORESTRY
+# -- ORES - FORESTRY
 tile.thaumicfracture:void_ore_apatite.name=Void Apatite Ore
 
-# ORES - GEMS
+# -- ORES - GEMS
 tile.thaumicfracture:void_ore_amethyst.name=Void Amethyst Ore
 tile.thaumicfracture:void_ore_malachite.name=Void Malachite Ore
 tile.thaumicfracture:void_ore_peridot.name=Void Peridot Ore
@@ -55,7 +57,7 @@ tile.thaumicfracture:void_ore_sapphire.name=Void Sapphire Ore
 tile.thaumicfracture:void_ore_tanzanite.name=Void Tanzanite Ore
 tile.thaumicfracture:void_ore_topaz.name=Void Topaz Ore
 
-# ORES - METALS
+# -- ORES - METALS
 tile.thaumicfracture:void_ore_aluminum.name=Void Aluminum Ore
 tile.thaumicfracture:void_ore_copper.name=Void Copper Ore
 tile.thaumicfracture:void_ore_iridium.name=Void Iridium Ore
@@ -69,6 +71,13 @@ tile.thaumicfracture:void_ore_tin.name=Void Tin Ore
 tile.thaumicfracture:void_ore_uranium.name=Void Uranium Ore
 tile.thaumicfracture:void_ore_zinc.name=Void Zinc Ore
 
-# ORES - MISCELLANEOUS
+# -- ORES - MISCELLANEOUS
 tile.thaumicfracture:void_ore_saltpeter.name=Void Saltpeter Ore
 tile.thaumicfracture:void_ore_sulfur.name=Void Sulfur Ore
+
+# -- ORES - THAUMCRAFT
+tile.thaumicfracture:void_ore_amber.name=Void Amber Bearing Stone
+tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore
+
+# Tooltips
+tooltip.thaumicfracture:fracture_knife.creative=CREATIVE: Sneak right-click to enter or leave The Ways Between
