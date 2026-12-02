@@ -22,7 +22,7 @@ public class TeleporterWaysBetween implements ITeleporter {
 
     @Override
     public void placeEntity(World world, Entity entity, float yaw) {
-        BlockPos portalPos = this.findNearestPortal(world, entity.getPosition(), 128);
+        BlockPos portalPos = this.findNearestPortal(world, entity.getPosition(), 256);
         double x;
         double y;
         double z;
@@ -52,7 +52,9 @@ public class TeleporterWaysBetween implements ITeleporter {
     public BlockPos findNearestPortal(World world, BlockPos pos, double maxDistance) {
         BlockPos structurePos = world.findNearestStructure(LibNames.STRUCTURE_PORTAL, pos, false);
         if (structurePos != null) {
-            if (pos.distanceSq(structurePos) <= (maxDistance * maxDistance)) {
+            double distX = structurePos.getX() - pos.getX();
+            double distZ = structurePos.getZ() - pos.getZ();
+            if (Math.sqrt(distX * distX + distZ * distZ) <= maxDistance) {
                 return structurePos;
             }
         }
