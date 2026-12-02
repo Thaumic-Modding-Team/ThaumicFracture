@@ -1,5 +1,7 @@
 package mod.emt.thaumicfracture.items;
 
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Multimap;
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
 import mod.emt.thaumicfracture.config.ConfigHandlerTF;
@@ -15,31 +17,41 @@ import mod.emt.thaumicfracture.utils.misc.SerializablePosition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Enchantments;
+import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemSword;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IRarity;
+import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.ThaumcraftMaterials;
+import thaumcraft.api.items.ItemsTC;
+import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.entities.EntityFluxRift;
 import thecodex6824.thaumicaugmentation.api.TASounds;
 
 import java.util.List;
 import java.util.Objects;
 
-public class ItemFractureKnife extends Item {
+public class ItemFractureKnife extends ItemSword {
     private static final int TELEPORT_DURATION = 100;
 
     //NBT
@@ -50,10 +62,31 @@ public class ItemFractureKnife extends Item {
     private static final String TELEPORT_TICKS = "TeleportTicks";
 
     public ItemFractureKnife() {
+        super(ThaumcraftMaterials.TOOLMAT_VOID);
         this.setRegistryName(ThaumicFracture.MOD_ID, "fracture_knife");
         this.setTranslationKey(Objects.requireNonNull(this.getRegistryName()).toString());
         this.setCreativeTab(ThaumicFracture.tabTF);
-        this.setMaxStackSize(1);
+        this.setMaxDamage(0);
+    }
+
+    @Override
+    public @NotNull Multimap<String, AttributeModifier> getAttributeModifiers(@NotNull EntityEquipmentSlot slot, @NotNull ItemStack stack) {
+        Multimap<String, AttributeModifier> multimap = HashMultimap.create();
+        if (slot == EntityEquipmentSlot.MAINHAND) {
+            multimap.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Weapon modifier", 3.0 + ThaumcraftMaterials.TOOLMAT_VOID.getAttackDamage(), Constants.AttributeModifierOperation.ADD));
+            multimap.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Weapon modifier", -2.0, Constants.AttributeModifierOperation.ADD));
+        }
+        return multimap;
+    }
+
+    @Override
+    public boolean isEnchantable(@NotNull ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public boolean canApplyAtEnchantingTable(@NotNull ItemStack stack, @NotNull Enchantment enchantment) {
+        return enchantment != Enchantments.MENDING && enchantment != Enchantments.UNBREAKING && super.canApplyAtEnchantingTable(stack, enchantment);
     }
 
     @Override
