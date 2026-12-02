@@ -5,7 +5,6 @@ import mod.emt.thaumicfracture.utils.libs.LibNames;
 import mod.emt.thaumicfracture.utils.misc.SerializablePosition;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.Style;
@@ -13,7 +12,6 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ITeleporter;
-import thaumcraft.api.blocks.BlocksTC;
 
 public class TeleporterWaysBetween implements ITeleporter {
     private final SerializablePosition previousPosition;
@@ -24,30 +22,41 @@ public class TeleporterWaysBetween implements ITeleporter {
 
     @Override
     public void placeEntity(World world, Entity entity, float yaw) {
-        BlockPos structurePos = world.findNearestStructure(LibNames.STRUCTURE_PORTAL, entity.getPosition(), false);
-        if(structurePos != null) {
-            double x = structurePos.getX() + 0.5;
-            double y = structurePos.getY() + 1.0;
-            double z = structurePos.getZ() + 0.5;
-            entity.setLocationAndAngles(x, y, z, yaw, entity.rotationPitch);
-            entity.motionX = 0.0D;
-            entity.motionY = 0.0D;
-            entity.motionZ = 0.0D;
+        BlockPos portalPos = this.findNearestPortal(world, entity.getPosition(), 128);
+        double x;
+        double y;
+        double z;
+
+        if(portalPos != null) {
+            x = portalPos.getX() + 0.5;
+            y = portalPos.getY() + 1.0;
+            z = portalPos.getZ() + 0.5;
         } else {
             BlockPos spawnPos = this.findEmptySpace(world, entity);
-            double x = spawnPos.getX() + 0.5D;
-            double y = spawnPos.getY();
-            double z = spawnPos.getZ() + 0.5D;
-            entity.setLocationAndAngles(x, y, z, yaw, entity.rotationPitch);
-            entity.motionX = 0.0D;
-            entity.motionY = 0.0D;
-            entity.motionZ = 0.0D;
-            world.setBlockState(new BlockPos(x, y, z), BlocksTC.nitor.get(EnumDyeColor.PURPLE).getDefaultState());
+            x = spawnPos.getX() + 0.5D;
+            y = spawnPos.getY();
+            z = spawnPos.getZ() + 0.5D;
             entity.sendMessage(new TextComponentTranslation("chat.thaumicfracture:teleport.lost").setStyle(new Style().setColor(TextFormatting.DARK_PURPLE)));
         }
+
+        entity.setLocationAndAngles(x, y, z, yaw, entity.rotationPitch);
+        entity.motionX = 0.0D;
+        entity.motionY = 0.0D;
+        entity.motionZ = 0.0D;
+
         if(entity instanceof EntityPlayer) {
             PlayerHelper.savePlayerPosition(world.provider.getDimension(), (EntityPlayer) entity, this.previousPosition);
         }
+    }
+
+    public BlockPos findNearestPortal(World world, BlockPos pos, double maxDistance) {
+        BlockPos structurePos = world.findNearestStructure(LibNames.STRUCTURE_PORTAL, pos, false);
+        if (structurePos != null) {
+            if (pos.distanceSq(structurePos) <= (maxDistance * maxDistance)) {
+                return structurePos;
+            }
+        }
+        return null;
     }
 
     public BlockPos findEmptySpace(World world, Entity entity) {
