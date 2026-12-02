@@ -46,9 +46,9 @@ public class WorldSavedDataTF extends WorldSavedData {
 
     @Override
     public void readFromNBT(@NotNull NBTTagCompound nbt) {
+        //Structure Data
         this.structurePositions.clear();
         NBTTagCompound structureTag = nbt.getCompoundTag("structureData");
-
         for(String key : structureTag.getKeySet()) {
             this.structurePositions.putIfAbsent(key, new HashSet<>());
             NBTTagList list = structureTag.getTagList(key, Constants.NBT.TAG_LONG);
@@ -59,10 +59,20 @@ public class WorldSavedDataTF extends WorldSavedData {
                 this.structurePositions.get(key).add(pos);
             }
         }
+
+        //Teleport Data
+        this.savedPlayerPositions.clear();
+        NBTTagCompound savedPosTag = nbt.getCompoundTag("playerPositions");
+        for(String key : savedPosTag.getKeySet()) {
+            UUID playerId = UUID.fromString(key);
+            SerializablePosition position = new SerializablePosition(savedPosTag.getCompoundTag(key));
+            this.savedPlayerPositions.put(playerId, position);
+        }
     }
 
     @Override
     public @NotNull NBTTagCompound writeToNBT(@NotNull NBTTagCompound compound) {
+        //Structure Data
         NBTTagCompound structureData = new NBTTagCompound();
         this.structurePositions.forEach((name, positions) -> {
             NBTTagList posList = new NBTTagList();
@@ -72,6 +82,12 @@ public class WorldSavedDataTF extends WorldSavedData {
             structureData.setTag(name, posList);
         });
         compound.setTag("structureData", structureData);
+
+        //Teleportation Data
+        NBTTagCompound positionsTag = new NBTTagCompound();
+        this.savedPlayerPositions.forEach((playerId, position) -> positionsTag.setTag(playerId.toString(), position.serializeNBT()));
+        compound.setTag("playerPositions", positionsTag);
+
         return compound;
     }
 }
