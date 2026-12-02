@@ -3,6 +3,8 @@ package mod.emt.thaumicfracture.proxy;
 import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.dimension.ambience.WaysBetweenSoundEventHandler;
 import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
+import mod.emt.thaumicfracture.network.PacketHandler;
+import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import net.minecraftforge.common.MinecraftForge;
@@ -12,6 +14,7 @@ public class CommonProxy {
         // TODO: Configurable dimension?
         if (ModIds.thaumic_augmentation.isLoaded) {
             ModDimensionsTF.init();
+            PacketHandler.init();
         }
     }
 
@@ -27,5 +30,9 @@ public class CommonProxy {
         OreVeinGenerator.loadOreGenSettingsFromConfig();
     }
 
-    public void playKeystoneSound(TileEldritchPlatformCenter tile) {}
+    public void handleTeleportFX(PacketTeleportFX message) {
+    }
+
+    public void playKeystoneSound(TileEldritchPlatformCenter tile) {
+    }
 }
