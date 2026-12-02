@@ -178,7 +178,7 @@ public class ItemFractureKnife extends Item {
         tag.setUniqueId(TELEPORT_OWNER, player.getUniqueID());
 
         player.getCooldownTracker().setCooldown(this, 5 * 20);
-        world.playSound(null, player.getPosition(), TASounds.ALTAR_SUMMON, SoundCategory.PLAYERS, 1.0F, 1.0F);
+        world.playSound(null, player.getPosition(), TASounds.ALTAR_SUMMON, SoundCategory.PLAYERS, 3.0F, 1.0F);
         this.updateTeleportAnimation(world, player, rift != null ? rift.getEntityId() : -1, platform, 0.0F, false);
     }
 
