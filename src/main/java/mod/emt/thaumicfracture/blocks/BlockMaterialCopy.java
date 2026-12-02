@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.blocks;
 
+import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.api.item.IOreDictProvider;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -23,7 +24,6 @@ import thaumcraft.api.ThaumcraftMaterials;
 import java.util.List;
 import java.util.Random;
 
-// TODO: Should also have support for ores that drop experience (coal, diamond, emerald, lapis, etc)
 public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProvider {
     private IBlockState cachedState;
     private final Block toCopyBlock;
@@ -61,7 +61,8 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
     public float getBlockHardness(@NotNull IBlockState blockState, @NotNull World worldIn, @NotNull BlockPos pos) {
         try {
             return this.getCopiedState().getBlockHardness(worldIn, pos);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
             return super.getBlockHardness(blockState, worldIn, pos);
         }
     }
@@ -70,7 +71,8 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
     public float getExplosionResistance(@NotNull World world, @NotNull BlockPos pos, @Nullable Entity exploder, @NotNull Explosion explosion) {
         try {
             return this.getCopiedState().getBlock().getExplosionResistance(world, pos, exploder, explosion);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
             return super.getExplosionResistance(world, pos, exploder, explosion);
         }
     }
@@ -85,7 +87,8 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
     public @NotNull SoundType getSoundType(@NotNull IBlockState state, @NotNull World world, @NotNull BlockPos pos, @Nullable Entity entity) {
         try {
             return this.getCopiedState().getBlock().getSoundType(state, world, pos, entity);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
             return super.getSoundType(state, world, pos, entity);
         }
     }
@@ -95,7 +98,8 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
     public int getLightValue(@NotNull IBlockState state, @NotNull IBlockAccess world, @NotNull BlockPos pos) {
         try {
             return this.getCopiedState().getLightValue(world, pos);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
             return this.getCopiedState().getLightValue();
         }
     }
@@ -133,7 +137,8 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
             } else {
                 drops.add(new ItemStack(this));
             }
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
             drops.add(new ItemStack(this));
         }
     }
@@ -142,11 +147,24 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
     @Override
     public boolean canSilkHarvest(@NotNull World world, @NotNull BlockPos pos, @NotNull IBlockState state, @NotNull EntityPlayer player) {
         try {
-            return this.getCopiedState().getBlock().canSilkHarvest(world, pos, state, player);
-        } catch (Exception ignored) {
+            IBlockState copied = this.getCopiedState();
+            return copied.getBlock().canSilkHarvest(world, pos, copied, player);
+        } catch (Exception e) {
             //TODO: This needs an AT, mixin or reflection to access
             //  return this.getCopiedState().getBlock().canSilkHarvest();
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
             return super.canSilkHarvest(world, pos, state, player);
+        }
+    }
+
+    @Override
+    public int getExpDrop(@NotNull IBlockState state, @NotNull IBlockAccess world, @NotNull BlockPos pos, int fortune) {
+        try {
+            IBlockState copied = this.getCopiedState();
+            return copied.getBlock().getExpDrop(copied, world, pos, fortune);
+        }catch (Exception e) {
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            return super.getExpDrop(state, world, pos, fortune);
         }
     }
 
@@ -154,7 +172,8 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
     public @Nullable String getHarvestTool(@NotNull IBlockState state) {
         try {
             return this.getCopiedState().getBlock().getHarvestTool(state);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
             return super.getHarvestTool(state);
         }
     }
