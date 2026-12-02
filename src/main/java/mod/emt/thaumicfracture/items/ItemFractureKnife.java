@@ -5,6 +5,7 @@ import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
 import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.dimension.TeleporterWaysBetween;
 import mod.emt.thaumicfracture.network.PacketHandler;
+import mod.emt.thaumicfracture.network.packets.PacketPlayerSwingArm;
 import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.utils.helpers.PlayerHelper;
 import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
@@ -80,11 +81,13 @@ public class ItemFractureKnife extends Item {
                     this.pointToPortal(player);
                 }
 
+                PacketHandler.INSTANCE.sendTo(new PacketPlayerSwingArm(hand), (EntityPlayerMP) player);
                 return new ActionResult<>(EnumActionResult.SUCCESS, stack);
             } else {
                 //Right-clicking a rift to teleport to The Ways Between
                 RayTraceResult trace = PlayerHelper.rayTraceEntities(player, 1.0F);
                 if(trace != null && trace.typeOfHit == RayTraceResult.Type.ENTITY && trace.entityHit instanceof EntityFluxRift) {
+                    PacketHandler.INSTANCE.sendTo(new PacketPlayerSwingArm(hand), (EntityPlayerMP) player);
                     this.startTeleport(world, player, stack, (EntityFluxRift) trace.entityHit, false);
                     return new ActionResult<>(EnumActionResult.SUCCESS, stack);
                 }
