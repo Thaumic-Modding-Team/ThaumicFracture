@@ -1,9 +1,14 @@
 package mod.emt.thaumicfracture.proxy;
 
+import mod.emt.thaumicfracture.client.fx.FXFractureTeleport;
 import mod.emt.thaumicfracture.client.sound.SoundEldritchPlatformKeystone;
+import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.SoundHandler;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
+import thaumcraft.common.entities.EntityFluxRift;
 import thecodex6824.thaumicaugmentation.api.TASounds;
 
 import java.util.Map;
@@ -29,6 +34,40 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void postInit() {
         super.postInit();
+    }
+
+    @Override
+    public void handleTeleportFX(PacketTeleportFX message) {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.addScheduledTask(() -> {
+            if (mc.world == null || mc.world.provider.getDimension() != message.dimension) {
+                return;
+            }
+
+            // TODO: Spawn particles after teleporting
+            /*if (message.finished) {
+                FXFractureTeleport.spawnBurst(message.x, message.y, message.z);
+                return;
+            }*/
+
+            Entity entity = mc.world.getEntityByID(message.playerId);
+            if (!(entity instanceof EntityPlayer)) {
+                return;
+            }
+
+            EntityPlayer player = (EntityPlayer) entity;
+            EntityFluxRift rift = null;
+
+            if (message.riftId != -1) {
+                Entity source = mc.world.getEntityByID(message.riftId);
+
+                if (source instanceof EntityFluxRift) {
+                    rift = (EntityFluxRift) source;
+                }
+            }
+
+            FXFractureTeleport.spawnParticles(player, rift, message.platform, message.progress);
+        });
     }
 
     @Override
