@@ -80,7 +80,7 @@ public class OreGenObjectWrapper {
     }
 
     public int getVeinSize(Random rand) {
-        return rand.nextInt(this.getMaxVeinSize() - this.getMinVeinSize()) + this.getMaxVeinSize();
+        return this.getMinVeinSize() + rand.nextInt(this.getMaxVeinSize() - this.getMinVeinSize() + 1);
     }
 
     public int getMinVeinsPerChunk() {

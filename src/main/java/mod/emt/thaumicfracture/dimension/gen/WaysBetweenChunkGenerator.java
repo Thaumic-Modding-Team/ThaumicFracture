@@ -84,14 +84,25 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
         return chunk;
     }
 
-    // TODO: Very early stage, should be made easier to control and add new ore veins
+    //TODO: Still rather WIP, we should see if it works how we want it or not
     private void generateOres(ChunkPrimer primer, int chunkX, int chunkZ) {
-
         List<OreGenObjectWrapper> wrappers = OreVeinGenerator.getOreGenSettings();
+        Random random = new Random(world.getSeed() + chunkX * 341873128712L + chunkZ * 132897987541L);
 
         //TODO: Ore generation should fire the TerrainGen.generateOre() event
-        Random random = new Random(world.getSeed() + chunkX * 341873128712L + chunkZ * 132897987541L);
-        OreVeinGenerator.generate(this.world, primer, chunkX, chunkZ, random, Blocks.DIAMOND_ORE.getDefaultState(), CAVE_STONE, 500, 5, 100);
+        for (OreGenObjectWrapper wrapper : wrappers) {
+            if (wrapper.isInvalid()) {
+                continue;
+            }
+
+            int veins = wrapper.getMinVeinsPerChunk() + random.nextInt(wrapper.getMaxVeinsPerChunk() - wrapper.getMinVeinsPerChunk() + 1);
+            for (int i = 0; i < veins; i++) {
+                if (random.nextFloat() >= wrapper.getVeinChance()) {
+                    continue;
+                }
+                OreVeinGenerator.generate(this.world, primer, chunkX, chunkZ, random, wrapper.getRandomOre(random), CAVE_STONE, wrapper.getVeinSize(random), wrapper.getMinY(), wrapper.getMaxY());
+            }
+        }
     }
 
     @Override
