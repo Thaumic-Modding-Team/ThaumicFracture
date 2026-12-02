@@ -62,7 +62,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         try {
             return this.getCopiedState().getBlockHardness(worldIn, pos);
         } catch (Exception e) {
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             return super.getBlockHardness(blockState, worldIn, pos);
         }
     }
@@ -72,7 +72,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         try {
             return this.getCopiedState().getBlock().getExplosionResistance(world, pos, exploder, explosion);
         } catch (Exception e) {
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             return super.getExplosionResistance(world, pos, exploder, explosion);
         }
     }
@@ -88,7 +88,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         try {
             return this.getCopiedState().getBlock().getSoundType(state, world, pos, entity);
         } catch (Exception e) {
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             return super.getSoundType(state, world, pos, entity);
         }
     }
@@ -99,7 +99,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         try {
             return this.getCopiedState().getLightValue(world, pos);
         } catch (Exception e) {
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             return this.getCopiedState().getLightValue();
         }
     }
@@ -138,7 +138,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
                 drops.add(new ItemStack(this));
             }
         } catch (Exception e) {
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             drops.add(new ItemStack(this));
         }
     }
@@ -150,9 +150,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
             IBlockState copied = this.getCopiedState();
             return copied.getBlock().canSilkHarvest(world, pos, copied, player);
         } catch (Exception e) {
-            //TODO: This needs an AT, mixin or reflection to access
-            //  return this.getCopiedState().getBlock().canSilkHarvest();
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             return super.canSilkHarvest(world, pos, state, player);
         }
     }
@@ -163,7 +161,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
             IBlockState copied = this.getCopiedState();
             return copied.getBlock().getExpDrop(copied, world, pos, fortune);
         }catch (Exception e) {
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             return super.getExpDrop(state, world, pos, fortune);
         }
     }
@@ -173,7 +171,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         try {
             return this.getCopiedState().getBlock().getHarvestTool(state);
         } catch (Exception e) {
-            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture github.", this.getRegistryName(), e);
+            ThaumicFracture.LOGGER.error("An error has occurred processing copied block {}. Please report this issue to the Thaumic Fracture GitHub.", this.getRegistryName(), e);
             return super.getHarvestTool(state);
         }
     }
