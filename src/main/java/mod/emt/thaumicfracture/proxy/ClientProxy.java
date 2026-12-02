@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.proxy;
 
 import mod.emt.thaumicfracture.client.fx.FXFractureTeleport;
 import mod.emt.thaumicfracture.client.sound.SoundEldritchPlatformKeystone;
+import mod.emt.thaumicfracture.network.packets.PacketPortalFX;
 import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import net.minecraft.client.Minecraft;
@@ -34,6 +35,17 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void postInit() {
         super.postInit();
+    }
+
+    @Override
+    public void handlePortalFX(PacketPortalFX message) {
+        Minecraft mc = Minecraft.getMinecraft();
+
+        mc.addScheduledTask(() -> {
+            if (mc.world != null && mc.player != null) {
+                FXFractureTeleport.spawnPortalParticles(mc.player, message.x, message.y, message.z);
+            }
+        });
     }
 
     @Override

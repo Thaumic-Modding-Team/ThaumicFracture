@@ -6,6 +6,7 @@ import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.dimension.TeleporterWaysBetween;
 import mod.emt.thaumicfracture.network.PacketHandler;
 import mod.emt.thaumicfracture.network.packets.PacketPlayerSwingArm;
+import mod.emt.thaumicfracture.network.packets.PacketPortalFX;
 import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.utils.helpers.PlayerHelper;
 import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
@@ -238,11 +239,13 @@ public class ItemFractureKnife extends Item {
     public void pointToPortal(EntityPlayer player) {
         //Particles pointing to portal
         BlockPos portalPos = player.world.findNearestStructure(LibNames.STRUCTURE_PORTAL, player.getPosition(), false);
-        if(portalPos != null) {
+        if (portalPos != null && player instanceof EntityPlayerMP) {
             double x = portalPos.getX() + 0.5D;
             double y = portalPos.getY() + 0.5D;
             double z = portalPos.getZ() + 0.5D;
-            // TODO: Network message spawning particles pointing to the portal
+            PacketHandler.INSTANCE.sendTo(new PacketPortalFX(x, y, z), (EntityPlayerMP) player);
+            player.world.playSound(null, player.getPosition(), TASounds.IMPULSE_CANNON_BEAM_END, SoundCategory.PLAYERS, 1.5F, 1.5F);
+            player.getCooldownTracker().setCooldown(this, 20);
         }
     }
 

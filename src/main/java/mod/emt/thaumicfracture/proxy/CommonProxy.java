@@ -4,6 +4,7 @@ import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.dimension.ambience.WaysBetweenSoundEventHandler;
 import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
 import mod.emt.thaumicfracture.network.PacketHandler;
+import mod.emt.thaumicfracture.network.packets.PacketPortalFX;
 import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
@@ -28,6 +29,9 @@ public class CommonProxy {
 
     public void postInit() {
         OreVeinGenerator.loadOreGenSettingsFromConfig();
+    }
+
+    public void handlePortalFX(PacketPortalFX message) {
     }
 
     public void handleTeleportFX(PacketTeleportFX message) {
