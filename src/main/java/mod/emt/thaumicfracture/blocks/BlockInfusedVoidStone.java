@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.blocks;
 
+import net.minecraft.block.BlockMagma;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -80,7 +81,6 @@ public class BlockInfusedVoidStone extends AbstractBlockBase {
     @SideOnly(Side.CLIENT)
     @Override
     public int getPackedLightmapCoords(@NotNull IBlockState state, @NotNull IBlockAccess source, @NotNull BlockPos pos) {
-        //TODO: Custom lightmap based on aspect?
-        return super.getPackedLightmapCoords(state, source, pos);
+        return this.getAspect().getColor();
     }
 }
