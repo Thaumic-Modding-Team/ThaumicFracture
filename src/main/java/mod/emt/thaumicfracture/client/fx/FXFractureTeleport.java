@@ -229,6 +229,68 @@ public final class FXFractureTeleport {
         }
     }
 
+    public static void spawnPortalParticles(EntityPlayer player, double x, double y, double z) {
+        World world = player.world;
+        Vec3d origin = new Vec3d(player.posX, player.posY + player.height * 0.5D, player.posZ);
+        Vec3d target = new Vec3d(x, y, z);
+        Vec3d delta = target.subtract(origin);
+
+        if (delta.length() < 0.1D) {
+            return;
+        }
+
+        Vec3d direction = delta.normalize();
+        double distance = Math.min(64.0D, delta.length());
+        spawnPortalStreams(world, origin, direction, distance);
+        spawnPortalMotes(world, origin, direction, distance);
+    }
+
+    private static void spawnPortalMotes(World world, Vec3d origin, Vec3d direction, double distance) {
+        int count = 24;
+
+        for (int i = 0; i < count; i++) {
+            double sx = origin.x + (world.rand.nextDouble() - 0.5D) * 0.8D;
+            double sy = origin.y + (world.rand.nextDouble() - 0.5D) * 0.8D;
+            double sz = origin.z + (world.rand.nextDouble() - 0.5D) * 0.8D;
+            float red;
+            float green;
+            float blue;
+
+            switch (world.rand.nextInt(3)) {
+                case 0:
+                    red = 0.2F;
+                    green = 0.55F;
+                    blue = 1.0F;
+                    break;
+                case 1:
+                    red = 0.15F;
+                    green = 1.0F;
+                    blue = 0.85F;
+                    break;
+                default:
+                    red = 0.25F;
+                    green = 0.9F;
+                    blue = 0.45F;
+                    break;
+            }
+
+            double travelDistance = distance * (0.65D + world.rand.nextDouble() * 0.35D);
+            Vec3d target = origin.add(direction.scale(travelDistance));
+            float scale = 0.8F + world.rand.nextFloat() * 0.4F;
+            ParticleEngine.addEffect(world, new FXRiftMote(world, target, sx, sy, sz, red, green, blue, scale, 1.0F));
+        }
+    }
+
+    private static void spawnPortalStreams(World world, Vec3d origin, Vec3d direction, double distance) {
+        for (int i = 0; i < 4; i++) {
+            Vec3d source = origin.add((world.rand.nextDouble() - 0.5D) * 0.8D, (world.rand.nextDouble() - 0.5D) * 0.8D, (world.rand.nextDouble() - 0.5D) * 0.8D);
+            Vec3d target = origin.add(direction.scale(distance));
+            float scale = 0.135F + world.rand.nextFloat() * 0.10F;
+            double speed = 0.3D + world.rand.nextDouble() * 0.15D;
+            ParticleEngine.addEffect(world, new FXFractureStream(world, source.x, source.y, source.z, target.x, target.y, target.z, world.rand.nextInt(10000), scale, speed));
+        }
+    }
+
     private static float getRiftSizeFactor(EntityFluxRift rift) {
         return MathHelper.clamp(rift.getRiftSize() / 100.0F, 0.1F, 2.0F);
     }
