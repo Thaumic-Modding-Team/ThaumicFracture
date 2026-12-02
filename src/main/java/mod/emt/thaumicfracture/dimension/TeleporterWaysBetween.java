@@ -1,29 +1,20 @@
 package mod.emt.thaumicfracture.dimension;
 
-import mod.emt.thaumicfracture.config.ConfigHandlerTF;
-import mod.emt.thaumicfracture.items.ItemFractureKnife;
-import mod.emt.thaumicfracture.registry.ModBlocksTF;
-import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import mod.emt.thaumicfracture.utils.helpers.PlayerHelper;
-import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
 import mod.emt.thaumicfracture.utils.libs.LibNames;
 import mod.emt.thaumicfracture.utils.misc.SerializablePosition;
-import mod.emt.thaumicfracture.utils.world.WorldSavedDataTF;
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.EnumDyeColor;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.text.Style;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ITeleporter;
-import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.blocks.BlocksTC;
 
-// TODO: This is a placeholder to get the item teleport to work
-// It should be reworked when the actual way to get to the dimension is done
 public class TeleporterWaysBetween implements ITeleporter {
     private final SerializablePosition previousPosition;
 
@@ -43,16 +34,70 @@ public class TeleporterWaysBetween implements ITeleporter {
             entity.motionY = 0.0D;
             entity.motionZ = 0.0D;
         } else {
-            double x = Math.floor(entity.posX) + 0.5D;
-            double z = Math.floor(entity.posZ) + 0.5D;
-            int y = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z)).getY();
+            BlockPos spawnPos = this.findEmptySpace(world, entity);
+            double x = spawnPos.getX() + 0.5D;
+            double y = spawnPos.getY();
+            double z = spawnPos.getZ() + 0.5D;
             entity.setLocationAndAngles(x, y, z, yaw, entity.rotationPitch);
             entity.motionX = 0.0D;
             entity.motionY = 0.0D;
             entity.motionZ = 0.0D;
+            world.setBlockState(new BlockPos(x, y, z), BlocksTC.nitor.get(EnumDyeColor.PURPLE).getDefaultState());
+            entity.sendMessage(new TextComponentTranslation("chat.thaumicfracture:teleport.lost").setStyle(new Style().setColor(TextFormatting.DARK_PURPLE)));
         }
         if(entity instanceof EntityPlayer) {
             PlayerHelper.savePlayerPosition(world.provider.getDimension(), (EntityPlayer) entity, this.previousPosition);
+        }
+    }
+
+    public BlockPos findEmptySpace(World world, Entity entity) {
+        int searchArea = 48;
+        int posX = MathHelper.floor(entity.posX);
+        int posY = 246;
+        int posZ = MathHelper.floor(entity.posZ);
+
+        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
+
+        for(int x = posX - searchArea; x <= posX + searchArea; x++) {
+            for(int z = posZ - searchArea; z <= posZ + searchArea; z++) {
+                if(world.isAirBlock(mutablePos.setPos(x, posY, z))) {
+                    BlockPos solid = this.findFirstSolidBlock(world, mutablePos);
+                    if(this.canEntityFit(world, solid, entity)) {
+                        return solid.up();
+                    }
+                }
+            }
+        }
+
+        BlockPos fallback = new BlockPos(posX, posY + 1.0, posZ);
+        this.createVoid(world, fallback);
+        return fallback;
+    }
+
+    public BlockPos findFirstSolidBlock(World world, BlockPos pos) {
+        while(world.isAirBlock(pos)) {
+            pos = pos.down();
+        }
+        return pos;
+    }
+
+    public boolean canEntityFit(World world, BlockPos pos, Entity entity) {
+        double height = entity.height;
+        for(int i = 0; i < height; i++) {
+            if(!world.isAirBlock(pos.up(i + 1))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void createVoid(World world, BlockPos pos) {
+        for(int x = -1; x <= 1; x++) {
+            for(int z = -1; z <= 1; z++) {
+                for(int y = 0; y < 3; y++) {
+                    world.setBlockToAir(pos.add(x, y, z));
+                }
+            }
         }
     }
 }

@@ -4,6 +4,9 @@ itemGroup.ThaumicFractureTab=Thaumic Fracture
 tile.thaumicfracture:eldritch_platform_center.name=Eldritch Platform Keystone
 tile.thaumicfracture:eldritch_platform.name=Eldritch Platform Structure
 
+# Chat
+chat.thaumicfracture:teleport.lost=You have gotten lost in The Ways Between. Search for a portal to escape.
+
 # COMMANDS
 command.thaumicfracture:invalid=Usage: /tfrac <reset|reload>
 command.thaumicfracture:reset.copied_ores.success=Loaded default copied ores. Restart game for changes to take effect.
