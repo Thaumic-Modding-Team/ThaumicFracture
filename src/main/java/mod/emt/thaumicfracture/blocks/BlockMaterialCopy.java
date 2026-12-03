@@ -52,12 +52,6 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
 
     @SuppressWarnings("deprecation")
     @Override
-    public @NotNull Material getMaterial(@NotNull IBlockState state) {
-        return this.getCopiedState().getMaterial();
-    }
-
-    @SuppressWarnings("deprecation")
-    @Override
     public float getBlockHardness(@NotNull IBlockState blockState, @NotNull World worldIn, @NotNull BlockPos pos) {
         try {
             return this.getCopiedState().getBlockHardness(worldIn, pos);
