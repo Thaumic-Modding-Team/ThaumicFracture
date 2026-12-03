@@ -19,6 +19,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.player.EntityPlayer;
@@ -34,8 +35,12 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IRarity;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -64,6 +69,17 @@ public class ItemFractureKnife extends ItemSword {
         this.setTranslationKey(Objects.requireNonNull(this.getRegistryName()).toString());
         this.setCreativeTab(ThaumicFracture.tabTF);
         this.setMaxDamage(0);
+        MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    @SubscribeEvent
+    public void hitEntity(LivingHurtEvent event) {
+        if(event.getSource().getImmediateSource() instanceof EntityPlayer) {
+            ItemStack heldStack = ((EntityPlayer) event.getSource().getImmediateSource()).getHeldItem(EnumHand.MAIN_HAND);
+            if(!heldStack.isEmpty() && heldStack.getItem() instanceof ItemFractureKnife) {
+                event.getSource().setDamageBypassesArmor();
+            }
+        }
     }
 
     @Override
