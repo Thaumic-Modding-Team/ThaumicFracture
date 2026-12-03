@@ -9,9 +9,9 @@
       }
     ],
     "requiredBlocks": [],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 156,
     "maxY": 248,
     "minVeinSize": 16,
@@ -168,9 +168,9 @@
       }
     ],
     "requiredBlocks": [],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 128,
     "maxY": 224,
     "minVeinSize": 12,
@@ -204,9 +204,9 @@
       }
     ],
     "requiredBlocks": [],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 128,
     "maxY": 248,
     "minVeinSize": 16,
@@ -579,9 +579,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 128,
     "maxY": 224,
     "minVeinSize": 12,
@@ -750,9 +750,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 128,
     "maxY": 248,
     "minVeinSize": 12,
@@ -824,9 +824,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 128,
     "maxY": 224,
     "minVeinSize": 12,
@@ -976,9 +976,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 64,
     "maxY": 192,
     "minVeinSize": 12,
@@ -1027,9 +1027,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 24,
     "maxY": 224,
     "minVeinSize": 12,
@@ -1165,9 +1165,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 64,
     "maxY": 224,
     "minVeinSize": 12,
@@ -1239,9 +1239,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 128,
     "maxY": 248,
     "minVeinSize": 12,
@@ -1382,9 +1382,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.3,
+    "minVeins": 2,
+    "maxVeins": 6,
+    "veinChance": 0.4,
     "minY": 128,
     "maxY": 248,
     "minVeinSize": 12,
