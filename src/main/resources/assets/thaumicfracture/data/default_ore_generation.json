@@ -305,8 +305,8 @@
     ],
     "requiredBlocks": [],
     "minVeins": 2,
-    "maxVeins": 8,
-    "veinChance": 0.3,
+    "maxVeins": 4,
+    "veinChance": 0.4,
     "minY": 80,
     "maxY": 224,
     "minVeinSize": 12,
@@ -332,9 +332,9 @@
       }
     ],
     "requiredBlocks": [],
-    "minVeins": 2,
-    "maxVeins": 8,
-    "veinChance": 0.1,
+    "minVeins": 1,
+    "maxVeins": 3,
+    "veinChance": 0.2,
     "minY": 24,
     "maxY": 80,
     "minVeinSize": 32,
@@ -653,8 +653,8 @@
         "meta": 0
       }
     ],
-    "minVeins": 0,
-    "maxVeins": 1,
+    "minVeins": 1,
+    "maxVeins": 3,
     "veinChance": 0.1,
     "minY": 4,
     "maxY": 64,
@@ -802,7 +802,7 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
+    "maxVeins": 3,
     "veinChance": 0.1,
     "minY": 8,
     "maxY": 64,
@@ -1291,7 +1291,7 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
+    "maxVeins": 3,
     "veinChance": 0.1,
     "minY": 12,
     "maxY": 80,
