@@ -1,11 +1,29 @@
 [
   {
-    "name": "coal_vein",
+    "name": "coal_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_coal",
         "meta": 0,
         "weight": 80
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 156,
+    "maxY": 248,
+    "minVeinSize": 16,
+    "maxVeinSize": 32
+  },
+  {
+    "name": "coal_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_coal",
+        "meta": 0,
+        "weight": 15
       },
       {
         "block": "thaumicfracture:void_ore_diamond",
@@ -14,16 +32,39 @@
       }
     ],
     "requiredBlocks": [],
-    "minVeins": 2,
-    "maxVeins": 8,
-    "veinChance": 0.5,
-    "minY": 24,
-    "maxY": 248,
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 64,
+    "maxY": 156,
     "minVeinSize": 32,
-    "maxVeinSize": 96
+    "maxVeinSize": 80
   },
   {
-    "name": "diamond_vein",
+    "name": "coal_deep_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_coal",
+        "meta": 0,
+        "weight": 5
+      },
+      {
+        "block": "thaumicfracture:void_ore_diamond",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.1,
+    "minY": 16,
+    "maxY": 64,
+    "minVeinSize": 32,
+    "maxVeinSize": 80
+  },
+  {
+    "name": "diamond_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_diamond",
@@ -33,15 +74,56 @@
     ],
     "requiredBlocks": [],
     "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.5,
-    "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxVeins": 3,
+    "veinChance": 0.3,
+    "minY": 24,
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
-    "name": "emerald_vein",
+    "name": "diamond_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_diamond",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 1,
+    "veinChance": 0.2,
+    "minY": 4,
+    "maxY": 48,
+    "minVeinSize": 24,
+    "maxVeinSize": 64
+  },
+  {
+    "name": "diamond_emerald_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_diamond",
+        "meta": 0,
+        "weight": 5
+      },
+      {
+        "block": "thaumicfracture:void_ore_emerald",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 1,
+    "veinChance": 0.05,
+    "minY": 4,
+    "maxY": 24,
+    "minVeinSize": 16,
+    "maxVeinSize": 80
+  },
+  {
+    "name": "emerald_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_emerald",
@@ -51,15 +133,51 @@
     ],
     "requiredBlocks": [],
     "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 1.0,
-    "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxVeins": 3,
+    "veinChance": 0.3,
+    "minY": 24,
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
-    "name": "gold_vein",
+    "name": "emerald_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_emerald",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 1,
+    "veinChance": 0.1,
+    "minY": 4,
+    "maxY": 48,
+    "minVeinSize": 24,
+    "maxVeinSize": 64
+  },
+  {
+    "name": "gold_small_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_gold",
+        "meta": 0,
+        "weight": 15
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 128,
+    "maxY": 224,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
+  },
+  {
+    "name": "gold_large_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_gold",
@@ -68,16 +186,16 @@
       }
     ],
     "requiredBlocks": [],
-    "minVeins": 2,
-    "maxVeins": 6,
-    "veinChance": 0.5,
-    "minY": 24,
-    "maxY": 224,
+    "minVeins": 1,
+    "maxVeins": 3,
+    "veinChance": 0.2,
+    "minY": 16,
+    "maxY": 128,
     "minVeinSize": 24,
     "maxVeinSize": 64
   },
   {
-    "name": "iron_vein",
+    "name": "iron_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_iron",
@@ -86,13 +204,77 @@
       }
     ],
     "requiredBlocks": [],
-    "minVeins": 2,
-    "maxVeins": 8,
-    "veinChance": 0.5,
-    "minY": 24,
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 248,
+    "minVeinSize": 16,
+    "maxVeinSize": 32
+  },
+  {
+    "name": "iron_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_iron",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 128,
     "minVeinSize": 32,
-    "maxVeinSize": 96
+    "maxVeinSize": 80
+  },
+  {
+    "name": "iron_copper_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_copper",
+        "meta": 0,
+        "weight": 50
+      },
+      {
+        "block": "thaumicfracture:void_ore_iron",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.3,
+    "minY": 196,
+    "maxY": 248,
+    "minVeinSize": 16,
+    "maxVeinSize": 32
+  },
+  {
+    "name": "iron_nickel_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_iron",
+        "meta": 0,
+        "weight": 15
+      },
+      {
+        "block": "thaumicfracture:void_ore_nickel",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 1,
+    "veinChance": 0.1,
+    "minY": 24,
+    "maxY": 128,
+    "minVeinSize": 32,
+    "maxVeinSize": 80
   },
   {
     "name": "lapis_lazuli_vein",
@@ -106,14 +288,14 @@
     "requiredBlocks": [],
     "minVeins": 2,
     "maxVeins": 4,
-    "veinChance": 0.5,
+    "veinChance": 0.3,
     "minY": 4,
     "maxY": 196,
     "minVeinSize": 24,
     "maxVeinSize": 64
   },
   {
-    "name": "quartz_vein",
+    "name": "quartz_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_quartz",
@@ -124,34 +306,75 @@
     "requiredBlocks": [],
     "minVeins": 2,
     "maxVeins": 8,
-    "veinChance": 0.5,
-    "minY": 24,
+    "veinChance": 0.3,
+    "minY": 80,
     "maxY": 224,
-    "minVeinSize": 32,
-    "maxVeinSize": 96
+    "minVeinSize": 12,
+    "maxVeinSize": 32
   },
   {
-    "name": "redstone_vein",
+    "name": "quartz_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_certus_quartz",
+        "meta": 0,
+        "weight": 7
+      },
+      {
+        "block": "thaumicfracture:void_ore_certus_quartz_charged",
+        "meta": 0,
+        "weight": 1
+      },
+      {
+        "block": "thaumicfracture:void_ore_quartz",
+        "meta": 0,
+        "weight": 80
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 2,
+    "maxVeins": 8,
+    "veinChance": 0.1,
+    "minY": 24,
+    "maxY": 80,
+    "minVeinSize": 32,
+    "maxVeinSize": 80
+  },
+  {
+    "name": "redstone_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_redstone",
         "meta": 0,
         "weight": 15
-      },
-      {
-        "block": "thaumicfracture:void_ore_cinnabar",
-        "meta": 0,
-        "weight": 1
       }
     ],
     "requiredBlocks": [],
     "minVeins": 2,
-    "maxVeins": 6,
-    "veinChance": 0.5,
-    "minY": 4,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 80,
     "maxY": 196,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
+  },
+  {
+    "name": "redstone_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_redstone",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 4,
+    "maxY": 80,
     "minVeinSize": 24,
-    "maxVeinSize": 64
+    "maxVeinSize": 80
   },
 
   {
@@ -166,11 +389,11 @@
     "requiredBlocks": [],
     "minVeins": 1,
     "maxVeins": 4,
-    "veinChance": 0.5,
+    "veinChance": 0.2,
     "minY": 24,
     "maxY": 248,
     "minVeinSize": 8,
-    "maxVeinSize": 32
+    "maxVeinSize": 24
   },
   {
     "name": "cinnabar_vein",
@@ -184,11 +407,11 @@
     "requiredBlocks": [],
     "minVeins": 1,
     "maxVeins": 4,
-    "veinChance": 0.5,
+    "veinChance": 0.2,
     "minY": 24,
     "maxY": 248,
     "minVeinSize": 8,
-    "maxVeinSize": 32
+    "maxVeinSize": 24
   },
 
   {
@@ -334,12 +557,12 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
-    "veinChance": 0.2,
+    "maxVeins": 1,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "apatite_vein",
@@ -356,16 +579,16 @@
         "meta": 0
       }
     ],
-    "minVeins": 2,
-    "maxVeins": 8,
-    "veinChance": 0.5,
-    "minY": 24,
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 224,
-    "minVeinSize": 32,
-    "maxVeinSize": 96
+    "minVeinSize": 12,
+    "maxVeinSize": 32
   },
   {
-    "name": "aluminum_vein",
+    "name": "aluminum_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_aluminum",
@@ -381,11 +604,62 @@
     ],
     "minVeins": 1,
     "maxVeins": 6,
-    "veinChance": 0.5,
-    "minY": 24,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 248,
+    "minVeinSize": 12,
+    "maxVeinSize": 32
+  },
+  {
+    "name": "aluminum_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_aluminum",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_aluminum",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 128,
+    "minVeinSize": 24,
+    "maxVeinSize": 64
+  },
+  {
+    "name": "aluminum_iron_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_aluminum",
+        "meta": 0,
+        "weight": 7
+      },
+      {
+        "block": "thaumicfracture:void_ore_iron",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_aluminum",
+        "meta": 0
+      }
+    ],
+    "minVeins": 0,
+    "maxVeins": 1,
+    "veinChance": 0.1,
+    "minY": 4,
+    "maxY": 64,
     "minVeinSize": 32,
-    "maxVeinSize": 96
+    "maxVeinSize": 80
   },
   {
     "name": "blue_topaz_vein",
@@ -403,12 +677,12 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 6,
-    "veinChance": 0.5,
-    "minY": 24,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 248,
-    "minVeinSize": 32,
-    "maxVeinSize": 64
+    "minVeinSize": 12,
+    "maxVeinSize": 48
   },
   {
     "name": "certus_quartz_vein",
@@ -430,9 +704,9 @@
         "meta": 0
       }
     ],
-    "minVeins": 2,
+    "minVeins": 1,
     "maxVeins": 4,
-    "veinChance": 0.5,
+    "veinChance": 0.3,
     "minY": 24,
     "maxY": 160,
     "minVeinSize": 24,
@@ -454,15 +728,15 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 6,
-    "veinChance": 0.5,
+    "maxVeins": 4,
+    "veinChance": 0.3,
     "minY": 24,
-    "maxY": 248,
-    "minVeinSize": 32,
-    "maxVeinSize": 64
+    "maxY": 196,
+    "minVeinSize": 12,
+    "maxVeinSize": 32
   },
   {
-    "name": "copper_vein",
+    "name": "copper_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_copper",
@@ -476,13 +750,64 @@
         "meta": 0
       }
     ],
-    "minVeins": 2,
-    "maxVeins": 8,
-    "veinChance": 0.5,
-    "minY": 24,
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 248,
-    "minVeinSize": 32,
-    "maxVeinSize": 96
+    "minVeinSize": 12,
+    "maxVeinSize": 24
+  },
+  {
+    "name": "copper_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_copper",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_copper",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.3,
+    "minY": 24,
+    "maxY": 128,
+    "minVeinSize": 24,
+    "maxVeinSize": 48
+  },
+  {
+    "name": "copper_gold_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_copper",
+        "meta": 0,
+        "weight": 7
+      },
+      {
+        "block": "thaumicfracture:void_ore_gold",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_copper",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.1,
+    "minY": 8,
+    "maxY": 64,
+    "minVeinSize": 24,
+    "maxVeinSize": 64
   },
   {
     "name": "lead_vein",
@@ -499,16 +824,76 @@
         "meta": 0
       }
     ],
-    "minVeins": 2,
-    "maxVeins": 6,
-    "veinChance": 0.5,
-    "minY": 24,
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 224,
-    "minVeinSize": 24,
-    "maxVeinSize": 64
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
-    "name": "magic_crystal_vein",
+    "name": "lead_silver_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_lead",
+        "meta": 0,
+        "weight": 7
+      },
+      {
+        "block": "thaumicfracture:void_ore_silver",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_lead",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 128,
+    "minVeinSize": 24,
+    "maxVeinSize": 48
+  },
+  {
+    "name": "lead_tin_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_lead",
+        "meta": 0,
+        "weight": 11
+      },
+      {
+        "block": "thaumicfracture:void_ore_tin",
+        "meta": 0,
+        "weight": 1
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_lead",
+        "meta": 0
+      },
+      {
+        "block": "thaumicfracture:void_ore_tin",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 128,
+    "minVeinSize": 24,
+    "maxVeinSize": 48
+  },
+  {
+    "name": "magic_crystal_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_magic_crystal",
@@ -525,10 +910,33 @@
     "minVeins": 1,
     "maxVeins": 6,
     "veinChance": 0.5,
-    "minY": 24,
+    "minY": 32,
     "maxY": 224,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
+  },
+  {
+    "name": "magic_crystal_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_magic_crystal",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_magic_crystal",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 1,
+    "veinChance": 0.1,
+    "minY": 24,
+    "maxY": 80,
     "minVeinSize": 24,
-    "maxVeinSize": 48
+    "maxVeinSize": 64
   },
   {
     "name": "malachite_vein",
@@ -546,12 +954,12 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
-    "veinChance": 0.2,
+    "maxVeins": 1,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "nickel_vein",
@@ -570,14 +978,42 @@
     ],
     "minVeins": 1,
     "maxVeins": 4,
-    "veinChance": 0.5,
-    "minY": 24,
+    "veinChance": 0.3,
+    "minY": 64,
     "maxY": 192,
-    "minVeinSize": 24,
-    "maxVeinSize": 48
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
-    "name": "osmium_vein",
+    "name": "nickel_iron_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_iron",
+        "meta": 0,
+        "weight": 1
+      },
+      {
+        "block": "thaumicfracture:void_ore_nickel",
+        "meta": 0,
+        "weight": 7
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_nickel",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 64,
+    "minVeinSize": 24,
+    "maxVeinSize": 64
+  },
+  {
+    "name": "osmium_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_osmium",
@@ -591,13 +1027,36 @@
         "meta": 0
       }
     ],
-    "minVeins": 2,
-    "maxVeins": 8,
-    "veinChance": 0.5,
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
     "minY": 24,
     "maxY": 224,
-    "minVeinSize": 32,
-    "maxVeinSize": 96
+    "minVeinSize": 12,
+    "maxVeinSize": 32
+  },
+  {
+    "name": "osmium_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_osmium",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_osmium",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 1,
+    "veinChance": 0.05,
+    "minY": 24,
+    "maxY": 80,
+    "minVeinSize": 24,
+    "maxVeinSize": 80
   },
   {
     "name": "peridot_vein",
@@ -615,12 +1074,12 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
-    "veinChance": 0.2,
+    "maxVeins": 1,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "platinum_vein",
@@ -661,12 +1120,12 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
-    "veinChance": 0.2,
+    "maxVeins": 1,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "sapphire_vein",
@@ -684,12 +1143,12 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
-    "veinChance": 0.2,
+    "maxVeins": 1,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "silver_vein",
@@ -706,11 +1165,39 @@
         "meta": 0
       }
     ],
-    "minVeins": 2,
-    "maxVeins": 6,
-    "veinChance": 0.5,
-    "minY": 24,
+    "minVeins": 1,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 64,
     "maxY": 224,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
+  },
+  {
+    "name": "silver_lead_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_lead",
+        "meta": 0,
+        "weight": 1
+      },
+      {
+        "block": "thaumicfracture:void_ore_silver",
+        "meta": 0,
+        "weight": 7
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_silver",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 80,
     "minVeinSize": 24,
     "maxVeinSize": 64
   },
@@ -730,15 +1217,15 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
-    "veinChance": 0.2,
+    "maxVeins": 1,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
-    "name": "tin_vein",
+    "name": "tin_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_tin",
@@ -754,11 +1241,62 @@
     ],
     "minVeins": 1,
     "maxVeins": 4,
-    "veinChance": 0.5,
-    "minY": 24,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 248,
-    "minVeinSize": 32,
-    "maxVeinSize": 96
+    "minVeinSize": 12,
+    "maxVeinSize": 24
+  },
+  {
+    "name": "tin_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_tin",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_tin",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 128,
+    "minVeinSize": 24,
+    "maxVeinSize": 48
+  },
+  {
+    "name": "tin_quartz_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_quartz",
+        "meta": 0,
+        "weight": 1
+      },
+      {
+        "block": "thaumicfracture:void_ore_tin",
+        "meta": 0,
+        "weight": 5
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_tin",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.1,
+    "minY": 12,
+    "maxY": 80,
+    "minVeinSize": 24,
+    "maxVeinSize": 80
   },
   {
     "name": "topaz_vein",
@@ -776,12 +1314,12 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 2,
-    "veinChance": 0.2,
+    "maxVeins": 1,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "uranium_vein",
@@ -799,10 +1337,10 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 4,
-    "veinChance": 0.5,
+    "maxVeins": 2,
+    "veinChance": 0.3,
     "minY": 4,
-    "maxY": 128,
+    "maxY": 80,
     "minVeinSize": 16,
     "maxVeinSize": 48
   },
@@ -822,15 +1360,15 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 3,
-    "veinChance": 0.5,
+    "maxVeins": 2,
+    "veinChance": 0.1,
     "minY": 4,
-    "maxY": 128,
-    "minVeinSize": 16,
-    "maxVeinSize": 48
+    "maxY": 80,
+    "minVeinSize": 12,
+    "maxVeinSize": 32
   },
   {
-    "name": "zinc_vein",
+    "name": "zinc_small_vein",
     "oreBlocks": [
       {
         "block": "thaumicfracture:void_ore_zinc",
@@ -845,11 +1383,34 @@
       }
     ],
     "minVeins": 1,
-    "maxVeins": 6,
-    "veinChance": 0.5,
-    "minY": 24,
+    "maxVeins": 4,
+    "veinChance": 0.3,
+    "minY": 128,
     "maxY": 248,
-    "minVeinSize": 32,
-    "maxVeinSize": 64
+    "minVeinSize": 12,
+    "maxVeinSize": 24
+  },
+  {
+    "name": "zinc_large_vein",
+    "oreBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_zinc",
+        "meta": 0,
+        "weight": 50
+      }
+    ],
+    "requiredBlocks": [
+      {
+        "block": "thaumicfracture:void_ore_zinc",
+        "meta": 0
+      }
+    ],
+    "minVeins": 1,
+    "maxVeins": 2,
+    "veinChance": 0.2,
+    "minY": 24,
+    "maxY": 128,
+    "minVeinSize": 24,
+    "maxVeinSize": 48
   }
 ]
