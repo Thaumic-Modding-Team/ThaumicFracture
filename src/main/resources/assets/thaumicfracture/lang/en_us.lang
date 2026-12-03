@@ -3,6 +3,8 @@ itemGroup.ThaumicFractureTab=Thaumic Fracture
 # BLOCKS
 tile.thaumicfracture:eldritch_platform_center.name=Eldritch Platform Keystone
 tile.thaumicfracture:eldritch_platform.name=Eldritch Platform Structure
+tile.thaumicfracture:ways_between_starfield.name=Ways Between Starfield
+
 
 # Chat
 chat.thaumicfracture:teleport.lost=You have gotten lost in The Ways Between. Search for a portal to escape.

@@ -3,8 +3,10 @@ package mod.emt.thaumicfracture.registry;
 import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
+import mod.emt.thaumicfracture.blocks.BlockStarfield;
 import mod.emt.thaumicfracture.client.model.BuiltInPortalFrameModel;
 import mod.emt.thaumicfracture.client.renderer.item.RenderItemPortalFrame;
+import mod.emt.thaumicfracture.client.renderer.item.RenderItemStarfield;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -71,6 +73,10 @@ public class RegistrarTF {
                 ModelLoader.setCustomStateMapper(block, new StateMap.Builder().ignore(IStarfieldGlassType.GLASS_TYPE).build());
                 item.setTileEntityItemStackRenderer(new RenderItemPortalFrame(block));
             }
+            if (block instanceof BlockStarfield) {
+                ModelLoader.setCustomStateMapper(block, new StateMap.Builder().ignore(IStarfieldGlassType.GLASS_TYPE).build());
+                item.setTileEntityItemStackRenderer(new RenderItemStarfield(block));
+            }
         });
         ModItemsTF.MOD_ITEMS.forEach(item -> {
             ModelResourceLocation loc = new ModelResourceLocation(Objects.requireNonNull(item.getRegistryName()), "inventory");
@@ -82,7 +88,7 @@ public class RegistrarTF {
     @SubscribeEvent
     public static void onModelBake(ModelBakeEvent event) {
         ModBlocksTF.MOD_BLOCKS.forEach(block -> {
-            if (block instanceof BlockPortalFrame) {
+            if (block instanceof BlockPortalFrame || block instanceof BlockStarfield) {
                 ModelResourceLocation loc = new ModelResourceLocation(Objects.requireNonNull(block.getRegistryName()), "inventory");
                 IBakedModel model = event.getModelRegistry().getObject(loc);
                 if (model != null) {
