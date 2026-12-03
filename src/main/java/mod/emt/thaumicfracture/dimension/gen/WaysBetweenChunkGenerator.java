@@ -80,7 +80,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
             biomeArray[i] = (byte) Biome.getIdForBiome(biomes[i]);
         }
 
-        chunk.generateSkylightMap();
+        chunk.resetRelightChecks();
         return chunk;
     }
 
