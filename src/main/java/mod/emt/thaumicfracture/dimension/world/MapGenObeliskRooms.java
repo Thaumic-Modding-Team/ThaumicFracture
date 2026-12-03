@@ -8,10 +8,12 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.MapGenBase;
 import org.jetbrains.annotations.NotNull;
@@ -23,13 +25,16 @@ import thecodex6824.thaumicaugmentation.api.block.property.IObeliskType;
 import thecodex6824.thaumicaugmentation.api.block.property.IObeliskType.ObeliskType;
 import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType;
 import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType.StoneType;
+import thecodex6824.thaumicaugmentation.common.block.BlockStarfieldGlass;
 
 import javax.annotation.Nullable;
 import java.util.*;
 
-// TODO: These shouldn't generate naturally, should only be spawned through a rift
 public class MapGenObeliskRooms extends MapGenBase {
     private static final IBlockState AIR = Blocks.AIR.getDefaultState();
+    private static final IBlockState FLOOR_STONE = ModBlocksTF.WAYS_BETWEEN_STARFIELD.getDefaultState();
+    private static final IBlockState PATH_STONE = BlocksTC.stoneEldritchTile.getDefaultState();
+    private static final IBlockState WALL_STONE = ModBlocksTF.WAYS_BETWEEN_STARFIELD.getDefaultState();
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_VOID);
 
     // Chamber Frequency
@@ -131,7 +136,6 @@ public class MapGenObeliskRooms extends MapGenBase {
 
     protected void carveChamber(World world, ChunkPrimer primer, int chunkX, int chunkZ, int centerX, int centerY, int centerZ, int radiusX, int radiusY, int radiusZ) {
         double totalShell = SHELL_SIZE + OUTER_SHELL_SIZE;
-
         int floorY = centerY - radiusY + 3;
         int minY = Math.max(6, centerY - radiusY - (int) Math.ceil(totalShell));
         int maxY = Math.min(world.getActualHeight() - 7, centerY + radiusY + (int) Math.ceil(totalShell));
@@ -140,6 +144,8 @@ public class MapGenObeliskRooms extends MapGenBase {
             for (int z = 0; z < 16; z++) {
                 int realX = chunkX * 16 + x;
                 int realZ = chunkZ * 16 + z;
+                int dx = realX - centerX;
+                int dz = realZ - centerZ;
 
                 for (int y = minY; y <= maxY; y++) {
                     IBlockState state = primer.getBlockState(x, y, z);
@@ -148,20 +154,38 @@ public class MapGenObeliskRooms extends MapGenBase {
                         continue;
                     }
 
-                    double dx = realX - centerX;
                     double dy = y - centerY;
-                    double dz = realZ - centerZ;
-                    double innerDistance = square(dx / radiusX) + square(dy / radiusY) + square(dz / radiusZ);
+                    double innerDistance = square((double) dx / radiusX) + square(dy / radiusY) + square((double) dz / radiusZ);
+                    double liningDistance = square(dx / (radiusX + SHELL_SIZE)) + square(dy / (radiusY + SHELL_SIZE)) + square(dz / (radiusZ + SHELL_SIZE));
                     double outerDistance = square(dx / (radiusX + totalShell)) + square(dy / (radiusY + totalShell)) + square(dz / (radiusZ + totalShell));
 
                     if (innerDistance <= 1.0D && y > floorY) {
                         primer.setBlockState(x, y, z, AIR);
+                    } else if (liningDistance <= 1.0D && y == floorY) {
+                        primer.setBlockState(x, y, z, getFloorState(dx, dz));
+                    } else if (liningDistance <= 1.0D && y > floorY) {
+                        primer.setBlockState(x, y, z, WALL_STONE);
                     } else if (outerDistance <= 1.0D) {
                         primer.setBlockState(x, y, z, VOID_STONE);
                     }
                 }
             }
         }
+    }
+
+    protected IBlockState getFloorState(int x, int z) {
+        int ax = Math.abs(x);
+        int az = Math.abs(z);
+
+        if (ax <= 1 || az <= 1) {
+            return PATH_STONE;
+        }
+
+        return FLOOR_STONE;
+    }
+
+    protected boolean isChamberStone(IBlockState state) {
+        return state.equals(WALL_STONE) || state.equals(FLOOR_STONE) || state.equals(PATH_STONE);
     }
 
     protected boolean isChamberTooClose(World world, int originX, int originZ, int centerX, int centerZ) {
@@ -283,7 +307,7 @@ public class MapGenObeliskRooms extends MapGenBase {
                     }
 
                     IBlockState state = primer.getBlockState(x, y, z);
-                    if (canReplaceBlock(state)) {
+                    if (canReplaceBlock(state) || isChamberStone(state)) {
                         primer.setBlockState(x, y, z, AIR);
                     }
                 }
@@ -292,11 +316,12 @@ public class MapGenObeliskRooms extends MapGenBase {
     }
 
     protected void populateChamber(World world, int chunkX, int chunkZ, Chamber chamber) {
-        BlockPos hole = getObeliskPosition(chamber);
-        if (isInPopulationRegion(hole, chunkX, chunkZ)) {
+        BlockPos center = getObeliskPosition(chamber);
+        if (isInPopulationRegion(center, chunkX, chunkZ)) {
             generateObelisk(world, chamber);
         }
         patchChamberHoles(world, chunkX, chunkZ, chamber);
+        initializeChamberGlass(world, chunkX, chunkZ, chamber);
     }
 
     protected boolean isInPopulationRegion(BlockPos pos, int chunkX, int chunkZ) {
@@ -336,7 +361,7 @@ public class MapGenObeliskRooms extends MapGenBase {
         for (int x = -PLATFORM_RADIUS; x <= PLATFORM_RADIUS; x++) {
             for (int z = -PLATFORM_RADIUS; z <= PLATFORM_RADIUS; z++) {
                 BlockPos pos = center.add(x, 0, z);
-                world.setBlockState(pos.down(), VOID_STONE, 2);
+                world.setBlockState(pos.down(), getFloorState(x, z), 2);
                 world.setBlockState(pos.up(), AIR, 2);
                 world.setBlockState(pos.up(2), AIR, 2);
 
@@ -386,8 +411,12 @@ public class MapGenObeliskRooms extends MapGenBase {
     }
 
     protected boolean canPreparePosition(World world, BlockPos pos) {
-        return pos.getY() >= 6 && pos.getY() < world.getActualHeight() - 6
-                && world.isBlockLoaded(pos) && (world.isAirBlock(pos) || canReplaceBlock(world.getBlockState(pos)));
+        if (pos.getY() < 6 || pos.getY() >= world.getActualHeight() - 6 || !world.isBlockLoaded(pos)) {
+            return false;
+        }
+
+        IBlockState state = world.getBlockState(pos);
+        return world.isAirBlock(pos) || canReplaceBlock(state) || state.equals(FLOOR_STONE) || state.equals(PATH_STONE);
     }
 
     protected void patchChamberHoles(World world, int chunkX, int chunkZ, Chamber chamber) {
@@ -414,7 +443,7 @@ public class MapGenObeliskRooms extends MapGenBase {
             return;
         }
 
-        world.setBlockState(pos, VOID_STONE, 2);
+        world.setBlockState(pos, FLOOR_STONE, 2);
     }
 
     protected BlockPos getWallPosition(Chamber chamber, EnumFacing side) {
@@ -428,6 +457,39 @@ public class MapGenObeliskRooms extends MapGenBase {
     protected double getChamberDistance(Chamber chamber, BlockPos pos, double expansion) {
         return square((pos.getX() - chamber.centerX) / (chamber.radiusX + expansion)) + square((pos.getY() - chamber.centerY) / (chamber.radiusY + expansion))
                 + square((pos.getZ() - chamber.centerZ) / (chamber.radiusZ + expansion));
+    }
+
+    protected void initializeChamberGlass(World world, int chunkX, int chunkZ, Chamber chamber) {
+        int minX = chunkX * 16;
+        int minZ = chunkZ * 16;
+        int minY = chamber.centerY - chamber.radiusY + 3;
+        int maxY = Math.min(world.getActualHeight() - 7, chamber.centerY + chamber.radiusY + (int) Math.ceil(SHELL_SIZE));
+
+        Chunk chunk = world.getChunk(chunkX, chunkZ);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
+        for (int x = minX; x < minX + 16; x++) {
+            for (int z = minZ; z < minZ + 16; z++) {
+                for (int y = minY; y <= maxY; y++) {
+                    pos.setPos(x, y, z);
+                    IBlockState state = chunk.getBlockState(pos);
+
+                    if (!(state.getBlock() instanceof BlockStarfieldGlass)) {
+                        continue;
+                    }
+
+                    TileEntity tile = chunk.getTileEntity(pos, Chunk.EnumCreateEntityType.CHECK);
+                    if (tile == null) {
+                        tile = state.getBlock().createTileEntity(world, state);
+
+                        if (tile != null) {
+                            world.setTileEntity(pos.toImmutable(), tile);
+                            tile.markDirty();
+                        }
+                    }
+                }
+            }
+        }
     }
 
     protected boolean isNearEntrance(Chamber chamber, BlockPos pos, double padding) {

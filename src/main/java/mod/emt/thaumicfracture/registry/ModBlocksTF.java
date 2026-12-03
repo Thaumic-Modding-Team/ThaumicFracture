@@ -19,6 +19,7 @@ import java.util.List;
 public class ModBlocksTF {
     public static Block ELDRITCH_PLATFORM_CENTER;
     public static Block ELDRITCH_PLATFORM;
+    public static Block WAYS_BETWEEN_STARFIELD;
     public static final List<Block> MOD_BLOCKS = new ArrayList<>();
     public static final List<BlockMaterialCopy> ORE_BLOCKS = new ArrayList<>();
     public static final List<BlockInfusedVoidStone> INFUSED_STONE = new ArrayList<>();
@@ -26,6 +27,7 @@ public class ModBlocksTF {
     public static void initBlocks() {
         MOD_BLOCKS.add(ELDRITCH_PLATFORM_CENTER = new BlockPortalFrameCenter("eldritch_platform_center"));
         MOD_BLOCKS.add(ELDRITCH_PLATFORM = new BlockPortalFrame("eldritch_platform"));
+        MOD_BLOCKS.add(WAYS_BETWEEN_STARFIELD = new BlockStarfield("ways_between_starfield"));
 
         for (ShardType shardType : ShardType.values()) {
             addInfusedVoidStone(shardType);
