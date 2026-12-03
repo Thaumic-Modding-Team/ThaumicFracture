@@ -70,9 +70,9 @@ public class NoiseGeneratorWorley {
         z *= 0.025;
         double[] pos = new double[]{x, y, z};
         double[] distances = new double[]{10.0, 10.0};
-        int cubeX = (int) x;
-        int cubeY = (int) y;
-        int cubeZ = (int) z;
+        int cubeX = MathHelper.floor(x);
+        int cubeY = MathHelper.floor(y);
+        int cubeZ = MathHelper.floor(z);
 
         addSamples(seed, distances, x, y, z, cubeX, cubeY, cubeZ);
         double x2 = pos[0] - cubeX;
