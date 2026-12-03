@@ -71,7 +71,6 @@ public class ModBlocksTF {
 
     public static void addVoidOre(BlockMaterialCopy block) {
         MOD_BLOCKS.add(block);
-        //TODO: Need to figure out what information is needed for the ore blocks so it can be stored here.
         ORE_BLOCKS.add(block);
     }
 

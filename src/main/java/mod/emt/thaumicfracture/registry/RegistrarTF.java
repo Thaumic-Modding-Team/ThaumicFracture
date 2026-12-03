@@ -1,6 +1,5 @@
 package mod.emt.thaumicfracture.registry;
 
-import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.api.item.IRecipeProvider;
 import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
@@ -38,10 +37,7 @@ public class RegistrarTF {
 
     @SubscribeEvent
     public static void registerBiomes(RegistryEvent.Register<Biome> event) {
-        // TODO: Configurable dimension?
-        if (ModIds.thaumic_augmentation.isLoaded) {
-            registerBiome(ModBiomesTF.WAYS_BETWEEN, "ways_between", BiomeDictionary.Type.COLD, BiomeDictionary.Type.SPARSE, BiomeDictionary.Type.SPOOKY, BiomeDictionary.Type.VOID);
-        }
+        registerBiome(ModBiomesTF.WAYS_BETWEEN, "ways_between", BiomeDictionary.Type.COLD, BiomeDictionary.Type.SPARSE, BiomeDictionary.Type.SPOOKY, BiomeDictionary.Type.VOID);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

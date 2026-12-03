@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// TODO: Very early stage, should be made easier to control and add new ore veins
 public class OreVeinGenerator {
     private static final List<OreGenObjectWrapper> ORE_GENERATION = new ArrayList<>();
 

@@ -84,7 +84,6 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
         return chunk;
     }
 
-    //TODO: Still rather WIP, we should see if it works how we want it or not
     private void generateOres(ChunkPrimer primer, int chunkX, int chunkZ) {
         List<OreGenObjectWrapper> wrappers = OreVeinGenerator.getOreGenSettings();
         Random random = new Random(world.getSeed() + chunkX * 341873128712L + chunkZ * 132897987541L);
