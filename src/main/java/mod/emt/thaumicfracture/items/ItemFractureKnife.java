@@ -26,7 +26,6 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Enchantments;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.EnumRarity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
 import net.minecraft.nbt.NBTTagCompound;
@@ -43,8 +42,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.ThaumcraftMaterials;
-import thaumcraft.api.items.ItemsTC;
-import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.entities.EntityFluxRift;
 import thecodex6824.thaumicaugmentation.api.TASounds;
 
@@ -274,7 +271,7 @@ public class ItemFractureKnife extends ItemSword {
         BlockPos portalPos = player.world.findNearestStructure(LibNames.STRUCTURE_PORTAL, player.getPosition(), false);
         if (portalPos != null && player instanceof EntityPlayerMP) {
             double x = portalPos.getX() + 0.5D;
-            double y = portalPos.getY() + 0.5D;
+            double y = portalPos.getY() + 6.5D;
             double z = portalPos.getZ() + 0.5D;
             PacketHandler.INSTANCE.sendTo(new PacketPortalFX(x, y, z), (EntityPlayerMP) player);
             player.world.playSound(null, player.getPosition(), TASounds.IMPULSE_CANNON_BEAM_END, SoundCategory.PLAYERS, 1.5F, 1.5F);
