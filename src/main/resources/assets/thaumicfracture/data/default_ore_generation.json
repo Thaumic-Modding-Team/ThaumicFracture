@@ -429,8 +429,8 @@
     "veinChance": 1.0,
     "minY": 24,
     "maxY": 248,
-    "minVeinSize": 6,
-    "maxVeinSize": 18
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "infused_stone_aqua_vein",
@@ -447,8 +447,8 @@
     "veinChance": 1.0,
     "minY": 24,
     "maxY": 248,
-    "minVeinSize": 6,
-    "maxVeinSize": 18
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "infused_stone_ignis_vein",
@@ -465,8 +465,8 @@
     "veinChance": 1.0,
     "minY": 24,
     "maxY": 248,
-    "minVeinSize": 6,
-    "maxVeinSize": 18
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "infused_stone_ordo_vein",
@@ -483,8 +483,8 @@
     "veinChance": 1.0,
     "minY": 24,
     "maxY": 248,
-    "minVeinSize": 6,
-    "maxVeinSize": 18
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "infused_stone_perditio_vein",
@@ -501,8 +501,8 @@
     "veinChance": 1.0,
     "minY": 24,
     "maxY": 248,
-    "minVeinSize": 6,
-    "maxVeinSize": 18
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "infused_stone_terra_vein",
@@ -519,8 +519,8 @@
     "veinChance": 1.0,
     "minY": 24,
     "maxY": 248,
-    "minVeinSize": 6,
-    "maxVeinSize": 18
+    "minVeinSize": 12,
+    "maxVeinSize": 24
   },
   {
     "name": "infused_stone_vitium_vein",
