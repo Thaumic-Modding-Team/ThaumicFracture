@@ -8,6 +8,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.util.Constants.BlockFlags;
 import org.jetbrains.annotations.NotNull;
 import thecodex6824.thaumicaugmentation.api.TABlocks;
+import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType;
 import thecodex6824.thaumicaugmentation.api.block.property.IUrnType;
 import thecodex6824.thaumicaugmentation.api.block.property.IUrnType.UrnType;
 
@@ -15,6 +16,8 @@ import javax.annotation.Nullable;
 import java.util.Random;
 
 public class UrnGenerator extends WorldGenerator {
+    private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, ITAStoneType.StoneType.STONE_VOID);
+
     // Min and Max Y for spawning
     private static final int COMMON_MIN_Y = 96;
     private static final int COMMON_MAX_Y = 192;
@@ -106,6 +109,10 @@ public class UrnGenerator extends WorldGenerator {
             }
 
             if (!world.isAirBlock(mutable.up())) {
+                continue;
+            }
+
+            if (!world.getBlockState(mutable.down()).equals(VOID_STONE)) {
                 continue;
             }
 
