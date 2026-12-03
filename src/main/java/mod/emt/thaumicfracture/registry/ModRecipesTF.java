@@ -17,8 +17,7 @@ import thecodex6824.thaumicaugmentation.api.TAItems;
 public class ModRecipesTF {
     public static void registerRecipes(IForgeRegistry<IRecipe> registry) {
         ThaumcraftApi.addInfusionCraftingRecipe(new ResourceLocation(ThaumicFracture.MOD_ID, "fracture_knife"), new InfusionRecipe(
-                //TODO: Match recipe to research
-                "TF_THE_WAYS_BETWEEN",
+                "TF_THE_WAYS_BETWEEN@2",
                 new ItemStack(ModItemsTF.FRACTURE_KNIFE),
                 10,
                 new AspectList().add(Aspect.DARKNESS, 150).add(Aspect.VOID, 150).add(Aspect.ELDRITCH, 150),

@@ -7,6 +7,7 @@ tile.thaumicfracture:ways_between_starfield.name=Ways Between Starfield
 
 
 # Chat
+chat.thaumicfracture:entered_the_ways_between=Journeyed between dimensions.
 chat.thaumicfracture:teleport.lost=You have gotten lost in The Ways Between. Search for a portal to escape.
 
 # COMMANDS
@@ -91,6 +92,9 @@ tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore
 tooltip.thaumicfracture:fracture_knife.creative=CREATIVE: Sneak right-click to enter or leave The Ways Between
 
 # RESEARCH
+research.m_ENTER_THE_WAYS_BETWEEN.text=Enter The Ways Between
 thaumicfracture.research.the_ways_between.title=Journey into The Ways Between
-thaumicfracture.research.the_ways_between.stage.1=[WIP]
-thaumicfracture.research.the_ways_between.stage.2=[WIP]
+thaumicfracture.research.the_ways_between.stage.1=By their appearance alone, flux rifts and dimensional fractures seem to be similar, but the process by which they are formed is completely different.<BR>Dimensional fractures are formed where two worlds nearly interest, and are relatively stable.<BR>Flux rifts, however, are unstable tears in reality that leak vast amounts of unknown energy.<BR>If impetus was the key to opening a dimensional fracture, perhaps it is also the key to finding where the rifts lead...
+thaumicfracture.research.the_ways_between.stage.2=This knife is sharp enough to truly terrify me. Indeed, the blade itself is practically ephemeral.<BR>When used as a weapon, it slices through armor as though it did not even exist.<BR>All that remains is to use it on a flux rift and see what happens...
+thaumicfracture.research.the_ways_between.stage.3=While the emptiness was... empty, for lack of a better term, this new place is a mind-bending set of twisting geometries that seems to go on forever.<BR>No matter how deep I go, I somehow find yet another chasm that extends into the darkness.<BR>While the dimension appears uninhabited, it is extremely rich in resources. It is hard to tell if they formed here naturally, or leaked in from elsewhere.
+thaumicfracture.research.the_ways_between.addenda.1=After getting over my initial panic realizing I don't know how to leave this place, I noticed that the knife I used to enter the rift does not feel right, almost as if part of it remained outside of this dimension.<BR>Interacting with the knife releases a barrage of particles that points to the center of strange structure.<BR>Perhaps this could be my way home?

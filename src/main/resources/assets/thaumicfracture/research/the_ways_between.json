@@ -13,15 +13,22 @@
       "stages": [
         {
           "text": "thaumicfracture.research.the_ways_between.stage.1",
-          "required_knowledge": [
-            "THEORY;ELDRITCH;3"
-          ]
+          "required_knowledge": ["THEORY;ELDRITCH;3"]
         },
         {
           "text": "thaumicfracture.research.the_ways_between.stage.2",
-          "recipes": [
-            "thaumicfracture:fracture_knife"
-          ]
+          "required_research": ["m_ENTER_THE_WAYS_BETWEEN"],
+          "recipes": ["thaumicfracture:fracture_knife"]
+        },
+        {
+          "text": "thaumicfracture.research.the_ways_between.stage.3",
+          "recipes": ["thaumicfracture:fracture_knife"]
+        }
+      ],
+      "addenda": [
+        {
+          "text": "thaumicfracture.research.the_ways_between.addenda.1",
+          "required_research": ["TF_THE_WAYS_BETWEEN@3"]
         }
       ]
     }
