@@ -31,9 +31,8 @@ public class ConfigParser {
     }
 
     public static void initConfig() {
-        //TODO: Change to false before release to avoid regenerating config every reload
-        createDefaultOreGenConfig(true);
-        createDefaultCopiedOreConfig(true);
+        createDefaultOreGenConfig(false);
+        createDefaultCopiedOreConfig(false);
     }
 
     public static void createDefaultOreGenConfig(boolean deleteIfPresent) {
