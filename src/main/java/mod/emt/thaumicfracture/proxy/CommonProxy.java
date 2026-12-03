@@ -1,6 +1,6 @@
 package mod.emt.thaumicfracture.proxy;
 
-import com.invadermonky.thaumicapi.utils.libs.ModIds;
+import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.dimension.ambience.WaysBetweenSoundEventHandler;
 import mod.emt.thaumicfracture.dimension.world.OreVeinGenerator;
 import mod.emt.thaumicfracture.network.PacketHandler;
@@ -8,27 +8,28 @@ import mod.emt.thaumicfracture.network.packets.PacketPortalFX;
 import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
+import thaumcraft.api.ThaumcraftApi;
 
 public class CommonProxy {
     public void preInit() {
-        // TODO: Configurable dimension?
-        if (ModIds.thaumic_augmentation.isLoaded) {
-            ModDimensionsTF.init();
-            PacketHandler.init();
-        }
+        ModDimensionsTF.init();
+        PacketHandler.init();
+        registerResearch();
     }
 
     public void init() {
-        // TODO: Configurable dimension?
-        if (ModIds.thaumic_augmentation.isLoaded) {
-            MinecraftForge.EVENT_BUS.register(new WaysBetweenSoundEventHandler());
-            WaysBetweenSoundEventHandler.init();
-        }
+        MinecraftForge.EVENT_BUS.register(new WaysBetweenSoundEventHandler());
+        WaysBetweenSoundEventHandler.init();
     }
 
     public void postInit() {
         OreVeinGenerator.loadOreGenSettingsFromConfig();
+    }
+
+    private void registerResearch() {
+        ThaumcraftApi.registerResearchLocation(new ResourceLocation(ThaumicFracture.MOD_ID, "research/the_ways_between"));
     }
 
     public void handlePortalFX(PacketPortalFX message) {

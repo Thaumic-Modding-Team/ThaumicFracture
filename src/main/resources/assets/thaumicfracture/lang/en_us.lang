@@ -89,3 +89,8 @@ tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore
 
 # Tooltips
 tooltip.thaumicfracture:fracture_knife.creative=CREATIVE: Sneak right-click to enter or leave The Ways Between
+
+# RESEARCH
+thaumicfracture.research.the_ways_between.title=Journey into The Ways Between
+thaumicfracture.research.the_ways_between.stage.1=[WIP]
+thaumicfracture.research.the_ways_between.stage.2=[WIP]

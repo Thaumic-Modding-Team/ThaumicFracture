@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "key": "TF_THE_WAYS_BETWEEN",
+      "name": "thaumicfracture.research.the_ways_between.title",
+      "icons": [
+        "thaumicfracture:textures/research/r_the_ways_between.png"
+      ],
+      "category": "ELDRITCH",
+      "parents": ["~IMPETUS"],
+      "meta": ["SPIKY", "HIDDEN"],
+      "location": [5, 0],
+      "stages": [
+        {
+          "text": "thaumicfracture.research.the_ways_between.stage.1",
+          "required_knowledge": [
+            "THEORY;ELDRITCH;3"
+          ]
+        },
+        {
+          "text": "thaumicfracture.research.the_ways_between.stage.2",
+          "recipes": [
+            "thaumicfracture:fracture_knife"
+          ]
+        }
+      ]
+    }
+  ]
+}
