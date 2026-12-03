@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.blocks;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.api.item.IOreDictProvider;
+import mod.emt.thaumicfracture.api.item.IRecipeProvider;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.MapColor;
@@ -11,12 +12,15 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.registries.IForgeRegistry;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.ThaumcraftMaterials;
@@ -24,7 +28,7 @@ import thaumcraft.api.ThaumcraftMaterials;
 import java.util.List;
 import java.util.Random;
 
-public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProvider {
+public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProvider, IRecipeProvider {
     private IBlockState cachedState;
     private final Block toCopyBlock;
     private final int toCopyMeta;
@@ -185,6 +189,19 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         } else {
             for (String oreDict : this.oreDicts) {
                 OreDictionary.registerOre(oreDict, this);
+            }
+        }
+    }
+
+    @Override
+    public void registerRecipe(IForgeRegistry<IRecipe> registry) {
+        ItemStack thisOre = new ItemStack(this);
+        IBlockState copied = this.getCopiedState();
+        ItemStack copy = new ItemStack(copied.getBlock(), 1, copied.getBlock().damageDropped(copied));
+        if(!copy.isEmpty()) {
+            ItemStack result = FurnaceRecipes.instance().getSmeltingResult(copy);
+            if(!result.isEmpty()) {
+                FurnaceRecipes.instance().addSmeltingRecipe(thisOre, result, FurnaceRecipes.instance().getSmeltingExperience(copy));
             }
         }
     }

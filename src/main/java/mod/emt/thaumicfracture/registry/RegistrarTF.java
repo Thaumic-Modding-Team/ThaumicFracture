@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.registry;
 
 import com.invadermonky.thaumicapi.utils.libs.ModIds;
 import mod.emt.thaumicfracture.ThaumicFracture;
+import mod.emt.thaumicfracture.api.item.IRecipeProvider;
 import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
 import mod.emt.thaumicfracture.blocks.BlockStarfield;
 import mod.emt.thaumicfracture.client.model.BuiltInPortalFrameModel;
@@ -13,6 +14,7 @@ import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.statemap.StateMap;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.event.ModelRegistryEvent;
@@ -60,6 +62,14 @@ public class RegistrarTF {
                 .setCreativeTab(block.getCreativeTab())
         ));
         ModItemsTF.MOD_ITEMS.forEach(registry::register);
+    }
+
+    @SubscribeEvent
+    public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
+        IForgeRegistry<IRecipe> registry = event.getRegistry();
+        ModRecipesTF.registerRecipes(registry);
+        ModBlocksTF.MOD_BLOCKS.stream().filter(block -> block instanceof IRecipeProvider).forEach(block -> ((IRecipeProvider) block).registerRecipe(registry));
+        ModItemsTF.MOD_ITEMS.stream().filter(item -> item instanceof IRecipeProvider).forEach(item -> ((IRecipeProvider) item).registerRecipe(registry));
     }
 
     @SideOnly(Side.CLIENT)
