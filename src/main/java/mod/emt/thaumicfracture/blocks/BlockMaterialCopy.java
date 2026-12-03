@@ -6,7 +6,6 @@ import mod.emt.thaumicfracture.api.item.IRecipeProvider;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.MapColor;
-import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -38,7 +37,7 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
         super(unlocName, ThaumcraftMaterials.MATERIAL_TAINT, MapColor.OBSIDIAN);
         this.toCopyBlock = toCopyBlock;
         this.toCopyMeta = toCopyMeta;
-        this.oreDicts = null;
+        this.oreDicts = new String[0];
     }
 
     public BlockMaterialCopy setOreDicts(String... oreDicts) {
@@ -181,15 +180,8 @@ public class BlockMaterialCopy extends AbstractBlockBase implements IOreDictProv
 
     @Override
     public void registerOreDicts() {
-        if(this.oreDicts == null) {
-            ItemStack toCopyStack = new ItemStack(this.getCopiedState().getBlock(), 1, this.getCopiedState().getBlock().getMetaFromState(this.getCopiedState()));
-            for (int oreId : OreDictionary.getOreIDs(toCopyStack)) {
-                OreDictionary.registerOre(OreDictionary.getOreName(oreId), this);
-            }
-        } else {
-            for (String oreDict : this.oreDicts) {
-                OreDictionary.registerOre(oreDict, this);
-            }
+        for (String oreDict : this.oreDicts) {
+            OreDictionary.registerOre(oreDict, this);
         }
     }
 

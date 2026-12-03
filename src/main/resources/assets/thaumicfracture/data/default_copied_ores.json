@@ -12,6 +12,9 @@
       {"block": "bewitchment:amethyst_ore", "meta": 0},
       {"block": "bluepower:amethyst_ore", "meta": 0},
       {"block": "mysticalworld:amethyst_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreAmethyst"
     ]
   },
   {
@@ -21,6 +24,9 @@
     ],
     "copiedMaterials": [
       {"block": "forestry:resources", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreApatite"
     ]
   },
   {
@@ -38,6 +44,10 @@
       {"block": "immersiveengineering:ore", "meta": 1},
       {"block": "tconstruct:common_ore", "meta": 2},
       {"block": "thermalfoundation:ore", "meta": 4}
+    ],
+    "oreDicts": [
+      "oreAluminum",
+      "oreAluminium"
     ]
   },
   {
@@ -47,6 +57,9 @@
     ],
     "copiedMaterials": [
       {"block": "arsmagica2:blue_topaz_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreBlueTopaz"
     ]
   },
   {
@@ -56,6 +69,9 @@
     ],
     "copiedMaterials": [
       {"block": "appliedenergistics2:quartz_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreCertusQuartz"
     ]
   },
   {
@@ -65,6 +81,9 @@
     ],
     "copiedMaterials": [
       {"block": "appliedenergistics2:charged_quartz_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreCertusQuartz"
     ]
   },
   {
@@ -74,6 +93,9 @@
     ],
     "copiedMaterials": [
       {"block": "arsmagica2:chimerite_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreChimerite"
     ]
   },
   {
@@ -113,6 +135,9 @@
       {"block": "bluepower:copper_ore", "meta": 0},
       {"block": "metallurgy:copper_ore", "meta": 0},
       {"block": "mysticalworld:copper_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreCopper"
     ]
   },
   {
@@ -124,6 +149,9 @@
     "copiedMaterials": [
       {"block": "techreborn:ore", "meta": 1},
       {"block": "thermalfoundation:ore", "meta": 7}
+    ],
+    "oreDicts": [
+      "oreIridium"
     ]
   },
   {
@@ -149,6 +177,9 @@
       {"block": "railcraft:ore_metal", "meta": 2},
       {"block": "techreborn:ore", "meta": 12},
       {"block": "thermalfoundation:ore", "meta": 3}
+    ],
+    "oreDicts": [
+      "oreLead"
     ]
   },
   {
@@ -158,7 +189,8 @@
     ],
     "copiedMaterials": [
       {"block": "ebwizardry:crystal_ore", "meta": 0}
-    ]
+    ],
+    "oreDicts": []
   },
   {
     "type": "malachite",
@@ -167,6 +199,9 @@
     ],
     "copiedMaterials": [
       {"block": "biomesoplenty:gem_ore", "meta": 5}
+    ],
+    "oreDicts": [
+      "oreMalachite"
     ]
   },
   {
@@ -178,6 +213,9 @@
     "copiedMaterials": [
       {"block": "thermalfoundation:ore", "meta": 8},
       {"block": "metallurgy:mithril_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreMithril"
     ]
   },
   {
@@ -195,6 +233,9 @@
       {"block": "immersiveengineering:ore", "meta": 4},
       {"block": "railcraft:ore_metal", "meta": 4},
       {"block": "thermalfoundation:ore", "meta": 5}
+    ],
+    "oreDicts": [
+      "oreNickel"
     ]
   },
   {
@@ -206,6 +247,9 @@
     "copiedMaterials": [
       {"block": "mekanism:oreblock", "meta": 0},
       {"block": "metallurgy:osmium_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreOsmium"
     ]
   },
   {
@@ -215,6 +259,9 @@
     ],
     "copiedMaterials": [
       {"block": "biomesoplenty:gem_ore", "meta": 2}
+    ],
+    "oreDicts": [
+      "orePeridot"
     ]
   },
   {
@@ -228,6 +275,9 @@
       {"block": "basemetals:platinum_ore", "meta": 0},
       {"block": "metallurgy:platinum_ore", "meta": 0},
       {"block": "thermalfoundation:ore", "meta": 6}
+    ],
+    "oreDicts": [
+      "orePlatinum"
     ]
   },
   {
@@ -241,6 +291,9 @@
       {"block": "biomesoplenty:gem_ore", "meta": 1},
       {"block": "bluepower:ruby_ore", "meta": 0},
       {"block": "techreborn:ore", "meta": 2}
+    ],
+    "oreDicts": [
+      "oreRuby"
     ]
   },
   {
@@ -254,6 +307,9 @@
       {"block": "biomesoplenty:gem_ore", "meta": 6},
       {"block": "bluepower:sapphire_ore", "meta": 0},
       {"block": "techreborn:ore", "meta": 3}
+    ],
+    "oreDicts": [
+      "oreSapphire"
     ]
   },
   {
@@ -265,6 +321,9 @@
     "copiedMaterials": [
       {"block": "railcraft:ore", "meta": 1},
       {"block": "abyssalcraft:nitreore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreSaltpeter"
     ]
   },
   {
@@ -292,6 +351,9 @@
       {"block": "bluepower:silver_ore", "meta": 0},
       {"block": "metallurgy:silver_ore", "meta": 0},
       {"block": "mysticalworld:silver_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreSilver"
     ]
   },
   {
@@ -303,6 +365,9 @@
     "copiedMaterials": [
       {"block": "railcraft:ore", "meta": 0},
       {"block": "metallurgy:sulfur_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreSulfur"
     ]
   },
   {
@@ -312,6 +377,9 @@
     ],
     "copiedMaterials": [
       {"block": "biomesoplenty:gem_ore", "meta": 4}
+    ],
+    "oreDicts": [
+      "oreTanzanite"
     ]
   },
   {
@@ -345,6 +413,9 @@
       {"block": "thermalfoundation:ore", "meta": 1},
       {"block": "abyssalcraft:abytinore", "meta": 0},
       {"block": "nuclearcraft:ore", "meta": 1}
+    ],
+    "oreDicts": [
+      "oreTin"
     ]
   },
   {
@@ -354,6 +425,9 @@
     ],
     "copiedMaterials": [
       {"block": "biomesoplenty:gem_ore", "meta": 3}
+    ],
+    "oreDicts": [
+      "oreTopaz"
     ]
   },
   {
@@ -365,6 +439,9 @@
     "copiedMaterials": [
       {"block": "immersiveengineering:ore", "meta": 5},
       {"block": "mekanism:oreblock", "meta": 5}
+    ],
+    "oreDicts": [
+      "oreUranium"
     ]
   },
   {
@@ -374,6 +451,9 @@
     ],
     "copiedMaterials": [
       {"block": "arsmagica2:vinteum_ore", "meta": 0}
+    ],
+    "oreDicts": [
+      "oreVinteum"
     ]
   },
   {
@@ -389,6 +469,9 @@
       {"block": "bluepower:zinc_ore", "meta": 0},
       {"block": "metallurgy:zinc_ore", "meta": 0},
       {"block": "railcraft:ore_metal", "meta": 5}
+    ],
+    "oreDicts": [
+      "oreZinc"
     ]
   }
 ]

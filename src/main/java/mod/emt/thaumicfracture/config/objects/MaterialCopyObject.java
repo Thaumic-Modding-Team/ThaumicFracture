@@ -7,4 +7,6 @@ public class MaterialCopyObject {
     public String[] modIds;
     /** A list of materials to copy if found. */
     public BlockObject[] copiedMaterials;
+    /** A list of ore dictionaries that will be registered to this block. */
+    public String[] oreDicts;
 }

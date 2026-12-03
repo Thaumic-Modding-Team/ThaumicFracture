@@ -64,7 +64,7 @@ public class RegistrarTF {
         ModItemsTF.MOD_ITEMS.forEach(registry::register);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
         IForgeRegistry<IRecipe> registry = event.getRegistry();
         ModRecipesTF.registerRecipes(registry);

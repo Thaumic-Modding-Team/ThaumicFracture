@@ -33,20 +33,20 @@ public class ModBlocksTF {
             addInfusedVoidStone(shardType);
         }
 
-        addVoidOre("coal", Blocks.COAL_ORE, 0);
-        addVoidOre("iron", Blocks.IRON_ORE, 0);
-        addVoidOre("gold", Blocks.GOLD_ORE, 0);
-        addVoidOre("lapis_lazuli", Blocks.LAPIS_ORE, 0);
+        addVoidOre("coal", Blocks.COAL_ORE, 0, "oreCoal");
+        addVoidOre("iron", Blocks.IRON_ORE, 0, "oreIron");
+        addVoidOre("gold", Blocks.GOLD_ORE, 0, "oreGold");
+        addVoidOre("lapis_lazuli", Blocks.LAPIS_ORE, 0, "oreLapis");
         addVoidOre(new BlockVoidRedstone());
-        addVoidOre("quartz", Blocks.QUARTZ_ORE, 0);
-        addVoidOre("diamond", Blocks.DIAMOND_ORE, 0);
-        addVoidOre("emerald", Blocks.EMERALD_ORE, 0);
-        addVoidOre("amber", BlocksTC.oreAmber, 0);
-        addVoidOre("cinnabar", BlocksTC.oreCinnabar, 0);
+        addVoidOre("quartz", Blocks.QUARTZ_ORE, 0, "oreQuartz");
+        addVoidOre("diamond", Blocks.DIAMOND_ORE, 0, "oreDiamond");
+        addVoidOre("emerald", Blocks.EMERALD_ORE, 0, "oreEmerald");
+        addVoidOre("amber", BlocksTC.oreAmber, 0, "oreAmber");
+        addVoidOre("cinnabar", BlocksTC.oreCinnabar, 0, "oreCinnabar");
 
         for (MaterialCopyWrapper wrapper : ConfigParser.loadCopiedOreConfig()) {
             if (wrapper.shouldLoad(true)) {
-                addVoidOre(wrapper.getTypeString(), wrapper.getCopiedBlock(), wrapper.getCopiedMeta());
+                addVoidOre(wrapper.getTypeString(), wrapper.getCopiedBlock(), wrapper.getCopiedMeta(), wrapper.getOreDicts());
             }
         }
     }
@@ -75,7 +75,7 @@ public class ModBlocksTF {
         ORE_BLOCKS.add(block);
     }
 
-    public static void addVoidOre(String type, Block toCopy, int metaToCopy) {
-        addVoidOre(new BlockMaterialCopy("void_ore_" + type, toCopy, metaToCopy));
+    public static void addVoidOre(String type, Block toCopy, int metaToCopy, String... oreDicts) {
+        addVoidOre((new BlockMaterialCopy("void_ore_" + type, toCopy, metaToCopy)).setOreDicts(oreDicts));
     }
 }

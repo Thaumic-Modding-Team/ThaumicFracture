@@ -26,6 +26,9 @@ While this configuration file is mostly intended for internal use, it can be mod
       {"block": "immersiveengineering:ore", "meta": 1},
       {"block": "tconstruct:common_ore", "meta": 2},
       {"block": "thermalfoundation:ore", "meta": 4}
+    ],
+    "oreDicts": [
+      "oreAluminum"
     ]
   }
 ]
@@ -54,3 +57,5 @@ This list is processed by first-found, meaning the first valid block in this lis
 - `block` - The block registry id.
 - `meta` - The blockstate metadata.
 
+### `oreDicts`
+A list of ore dictionary entires that will be registered for this block.

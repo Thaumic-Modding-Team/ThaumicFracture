@@ -24,6 +24,7 @@ public class BlockVoidRedstone extends BlockMaterialCopy {
         super("void_ore_redstone", Blocks.REDSTONE_ORE, 0);
         this.setTickRandomly(true);
         this.setDefaultState(this.blockState.getBaseState().withProperty(ENABLED, false));
+        this.setOreDicts("oreRedstone");
     }
 
     public void activate(World world, BlockPos pos, IBlockState state) {

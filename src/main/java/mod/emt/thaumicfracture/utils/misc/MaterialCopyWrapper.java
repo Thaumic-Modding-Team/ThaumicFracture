@@ -48,4 +48,8 @@ public class MaterialCopyWrapper {
         this.getCopiedBlock();
         return this.copiedMeta;
     }
+
+    public String[] getOreDicts() {
+        return this.jsonObject.oreDicts != null ? this.jsonObject.oreDicts : new String[0];
+    }
 }
