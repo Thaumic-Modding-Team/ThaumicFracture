@@ -1,6 +1,5 @@
 package mod.emt.thaumicfracture.blocks;
 
-import net.minecraft.block.BlockMagma;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -26,8 +25,8 @@ public class BlockInfusedVoidStone extends AbstractBlockBase {
 
     public BlockInfusedVoidStone(Aspect aspect, @Nullable ShardType shardType) {
         super("infused_void_stone_" + aspect.getTag(), ThaumcraftMaterials.MATERIAL_TAINT, MapColor.OBSIDIAN);
-        this.setLightLevel(0.2f);
         this.setHarvestLevel("pickaxe", 1);
+        this.setLightLevel(0.4f);
         this.aspect = aspect;
         this.shardType = shardType;
     }
@@ -81,6 +80,6 @@ public class BlockInfusedVoidStone extends AbstractBlockBase {
     @SideOnly(Side.CLIENT)
     @Override
     public int getPackedLightmapCoords(@NotNull IBlockState state, @NotNull IBlockAccess source, @NotNull BlockPos pos) {
-        return this.getAspect().getColor();
+        return 0xf000f0;
     }
 }
