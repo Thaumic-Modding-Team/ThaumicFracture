@@ -295,7 +295,7 @@ public class MapGenObeliskRooms extends MapGenBase {
         int minZ = Math.max(0, (int) Math.floor(centerZ - ENTRANCE_RADIUS) - chunkZ * 16);
         int maxZ = Math.min(15, (int) Math.ceil(centerZ + ENTRANCE_RADIUS) - chunkZ * 16);
         int minY = Math.max(6, (int) Math.floor(centerY - ENTRANCE_RADIUS));
-        int maxY = Math.min(world.getActualHeight() - 6 - 1, (int) Math.ceil(centerY + ENTRANCE_RADIUS));
+        int maxY = Math.min(world.getActualHeight() - 5, (int) Math.ceil(centerY + ENTRANCE_RADIUS));
 
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
