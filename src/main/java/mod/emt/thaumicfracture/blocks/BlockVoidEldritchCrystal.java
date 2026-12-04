@@ -59,7 +59,7 @@ public class BlockVoidEldritchCrystal extends BlockVoidCrystal {
     @Override
     public void getDrops(@NotNull NonNullList<ItemStack> drops, @NotNull IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
         Random rand = world instanceof World ? ((World) world).rand : new Random();
-        int count = Math.min(4, rand.nextInt(fortune + 1) + 1);
+        int count = Math.min(6, rand.nextInt(fortune + 3) + 1);
         for(int i = 0; i < count; i++) {
             drops.add(new ItemStack(ItemsTC.voidSeed, 1));
         }
