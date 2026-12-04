@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.dimension.world;
 
+import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -39,11 +40,11 @@ public class MapGenCrustedChambers extends MapGenBase {
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_VOID);
 
     // Chamber Frequency
-    private static final float CHAMBER_CHANCE = 0.025F;
+    private static final float CHAMBER_CHANCE = (float) ConfigHandlerTF.crustedChambersFrequency;
 
     // Chamber Height Limits
-    private static final int MIN_Y = 20;
-    private static final int MAX_Y = 128;
+    private static final int MIN_Y = ConfigHandlerTF.crustedChambersMinY;
+    private static final int MAX_Y = ConfigHandlerTF.crustedChambersMaxY;
 
     // Chamber Entrances
     private static final int MIN_ENTRANCES = 1;

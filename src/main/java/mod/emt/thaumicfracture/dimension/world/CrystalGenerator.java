@@ -1,6 +1,7 @@
 
 package mod.emt.thaumicfracture.dimension.world;
 
+import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.registry.ModBlocksTF;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -22,21 +23,21 @@ public class CrystalGenerator extends WorldGenerator {
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, ITAStoneType.StoneType.STONE_VOID);
 
     // Min and Max Y for spawning
-    private static final int MIN_Y = 1;
-    private static final int MAX_Y = 128;
+    private static final int MIN_Y = ConfigHandlerTF.crystalsMinY;
+    private static final int MAX_Y = ConfigHandlerTF.crystalsMaxY;
 
     // Crystal Spawn Frequency
-    private static final int MIN_CLUSTERS = 3;
-    private static final int MAX_CLUSTERS = 6;
+    private static final int MIN_CLUSTERS = ConfigHandlerTF.crystalsMinClusters;
+    private static final int MAX_CLUSTERS = ConfigHandlerTF.crystalsMaxClusters;
 
     // Amount of crystals per gen
-    private static final int MIN_RADIUS = 1;
-    private static final int MAX_RADIUS = 2;
+    private static final int MIN_RADIUS = ConfigHandlerTF.crystalsMinRadius;
+    private static final int MAX_RADIUS = ConfigHandlerTF.crystalsMaxRadius;
 
     // Eldritch/Primal Crystal Generation
-    private static final int ELDRITCH_MAX_Y = 32;
-    private static final float ELDRITCH_CHANCE = 0.33F;
-    private static final float PRIMAL_CHANCE = 0.1F;
+    private static final int ELDRITCH_MAX_Y = ConfigHandlerTF.crystalsEldritchMaxY;
+    private static final float ELDRITCH_CHANCE = (float) ConfigHandlerTF.crystalsEldritchFrequency;
+    private static final float PRIMAL_CHANCE = (float) ConfigHandlerTF.crystalsPrimordialFrequency;
 
     private static final EnumFacing[] FACES = EnumFacing.values();
 
@@ -102,6 +103,7 @@ public class CrystalGenerator extends WorldGenerator {
         MutableBlockPos mutable = new MutableBlockPos();
 
         for (int i = 0; i < clusters; i++) {
+            boolean primalGenerated = false;
             int radius = MIN_RADIUS + rand.nextInt(MAX_RADIUS - MIN_RADIUS + 1);
             BlockPos center = position.add(rand.nextInt(16) + 8, MIN_Y + rand.nextInt(maxY - MIN_Y + 1), rand.nextInt(16) + 8);
 
@@ -138,7 +140,7 @@ public class CrystalGenerator extends WorldGenerator {
                             if (eldritchCrystal.canPlaceBlockOnSide(world, mutable, facing)) {
                                 state = eldritchState;
 
-                                if (rand.nextFloat() < PRIMAL_CHANCE) {
+                                if (!primalGenerated && rand.nextFloat() < PRIMAL_CHANCE) {
                                     if (primalCrystal.canPlaceBlockOnSide(world, mutable, facing)) {
                                         state = primalState;
                                     }
@@ -147,6 +149,11 @@ public class CrystalGenerator extends WorldGenerator {
                         }
 
                         this.setBlockAndNotifyAdequately(world, mutable, state.withProperty(IDirectionalBlock.DIRECTION, facing));
+
+                        if (state == primalState && world.getBlockState(mutable).getBlock() == primalCrystal) {
+                            primalGenerated = true;
+                        }
+
                         generated = true;
                     }
                 }

@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.dimension.world;
 
+import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
@@ -19,25 +20,25 @@ public class UrnGenerator extends WorldGenerator {
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, ITAStoneType.StoneType.STONE_VOID);
 
     // Min and Max Y for spawning
-    private static final int COMMON_MIN_Y = 96;
-    private static final int COMMON_MAX_Y = 192;
+    private static final int COMMON_MIN_Y = ConfigHandlerTF.urnsCommonMinY;
+    private static final int COMMON_MAX_Y = ConfigHandlerTF.urnsCommonMaxY;
 
-    private static final int UNCOMMON_MIN_Y = 1;
-    private static final int UNCOMMON_MAX_Y = 128;
+    private static final int UNCOMMON_MIN_Y = ConfigHandlerTF.urnsUncommonMinY;
+    private static final int UNCOMMON_MAX_Y = ConfigHandlerTF.urnsUncommonMaxY;
 
-    private static final int RARE_MIN_Y = 1;
-    private static final int RARE_MAX_Y = 64;
+    private static final int RARE_MIN_Y = ConfigHandlerTF.urnsRareMinY;
+    private static final int RARE_MAX_Y = ConfigHandlerTF.urnsRareMaxY;
 
     // Urn Spawn Attempts
     private static final int MAX_ATTEMPTS = 6;
 
     // Urn Spawn Frequency
-    private static final double URN_TYPE_CHANCE = 0.1D;
-    private static final double MAX_DEPTH_BONUS = 0.4D;
+    private static final double URN_TYPE_CHANCE = ConfigHandlerTF.urnsCommonFrequency;
+    private static final double MAX_DEPTH_BONUS = ConfigHandlerTF.urnsCommonFrequencyDepthBonus;
 
     // Urn Rarity
-    private static final float UNCOMMON_CHANCE = 0.17F;
-    private static final float RARE_CHANCE = 0.03F;
+    private static final float UNCOMMON_CHANCE = (float) ConfigHandlerTF.urnsUncommonFrequency;
+    private static final float RARE_CHANCE = (float) ConfigHandlerTF.urnsRareFrequency;
 
     protected UrnType getRandomUrnType(Random rand) {
         float chance = rand.nextFloat();
