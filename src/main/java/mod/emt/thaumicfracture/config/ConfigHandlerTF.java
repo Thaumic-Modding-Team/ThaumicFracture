@@ -13,6 +13,7 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Crusted Chambers: Frequency")
     @Config.Comment("The chance for Crusted Chambers to spawn.")
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
     public static double crustedChambersFrequency = 0.025D;
 
     @Config.RequiresMcRestart
@@ -28,11 +29,13 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Crystals: Max Clusters")
     @Config.Comment("The maximum amount of crystal clusters that spawn per chunk.")
+    @Config.RangeInt(min = 0, max = 999)
     public static int crystalsMaxClusters = 6;
 
     @Config.RequiresMcRestart
     @Config.Name("Crystals: Max Radius")
     @Config.Comment("The maximum size of crystal clusters spawned.")
+    @Config.RangeInt(min = 0, max = 999)
     public static int crystalsMaxRadius = 2;
 
     @Config.RequiresMcRestart
@@ -43,11 +46,13 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Crystals: Min Clusters")
     @Config.Comment("The minimum amount of crystal clusters that spawn per chunk.")
+    @Config.RangeInt(min = 0, max = 999)
     public static int crystalsMinClusters = 3;
 
     @Config.RequiresMcRestart
     @Config.Name("Crystals: Max Radius")
     @Config.Comment("The minimum size of crystal clusters spawned.")
+    @Config.RangeInt(min = 0, max = 999)
     public static int crystalsMinRadius = 1;
 
     @Config.RequiresMcRestart
@@ -58,6 +63,7 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Crystals (Eldritch): Frequency")
     @Config.Comment("The chance for Strange Crystals to become Eldritch Void Crystals.")
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
     public static double crystalsEldritchFrequency = 0.33;
 
     @Config.RequiresMcRestart
@@ -68,16 +74,19 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Crystals (Primordial): Frequency")
     @Config.Comment("The chance for Eldritch Void Crystals to become Primordial Void Crystals.")
-    public static double crystalsPrimordialFrequency = 0.1;
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
+    public static double crystalsPrimordialFrequency = 0.1D;
 
     @Config.RequiresMcRestart
     @Config.Name("Portal Rooms: Distance Limit")
     @Config.Comment("The distance limit between each portal room spawned.")
+    @Config.RangeInt(min = 0)
     public static int portalRoomsDistanceLimit = 96;
 
     @Config.RequiresMcRestart
     @Config.Name("Portal Rooms: Frequency")
     @Config.Comment("The chance for portal rooms to spawn.")
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
     public static double portalRoomsFrequency = 0.04D;
 
     @Config.RequiresMcRestart
@@ -93,11 +102,13 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Urns (Common): Frequency")
     @Config.Comment("The chance for common urns to spawn.")
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
     public static double urnsCommonFrequency = 0.1D;
 
     @Config.RequiresMcRestart
     @Config.Name("Urns (Common): Frequency Depth Bonus")
     @Config.Comment({"The maximum additional chance for common urns to spawn when going a deeper Y level.", "The deeper Y level you go, the higher the bonus becomes."})
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
     public static double urnsCommonFrequencyDepthBonus = 0.4D;
 
     @Config.RequiresMcRestart
@@ -113,6 +124,7 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Urns (Rare): Frequency")
     @Config.Comment("The chance for common urns to become rare.")
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
     public static double urnsRareFrequency = 0.03D;
 
     @Config.RequiresMcRestart
@@ -128,6 +140,7 @@ public class ConfigHandlerTF {
     @Config.RequiresMcRestart
     @Config.Name("Urns (Uncommon): Frequency")
     @Config.Comment("The chance for common urns to become uncommon.")
+    @Config.RangeDouble(min = 0.0D, max = 1.0D)
     public static double urnsUncommonFrequency = 0.17D;
 
     @Config.RequiresMcRestart
