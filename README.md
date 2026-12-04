@@ -8,7 +8,7 @@ Thaumic Fracture adds a new dimension to the game named The Ways Between. This d
 
 Originally intended as a rewrite and overhaul of Thaumic Tinkerer's Bedrock Dimension as part of [KAMI: Reborn](https://www.curseforge.com/minecraft/mc-mods/kami-reborn), the mod rapidly took on a life of its own, expanding into a completely new dimension with custom world generation, structures, decorations, and fully customizable ore generation. 
 
-Ore generation in The Ways Between is controlled via configuration, and can be configured for everything from vein type, Y height requirements, vein size, vein composition, and number of veins spawning per chunk. Documentation relating to the configuration entries can be found in the [Thaumic Fracture Wiki]().
+Ore generation in The Ways Between is controlled via configuration, and can be configured for everything from vein type, Y height requirements, vein size, vein composition, and number of veins spawning per chunk. Documentation relating to the configuration entries can be found in the [Thaumic Fracture Wiki](https://github.com/Thaumic-Modding-Team/ThaumicFracture/wiki).
 
 The Ways Between also features an all new dungeon, the Crusted Chambers. Spawning at low Y-levels, these single room geode-like structures serve as a lucrative challenge to those willing to brave their dangers.
 
