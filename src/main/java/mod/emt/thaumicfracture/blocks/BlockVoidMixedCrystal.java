@@ -1,6 +1,7 @@
 package mod.emt.thaumicfracture.blocks;
 
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
@@ -17,15 +18,19 @@ import thecodex6824.thaumicaugmentation.common.entity.EntityPrimalWisp;
 import java.util.Random;
 
 public class BlockVoidMixedCrystal extends BlockVoidCrystal {
+    private final boolean isPrimal;
+
     public BlockVoidMixedCrystal(String unlocName) {
         super(unlocName, 0xFFFFFF, 6L);
+        this.isPrimal = false;
     }
 
     public BlockVoidMixedCrystal() {
-        this("primal_void_crystal");
+        super("primal_void_crystal", 0xFFFFFF, 6L);
         this.setHardness(5.0f);
         this.setResistance(20.0f);
         this.setHarvestLevel("pickaxe", Item.ToolMaterial.DIAMOND.getHarvestLevel());
+        this.isPrimal = true;
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -34,13 +39,17 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
         World world = event.getWorld();
         BlockPos pos = event.getPos();
         IBlockState state = event.getState();
-        if(!world.isRemote && !event.isSilkTouching() && state.getBlock() == this && !event.getHarvester().isCreative()) {
+        if(!world.isRemote && !event.isSilkTouching() && state.getBlock() instanceof BlockVoidMixedCrystal && ((BlockVoidMixedCrystal) state.getBlock()).isPrimal() && !event.getHarvester().isCreative()) {
             EntityPrimalWisp wisp = new EntityPrimalWisp(world);
             wisp.setLocationAndAngles(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0, 0);
             wisp.onInitialSpawn(world.getDifficultyForLocation(pos), null);
             wisp.setRevengeTarget(event.getHarvester());
             world.spawnEntity(wisp);
         }
+    }
+
+    public boolean isPrimal() {
+        return this.isPrimal;
     }
 
     @Override
@@ -70,7 +79,9 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
 
     @Override
     public void getDrops(NonNullList<ItemStack> drops, @NotNull IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
-        //No non-silk touch drops.
+        if(!this.isPrimal()) {
+
+        }
     }
 
     @Override
@@ -79,5 +90,10 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
         int damage = ItemsTC.primordialPearl.getMaxDamage(pearl) - new Random().nextInt(3);
         pearl.setItemDamage(damage);
         return pearl;
+    }
+
+    @Override
+    public boolean canSilkHarvest(@NotNull World world, @NotNull BlockPos pos, @NotNull IBlockState state, @NotNull EntityPlayer player) {
+        return this.isPrimal() || super.canSilkHarvest(world, pos, state, player);
     }
 }
