@@ -19,9 +19,9 @@ The following mods have void ore blocks and ore veins registered for their assoc
 
 - Applied Energistics 2
 - Ars Magica 2: Rekindled
-- Base Metals
+- Base Metals (partial)
 - Bewitchment (partial)
-- Biomes O Plenty
+- Biomes O' Plenty
 - Blue Power (partial)
 - Electroblob's Wizardry
 - Embers
@@ -31,7 +31,7 @@ The following mods have void ore blocks and ore veins registered for their assoc
 - Immersive Engineering
 - Mekanism
 - Metallury (partial)
-- Railcraft
+- Railcraft (partial)
 - Tech Reborn (partial)
 - Thermal Foundation
 - Tinkers' Construct
@@ -41,4 +41,4 @@ The following mods have void ore blocks and ore veins registered for their assoc
 ## Licensing
 - **[OpenSimplex 2 Noise Generator:](https://github.com/KdotJPG/OpenSimplex2):** CC0-1.0 Universal
 - **Worley Noise Generator:** MIT License
-- Code and assets (textures, sounds, models, etc) for this mod are **All Rights Reserved**.
+- Code and assets (textures, sounds, models, etc) for this mod are **All Rights Reserved**. 
