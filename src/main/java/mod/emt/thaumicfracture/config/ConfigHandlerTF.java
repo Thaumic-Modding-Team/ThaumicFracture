@@ -1,6 +1,7 @@
 package mod.emt.thaumicfracture.config;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
+import mod.emt.thaumicfracture.utils.libs.LibNames;
 import net.minecraftforge.common.config.Config;
 
 @Config(modid = ThaumicFracture.MOD_ID, name = ThaumicFracture.MOD_ID + "/" + ThaumicFracture.MOD_ID)
@@ -20,13 +21,13 @@ public class ConfigHandlerTF {
 
         public static class CrystalClustersConfig {
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[00] Crystals: Min Y")
             @Config.Comment("The minimum Y level for crystals to spawn.")
             public int crystalsMinY = 1;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[01] Crystals: Max Y")
             @Config.Comment("The maximum Y level for crystals to spawn.")
             public int crystalsMaxY = 128;
@@ -56,7 +57,7 @@ public class ConfigHandlerTF {
             public int crystalsMaxRadius = 2;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[06] Crystals (Eldritch): Max Y")
             @Config.Comment("The maximum Y level for Eldritch Void Crystals to spawn.")
             public int crystalsEldritchMaxY = 32;
@@ -85,13 +86,13 @@ public class ConfigHandlerTF {
             public double urnsCommonFrequencyDepthBonus = 0.4;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[01] Urns (Common): Min Y")
             @Config.Comment("The minimum Y level for common urns to spawn.")
             public int urnsCommonMinY = 96;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[02] Urns (Common): Max Y")
             @Config.Comment("The maximum Y level for common urns to spawn.")
             public int urnsCommonMaxY = 192;
@@ -103,13 +104,13 @@ public class ConfigHandlerTF {
             public double urnsCommonFrequency = 0.1;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[04] Urns (Uncommon): Min Y")
             @Config.Comment("The minimum Y level for uncommon urns to spawn.")
             public int urnsUncommonMinY = 1;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[05] Urns (Uncommon): Max Y")
             @Config.Comment("The maximum Y level for uncommon urns to spawn.")
             public int urnsUncommonMaxY = 128;
@@ -121,13 +122,13 @@ public class ConfigHandlerTF {
             public double urnsUncommonFrequency = 0.17;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[07] Urns (Rare): Min Y")
             @Config.Comment("The minimum Y level for rare urns to spawn.")
             public int urnsRareMinY = 1;
 
             @Config.RequiresMcRestart
-            @Config.RangeInt(min = 1, max = 255)
+            @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
             @Config.Name("[08] Urns (Rare): Max Y")
             @Config.Comment("The maximum Y level for rare urns to spawn.")
             public int urnsRareMaxY = 64;
@@ -149,13 +150,13 @@ public class ConfigHandlerTF {
 
     public static class StructuresConfig {
         @Config.RequiresMcRestart
-        @Config.RangeInt(min = 1, max = 255)
+        @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
         @Config.Name("[00] Portal Rooms: Min Y")
         @Config.Comment("The minimum Y level for portal rooms to spawn.")
         public int portalRoomsMinY = 220;
 
         @Config.RequiresMcRestart
-        @Config.RangeInt(min = 1, max = 255)
+        @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
         @Config.Name("[01] Portal Rooms: Max Y")
         @Config.Comment("The maximum Y level for portal rooms to spawn.")
         public int portalRoomsMaxY = 240;
@@ -173,13 +174,13 @@ public class ConfigHandlerTF {
         public int portalRoomsDistanceLimit = 96;
 
         @Config.RequiresMcRestart
-        @Config.RangeInt(min = 1, max = 255)
+        @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
         @Config.Name("[04] Crusted Chambers: Min Y")
         @Config.Comment("The minimum Y level for Crusted Chambers to spawn.")
         public int crustedChambersMinY = 20;
 
         @Config.RequiresMcRestart
-        @Config.RangeInt(min = 1, max = 255)
+        @Config.RangeInt(min = 1, max = LibNames.DIMENSION_HEIGHT)
         @Config.Name("[05] Crusted Chambers: Max Y")
         @Config.Comment("The maximum Y level for Crusted Chambers to spawn.")
         public int crustedChambersMaxY = 128;

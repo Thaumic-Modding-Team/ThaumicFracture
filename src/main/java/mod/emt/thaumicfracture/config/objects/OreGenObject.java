@@ -1,6 +1,7 @@
 package mod.emt.thaumicfracture.config.objects;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
+import mod.emt.thaumicfracture.utils.libs.LibNames;
 import net.minecraft.util.math.MathHelper;
 
 import java.util.Arrays;
@@ -63,12 +64,12 @@ public class OreGenObject {
             ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `veinChance` must be greater than 0 and less than or equal to 1.0", this.name);
             this.veinChance = MathHelper.clamp(this.veinChance, 0.01f, 1.0f);
         }
-        if(this.minY <= 0) {
-            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `minY` must be greater than 0", this.name);
+        if(this.minY <= 0 || this.minY > LibNames.DIMENSION_HEIGHT) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `minY` must be greater than 0 and less than {}", this.name, LibNames.DIMENSION_HEIGHT);
             this.minY = 1;
         }
-        if(this.maxY <= 0) {
-            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxY` must be greater than 0", this.name);
+        if(this.maxY <= 0 || this.maxY > LibNames.DIMENSION_HEIGHT) {
+            ThaumicFracture.LOGGER.error("Error processing ore generation json for ore vein {}. `maxY` must be greater than 0 and less than {}", this.name, LibNames.DIMENSION_HEIGHT);
             this.maxY = 1;
         }
         if(this.minY > this.maxY) {

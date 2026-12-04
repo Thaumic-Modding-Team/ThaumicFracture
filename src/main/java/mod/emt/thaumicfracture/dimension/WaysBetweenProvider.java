@@ -4,6 +4,7 @@ import mod.emt.thaumicfracture.dimension.ambience.WaysBetweenSoundEventHandler;
 import mod.emt.thaumicfracture.dimension.gen.WaysBetweenBiomeProvider;
 import mod.emt.thaumicfracture.dimension.gen.WaysBetweenChunkGenerator;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
+import mod.emt.thaumicfracture.utils.libs.LibNames;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.MusicTicker;
 import net.minecraft.entity.Entity;
@@ -94,8 +95,12 @@ public class WaysBetweenProvider extends WorldProvider {
     public double getVoidFogYFactor() {
         Minecraft mc = Minecraft.getMinecraft();
         Entity renderView = mc.getRenderViewEntity();
-        double fog = (renderView.lastTickPosY + (renderView.posY - renderView.lastTickPosY) * mc.getRenderPartialTicks());
-        return 1.0 / fog;
+        if(renderView != null) {
+            double fog = (renderView.lastTickPosY + (renderView.posY - renderView.lastTickPosY) * mc.getRenderPartialTicks());
+            return 1.0 / fog;
+        } else {
+            return 1.0;
+        }
     }
 
     @Override
@@ -128,6 +133,16 @@ public class WaysBetweenProvider extends WorldProvider {
     @Override
     public boolean canCoordinateBeSpawn(int x, int z) {
         return true;
+    }
+
+    @Override
+    public int getHeight() {
+        return LibNames.DIMENSION_HEIGHT;
+    }
+
+    @Override
+    public int getActualHeight() {
+        return LibNames.DIMENSION_HEIGHT;
     }
 
     @Override
