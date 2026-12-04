@@ -1,6 +1,37 @@
 {
   "entries": [
     {
+      "key": "TF_ELDRITCH_CRYSTALS",
+      "name": "thaumicfracture.research.eldritch_crystals.title",
+      "icons": [
+        "thaumicaugmentation:strange_crystal",
+        "thaumicfracture:eldritch_void_crystal",
+        "thaumicfracture:primal_void_crystal"
+      ],
+      "category": "ELDRITCH",
+      "meta": ["ROUND", "HIDDEN"],
+      "location": [7, 0],
+      "stages": [
+        {
+          "text": "thaumicfracture.research.eldritch_crystals.stage.1"
+        }
+      ],
+      "addenda": [
+        {
+          "text": "thaumicfracture.research.eldritch_crystals.strange_crystal",
+          "required_research": ["!TF_CRYSTAL_STRANGE"]
+        },
+        {
+          "text": "thaumicfracture.research.eldritch_crystals.void_crystal",
+          "required_research": ["!TF_CRYSTAL_VOID"]
+        },
+        {
+          "text": "thaumicfracture.research.eldritch_crystals.primal_crystal",
+          "required_research": ["!TF_CRYSTAL_PRIMAL"]
+        }
+      ]
+    },
+    {
       "key": "TF_THE_WAYS_BETWEEN",
       "name": "thaumicfracture.research.the_ways_between.title",
       "icons": [

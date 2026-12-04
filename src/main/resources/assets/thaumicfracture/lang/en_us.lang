@@ -17,6 +17,9 @@ tile.thaumicfracture:ways_between_starfield.name=Ways Between Starfield
 
 # Chat
 chat.thaumicfracture:entered_the_ways_between=Journeyed between dimensions.
+chat.thaumicfracture:scanned_primal_crystal=This crystal resonates with all six primal aspects. How peculiar...
+chat.thaumicfracture:scanned_strange_crystal=This crystal contains a rather unfamiliar energy.
+chat.thaumicfracture:scanned_void_crystal=You sense a large concentration of Eldritch energies within this crystal.
 chat.thaumicfracture:teleport.lost=You have gotten lost in The Ways Between. Search for a portal to escape.
 
 # Commands
@@ -107,7 +110,16 @@ tooltip.thaumicfracture:fracture_knife.creative=CREATIVE: Sneak right-click to e
 
 # Research
 research.m_ENTER_THE_WAYS_BETWEEN.text=Enter The Ways Between
+
+thaumicfracture.research.eldritch_crystals.title=Eldritch Crystals
+thaumicfracture.research.eldritch_crystals.title.subtitle=Beautiful but ominous...
+thaumicfracture.research.eldritch_crystals.stage.1=While the realms of the Eldritch appear to be entirely devoid of flora, it is not without its own peculiar crystalline formations. I'll note down on whatever formations I discover during my expeditions.
+thaumicfracture.research.eldritch_crystals.primal_crystal=§lPrimordial Crystal§r<DIV>I have stumbled upon an exceedingly rare variety of Void Crystal. Its individual shards continually shift in color, as though the primal aspects within are in a perpetual state of transformation.<BR>There is, however, something deeply unsettling about these crystals. I sense the presence of a powerful force guarding them, and I should exercise extreme caution should I attempt to shatter one.
+thaumicfracture.research.eldritch_crystals.strange_crystal=§lStrange Crystal§r<DIV>A natural occurrence within the Eldritch. They constantly shed tiny particles of light, and the lack of color appears to be the result of a perfect balance of aspects.<BR>Unfortunately, shattering these crystals disrupts this delicate balance, causing them to break into shards of various aspects. While it is a shame to destroy such a fascinating formation, the resulting shards should prove quite useful in my research.
+thaumicfracture.research.eldritch_crystals.void_crystal=§lVoid Crystal§r<DIV>In the deeper reaches of The Ways Between, I have discovered a stronger and much more darker variety of crystal.<BR>Curiously, this is where the Void Seeds I have previously obtained from flux rifts appear to originate. They seem to represent a later stage of it, and shattering them will yield several seeds.<BR>Extracting them, however, will require a more sturdier pickaxe.
+
 thaumicfracture.research.the_ways_between.title=Journey into The Ways Between
+thaumicfracture.research.the_ways_between.subtitle=The depth never stops...
 thaumicfracture.research.the_ways_between.stage.1=By their appearance alone, flux rifts and dimensional fractures seem to be similar, but the process by which they are formed is completely different.<BR>Dimensional fractures are formed where two worlds nearly interest, and are relatively stable.<BR>Flux rifts, however, are unstable tears in reality that leak vast amounts of unknown energy.<BR>If impetus was the key to opening a dimensional fracture, perhaps it is also the key to finding where the rifts lead...
 thaumicfracture.research.the_ways_between.stage.2=This knife is sharp enough to truly terrify me. Indeed, the blade itself is practically ephemeral.<BR>When used as a weapon, it slices through armor as though it did not even exist.<BR>All that remains is to use it on a flux rift and see what happens...
 thaumicfracture.research.the_ways_between.stage.3=While the emptiness was... empty, for lack of a better term, this new place is a mind-bending set of twisting geometries that seems to go on forever.<BR>No matter how deep I go, I somehow find yet another chasm that extends into the darkness.<BR>While the dimension appears uninhabited, it is extremely rich in resources. It is hard to tell if they formed here naturally, or leaked in from elsewhere.
