@@ -464,9 +464,9 @@ public class MapGenObeliskRooms extends MapGenBase {
         int minZ = chunkZ * 16;
         int minY = chamber.centerY - chamber.radiusY + 3;
         int maxY = Math.min(world.getActualHeight() - 7, chamber.centerY + chamber.radiusY + (int) Math.ceil(SHELL_SIZE));
-
         Chunk chunk = world.getChunk(chunkX, chunkZ);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        boolean modified = false;
 
         for (int x = minX; x < minX + 16; x++) {
             for (int z = minZ; z < minZ + 16; z++) {
@@ -484,11 +484,15 @@ public class MapGenObeliskRooms extends MapGenBase {
 
                         if (tile != null) {
                             world.setTileEntity(pos.toImmutable(), tile);
-                            tile.markDirty();
+                            modified = true;
                         }
                     }
                 }
             }
+        }
+
+        if (modified) {
+            chunk.markDirty();
         }
     }
 
