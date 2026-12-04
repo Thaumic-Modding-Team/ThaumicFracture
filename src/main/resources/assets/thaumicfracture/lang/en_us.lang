@@ -33,6 +33,7 @@ command.thaumicfracture:reload.ore_gen.success=Reloaded ore generation configura
 # Config
 config.thaumicfracture:crystal_clusters=Crystal Clusters
 config.thaumicfracture:decorations=Decorations
+config.thaumicfracture:encounters=Encounters
 config.thaumicfracture:settings=Settings
 config.thaumicfracture:structures=Structures
 config.thaumicfracture:urns=Urns
