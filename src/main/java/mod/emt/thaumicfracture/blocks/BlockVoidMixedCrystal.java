@@ -1,10 +1,46 @@
 package mod.emt.thaumicfracture.blocks;
 
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import org.jetbrains.annotations.NotNull;
+import thaumcraft.api.items.ItemsTC;
+import thecodex6824.thaumicaugmentation.common.entity.EntityPrimalWisp;
+
 import java.util.Random;
 
 public class BlockVoidMixedCrystal extends BlockVoidCrystal {
     public BlockVoidMixedCrystal(String unlocName) {
         super(unlocName, 0xFFFFFF, 6L);
+    }
+
+    public BlockVoidMixedCrystal() {
+        this("primal_void_crystal");
+        this.setHardness(5.0f);
+        this.setResistance(20.0f);
+        this.setHarvestLevel("pickaxe", Item.ToolMaterial.DIAMOND.getHarvestLevel());
+        MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    @SubscribeEvent
+    public void onBlockHarvested(BlockEvent.HarvestDropsEvent event) {
+        World world = event.getWorld();
+        BlockPos pos = event.getPos();
+        IBlockState state = event.getState();
+        if(!world.isRemote && !event.isSilkTouching() && state.getBlock() == this && !event.getHarvester().isCreative()) {
+            EntityPrimalWisp wisp = new EntityPrimalWisp(world);
+            wisp.setLocationAndAngles(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0, 0);
+            wisp.onInitialSpawn(world.getDifficultyForLocation(pos), null);
+            wisp.setRevengeTarget(event.getHarvester());
+            world.spawnEntity(wisp);
+        }
     }
 
     @Override
@@ -30,5 +66,18 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
             default:
                 return 0xFFFFFF;
         }
+    }
+
+    @Override
+    public void getDrops(NonNullList<ItemStack> drops, @NotNull IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
+        //No non-silk touch drops.
+    }
+
+    @Override
+    protected @NotNull ItemStack getSilkTouchDrop(@NotNull IBlockState state) {
+        ItemStack pearl = new ItemStack(ItemsTC.primordialPearl);
+        int damage = ItemsTC.primordialPearl.getMaxDamage(pearl) - new Random().nextInt(3);
+        pearl.setItemDamage(damage);
+        return pearl;
     }
 }

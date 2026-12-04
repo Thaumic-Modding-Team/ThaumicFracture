@@ -1,10 +1,10 @@
 package mod.emt.thaumicfracture.blocks;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
+import mod.emt.thaumicfracture.blocks.materials.MaterialCrystal;
 import mod.emt.thaumicfracture.tiles.TileVoidCrystal;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
-import net.minecraft.block.material.Material;
 import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.BlockStateContainer;
@@ -12,6 +12,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.*;
@@ -44,16 +45,17 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
     private final long crystalSeed;
 
     public BlockVoidCrystal(String unlocName, int color, long seed) {
-        super(Material.GLASS);
+        super(MaterialCrystal.CRYSTAL);
         this.crystalColor = color;
         this.crystalSeed = seed;
         this.setRegistryName(ThaumicFracture.MOD_ID, unlocName);
         this.setTranslationKey(Objects.requireNonNull(this.getRegistryName()).toString());
         this.setCreativeTab(ThaumicFracture.tabTF);
-        this.setHardness(0.7F);
+        this.setHardness(2.0F);
         this.setResistance(1.0F);
         this.setLightLevel(0.5F);
         this.setLightOpacity(0);
+        this.setHarvestLevel("pickaxe", Item.ToolMaterial.STONE.getHarvestLevel());
         this.setDefaultState(getDefaultState().withProperty(IDirectionalBlock.DIRECTION, EnumFacing.UP));
     }
 
