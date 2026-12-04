@@ -1,6 +1,7 @@
 
 package mod.emt.thaumicfracture.dimension.world;
 
+import mod.emt.thaumicfracture.registry.ModBlocksTF;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.EnumFacing;
@@ -31,6 +32,10 @@ public class CrystalGenerator extends WorldGenerator {
     // Amount of crystals per gen
     private static final int MIN_RADIUS = 1;
     private static final int MAX_RADIUS = 2;
+
+    // Eldritch Crystal Generation
+    private static final int ELDRITCH_MAX_Y = 32;
+    private static final float ELDRITCH_CHANCE = 0.33F;
 
     private static final EnumFacing[] FACES = EnumFacing.values();
 
@@ -87,7 +92,9 @@ public class CrystalGenerator extends WorldGenerator {
         }
 
         Block crystal = TABlocks.STRANGE_CRYSTAL;
+        Block eldritchCrystal = ModBlocksTF.ELDRITCH_VOID_CRYSTAL;
         IBlockState crystalState = crystal.getDefaultState();
+        IBlockState eldritchState = eldritchCrystal.getDefaultState();
         int clusters = getClusterCount(position, rand);
         MutableBlockPos mutable = new MutableBlockPos();
 
@@ -122,8 +129,15 @@ public class CrystalGenerator extends WorldGenerator {
                             continue;
                         }
 
-                        IBlockState state = crystalState.withProperty(IDirectionalBlock.DIRECTION, facing);
-                        setBlockAndNotifyAdequately(world, mutable, state);
+                        IBlockState state = crystalState;
+
+                        if (worldY <= ELDRITCH_MAX_Y && rand.nextFloat() < ELDRITCH_CHANCE) {
+                            if (eldritchCrystal.canPlaceBlockOnSide(world, mutable, facing)) {
+                                state = eldritchState;
+                            }
+                        }
+
+                        this.setBlockAndNotifyAdequately(world, mutable, state.withProperty(IDirectionalBlock.DIRECTION, facing));
                         generated = true;
                     }
                 }
