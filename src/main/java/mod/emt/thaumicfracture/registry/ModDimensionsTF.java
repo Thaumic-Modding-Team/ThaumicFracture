@@ -14,10 +14,10 @@ public class ModDimensionsTF {
     }
 
     private static void registerDimensionTypes() {
-        WAYS_BETWEEN = DimensionType.register("ways_between", "_ways_between", ConfigHandlerTF.theWaysBetween.dimensionId, WaysBetweenProvider.class, false);
+        WAYS_BETWEEN = DimensionType.register("ways_between", "_ways_between", ConfigHandlerTF.dimensionId, WaysBetweenProvider.class, false);
     }
 
     private static void registerDimensions() {
-        DimensionManager.registerDimension(ConfigHandlerTF.theWaysBetween.dimensionId, WAYS_BETWEEN);
+        DimensionManager.registerDimension(ConfigHandlerTF.dimensionId, WAYS_BETWEEN);
     }
 }

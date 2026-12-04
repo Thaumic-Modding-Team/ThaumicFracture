@@ -16,7 +16,7 @@ import thaumcraft.api.capabilities.ThaumcraftCapabilities;
 public class ResearchEventHandler {
     @SubscribeEvent
     public static void checkResearch(TickEvent.PlayerTickEvent event) {
-        if(event.player.ticksExisted % 40 == 0 && event.player instanceof EntityPlayerMP && event.player.dimension == ConfigHandlerTF.theWaysBetween.dimensionId) {
+        if(event.player.ticksExisted % 40 == 0 && event.player instanceof EntityPlayerMP && event.player.dimension == ConfigHandlerTF.dimensionId) {
             EntityPlayerMP player = (EntityPlayerMP) event.player;
             if(!ThaumcraftCapabilities.knowsResearchStrict(player, "m_ENTER_THE_WAYS_BETWEEN")) {
                 IPlayerKnowledge knowledge = ThaumcraftCapabilities.getKnowledge(player);

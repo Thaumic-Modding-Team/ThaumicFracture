@@ -19,7 +19,6 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.player.EntityPlayer;
@@ -38,7 +37,6 @@ import net.minecraftforge.common.IRarity;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
@@ -111,7 +109,7 @@ public class ItemFractureKnife extends ItemSword {
             }
 
             int currDimension = world.provider.getDimension();
-            int waysBetweenId = ConfigHandlerTF.theWaysBetween.dimensionId;
+            int waysBetweenId = ConfigHandlerTF.dimensionId;
 
             if(player.isCreative() && player.isSneaking()) {
                 //Creative teleporting
@@ -196,7 +194,7 @@ public class ItemFractureKnife extends ItemSword {
             this.updateTeleportAnimation(world, player, riftId, platform, 1.0F, true);
             this.stopTeleport(stack);
 
-            if(world.provider.getDimension() == ConfigHandlerTF.theWaysBetween.dimensionId) {
+            if(world.provider.getDimension() == ConfigHandlerTF.dimensionId) {
                 this.leaveTheWaysBetween(world, player);
             } else {
                 this.teleportToTheWaysBetween(world, player, stack);
@@ -257,7 +255,7 @@ public class ItemFractureKnife extends ItemSword {
     }
 
     public void teleportToTheWaysBetween(World world, EntityPlayer player, ItemStack stack) {
-        int waysBetweenId = ConfigHandlerTF.theWaysBetween.dimensionId;
+        int waysBetweenId = ConfigHandlerTF.dimensionId;
         World targetWorld = WorldHelper.getWorldObject(waysBetweenId, true);
         if(targetWorld != null) {
             player.changeDimension(waysBetweenId, new TeleporterWaysBetween(new SerializablePosition(player)));

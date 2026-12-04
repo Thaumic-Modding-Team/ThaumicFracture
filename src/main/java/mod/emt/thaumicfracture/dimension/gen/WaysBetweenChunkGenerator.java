@@ -134,7 +134,7 @@ public class WaysBetweenChunkGenerator implements IChunkGenerator {
     public BlockPos getNearestStructurePos(@NotNull World world, @NotNull String structureName, @NotNull BlockPos pos, boolean findUnexplored) {
         BlockPos closest = null;
         double distSq = Double.MAX_VALUE;
-        WorldSavedDataTF data = WorldHelper.getWorldSaveDataTF(ConfigHandlerTF.theWaysBetween.dimensionId);
+        WorldSavedDataTF data = WorldHelper.getWorldSaveDataTF(ConfigHandlerTF.dimensionId);
         if(data != null) {
             for(BlockPos structPos : data.getStructurePositions(structureName)) {
                 if (closest == null) {
