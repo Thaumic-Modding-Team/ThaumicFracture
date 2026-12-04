@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.blocks;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.blocks.materials.MaterialCrystal;
+import mod.emt.thaumicfracture.client.fx.FXVisSparkle;
 import mod.emt.thaumicfracture.tiles.TileVoidCrystal;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -9,6 +10,8 @@ import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.ParticleManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -18,6 +21,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.*;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -25,6 +29,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.crafting.IInfusionStabiliser;
 import thaumcraft.client.fx.FXDispatcher;
+import thaumcraft.client.fx.ParticleEngine;
 import thaumcraft.common.lib.SoundsTC;
 import thecodex6824.thaumicaugmentation.api.block.property.IDirectionalBlock;
 
@@ -74,6 +79,34 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
 
     public boolean isMixedCrystal() {
         return false;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean addHitEffects(@NotNull IBlockState state, World world, RayTraceResult target, @NotNull ParticleManager manager) {
+        BlockPos pos = target.getBlockPos();
+        Random rand = world.rand;
+        int count = 3;
+
+        switch (Minecraft.getMinecraft().gameSettings.particleSetting) {
+            case 1:
+                count = 2;
+                break;
+            case 2:
+                count = 1;
+                break;
+        }
+
+        for (int i = 0; i < count; i++) {
+            double x = pos.getX() + rand.nextFloat();
+            double y = pos.getY() + rand.nextFloat();
+            double z = pos.getZ() + rand.nextFloat();
+            FXVisSparkle fx = new FXVisSparkle(world, x, y, z, this.getCrystalParticleColor(rand));
+            fx.setScale(0.6F);
+            ParticleEngine.addEffect(world, fx);
+        }
+
+        return super.addHitEffects(state, world, target, manager);
     }
 
     @Override
