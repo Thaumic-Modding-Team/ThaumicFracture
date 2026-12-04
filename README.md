@@ -4,7 +4,7 @@
 [![Requires Thaumic AugmentationThaumicAPI](https://img.shields.io/badge/Requires-Thaumic_Augmentation-3498db.svg?labelColor=34495e&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/thaumic-augmentation)
 [![Requires ThaumicAPI](https://img.shields.io/badge/Requires-ThaumicAPI-3498db.svg?labelColor=34495e&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/thaumicapi)
 
-Thaumic Fracture adds a new dimension to the game named The Ways Between. This dimension is a Thaumcraft-themed mining dimension unlocked after journeying into Thaumic Augmentation's Emptiness.
+Thaumic Fracture adds a new dimension to the game named The Ways Between. This dimension is a Thaumcraft-themed mining dimension unlocked after journeying into Thaumic Augmentation's Emptiness and conquering an eldritch spire.
 
 Originally intended as a rewrite and overhaul of Thaumic Tinkerer's Bedrock Dimension as part of [KAMI: Reborn](https://www.curseforge.com/minecraft/mc-mods/kami-reborn), the mod rapidly took on a life of its own, expanding into a completely new dimension with custom world generation, structures, decorations, and fully customizable ore generation. 
 

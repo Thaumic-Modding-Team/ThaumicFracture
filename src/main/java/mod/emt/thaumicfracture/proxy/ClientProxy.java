@@ -2,6 +2,7 @@ package mod.emt.thaumicfracture.proxy;
 
 import mod.emt.thaumicfracture.client.fx.FXFractureTeleport;
 import mod.emt.thaumicfracture.client.sound.SoundEldritchPlatformKeystone;
+import mod.emt.thaumicfracture.dimension.ambience.WaysBetweenSoundEventHandler;
 import mod.emt.thaumicfracture.network.packets.PacketPortalFX;
 import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
@@ -9,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraftforge.common.MinecraftForge;
 import thaumcraft.common.entities.EntityFluxRift;
 import thecodex6824.thaumicaugmentation.api.TASounds;
 
@@ -30,6 +32,8 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init() {
         super.init();
+        MinecraftForge.EVENT_BUS.register(new WaysBetweenSoundEventHandler());
+        WaysBetweenSoundEventHandler.init();
     }
 
     @Override

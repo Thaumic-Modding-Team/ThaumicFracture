@@ -7,7 +7,7 @@
         "thaumicfracture:textures/research/r_the_ways_between.png"
       ],
       "category": "ELDRITCH",
-      "parents": ["~IMPETUS", "~PRIMORDIAL_WISP"],
+      "parents": ["~IMPETUS"],
       "meta": ["SPIKY", "HIDDEN"],
       "location": [5, 0],
       "stages": [
