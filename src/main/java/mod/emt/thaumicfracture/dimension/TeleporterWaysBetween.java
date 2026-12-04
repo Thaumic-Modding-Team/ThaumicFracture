@@ -12,6 +12,7 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ITeleporter;
+import thaumcraft.api.capabilities.ThaumcraftCapabilities;
 
 public class TeleporterWaysBetween implements ITeleporter {
     private final SerializablePosition previousPosition;
@@ -22,10 +23,14 @@ public class TeleporterWaysBetween implements ITeleporter {
 
     @Override
     public void placeEntity(World world, Entity entity, float yaw) {
-        BlockPos portalPos = this.findNearestPortal(world, entity.getPosition(), 256);
+        BlockPos portalPos = null;
         double x;
         double y;
         double z;
+
+        if(entity instanceof EntityPlayer && ThaumcraftCapabilities.knowsResearchStrict((EntityPlayer) entity, "m_ENTER_THE_WAYS_BETWEEN")) {
+            portalPos = this.findNearestPortal(world, entity.getPosition(), 256);
+        }
 
         if(portalPos != null) {
             x = portalPos.getX() + 0.5;
