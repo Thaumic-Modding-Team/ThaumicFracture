@@ -25,8 +25,8 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
 
     public BlockVoidMixedCrystal() {
         super("primal_void_crystal", 0xFFFFFF, 9L);
-        this.setHardness(5.0f);
-        this.setResistance(20.0f);
+        this.setHardness(5.0F);
+        this.setResistance(20.0F);
         this.setHarvestLevel("pickaxe", Item.ToolMaterial.DIAMOND.getHarvestLevel());
         this.isPrimal = true;
     }
@@ -63,18 +63,19 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
 
     @Override
     public void getDrops(@NotNull NonNullList<ItemStack> drops, @NotNull IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
-        ItemStack pearl = new ItemStack(ItemsTC.primordialPearl);
-        int damage = pearl.getMaxDamage();
-        pearl.setItemDamage(damage);
-        drops.add(pearl);
+        if (!this.isPrimalCrystal()) {
+            super.getDrops(drops, world, pos, state, fortune);
+            return;
+        }
+        drops.add(this.getPrimordialMote());
     }
 
     @Override
     protected @NotNull ItemStack getSilkTouchDrop(@NotNull IBlockState state) {
-        ItemStack pearl = new ItemStack(ItemsTC.primordialPearl);
-        int damage = pearl.getMaxDamage();
-        pearl.setItemDamage(damage);
-        return pearl;
+        if (!this.isPrimalCrystal()) {
+            return super.getSilkTouchDrop(state);
+        }
+        return this.getPrimordialMote();
     }
 
     @Override
@@ -88,5 +89,11 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
             FXDispatcher.INSTANCE.spark(pos.getX() + 0.3D + world.rand.nextFloat() * 0.4F, pos.getY() + 0.3D + world.rand.nextFloat() * 0.4F, pos.getZ() + 0.3D + world.rand.nextFloat() * 0.4F,
                     2.0F + random.nextFloat(), r, g, b, 0.8F);
         }
+    }
+
+    protected ItemStack getPrimordialMote() {
+        ItemStack pearl = new ItemStack(ItemsTC.primordialPearl);
+        pearl.setItemDamage(pearl.getMaxDamage());
+        return pearl;
     }
 }
