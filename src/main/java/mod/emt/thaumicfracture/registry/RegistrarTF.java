@@ -2,13 +2,13 @@ package mod.emt.thaumicfracture.registry;
 
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.api.item.IRecipeProvider;
-import mod.emt.thaumicfracture.blocks.BlockVoidCrystal;
 import mod.emt.thaumicfracture.blocks.BlockPortalFrame;
 import mod.emt.thaumicfracture.blocks.BlockStarfield;
+import mod.emt.thaumicfracture.blocks.BlockVoidCrystal;
 import mod.emt.thaumicfracture.client.model.BuiltInPortalFrameModel;
-import mod.emt.thaumicfracture.client.renderer.item.RenderItemVoidCrystal;
 import mod.emt.thaumicfracture.client.renderer.item.RenderItemPortalFrame;
 import mod.emt.thaumicfracture.client.renderer.item.RenderItemStarfield;
+import mod.emt.thaumicfracture.client.renderer.item.RenderItemVoidCrystal;
 import mod.emt.thaumicfracture.client.renderer.tile.RenderTileVoidCrystal;
 import mod.emt.thaumicfracture.tiles.TileVoidCrystal;
 import net.minecraft.block.Block;

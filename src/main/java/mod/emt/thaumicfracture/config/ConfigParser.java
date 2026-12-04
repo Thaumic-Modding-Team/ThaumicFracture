@@ -10,7 +10,8 @@ import mod.emt.thaumicfracture.utils.helpers.FileHelper;
 import mod.emt.thaumicfracture.utils.misc.MaterialCopyWrapper;
 import mod.emt.thaumicfracture.utils.misc.OreGenObjectWrapper;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
 

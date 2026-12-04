@@ -6,9 +6,9 @@ import mod.emt.thaumicfracture.utils.helpers.WorldHelper;
 import mod.emt.thaumicfracture.utils.libs.LibNames;
 import net.minecraft.block.BlockStairs;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.item.EnumDyeColor;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -29,7 +29,9 @@ import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType.StoneTyp
 import thecodex6824.thaumicaugmentation.common.block.BlockStarfieldGlass;
 
 import javax.annotation.Nullable;
-import java.util.*;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
 
 public class MapGenObeliskRooms extends MapGenBase {
     private static final IBlockState AIR = Blocks.AIR.getDefaultState();

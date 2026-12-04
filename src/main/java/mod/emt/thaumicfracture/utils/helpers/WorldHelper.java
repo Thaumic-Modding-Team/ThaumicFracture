@@ -1,6 +1,5 @@
 package mod.emt.thaumicfracture.utils.helpers;
 
-import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.utils.world.WorldSavedDataTF;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DimensionType;

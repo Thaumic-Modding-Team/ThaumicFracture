@@ -15,25 +15,15 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import org.jetbrains.annotations.NotNull;
 import thecodex6824.thaumicaugmentation.api.TABlocks;
-import thecodex6824.thaumicaugmentation.api.block.property.IDirectionalBlock;
-import thecodex6824.thaumicaugmentation.api.block.property.IObeliskPart;
+import thecodex6824.thaumicaugmentation.api.block.property.*;
 import thecodex6824.thaumicaugmentation.api.block.property.IObeliskPart.ObeliskPart;
-import thecodex6824.thaumicaugmentation.api.block.property.IObeliskType;
 import thecodex6824.thaumicaugmentation.api.block.property.IObeliskType.ObeliskType;
-import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType;
-import thecodex6824.thaumicaugmentation.api.block.property.IUrnType;
 import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType.StoneType;
 import thecodex6824.thaumicaugmentation.api.block.property.IUrnType.UrnType;
 import thecodex6824.thaumicaugmentation.common.entity.EntityAutocasterEldritch;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
 public class MapGenCrustedChambers extends MapGenBase {
     private static final IBlockState AIR = Blocks.AIR.getDefaultState();
