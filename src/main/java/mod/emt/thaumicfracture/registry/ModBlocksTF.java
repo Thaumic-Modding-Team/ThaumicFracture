@@ -3,6 +3,7 @@ package mod.emt.thaumicfracture.registry;
 import mod.emt.thaumicfracture.ThaumicFracture;
 import mod.emt.thaumicfracture.blocks.*;
 import mod.emt.thaumicfracture.config.ConfigParser;
+import mod.emt.thaumicfracture.tiles.TileVoidCrystal;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import mod.emt.thaumicfracture.utils.misc.MaterialCopyWrapper;
 import net.minecraft.block.Block;
@@ -17,8 +18,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ModBlocksTF {
+    public static Block AER_VOID_CRYSTAL;
+    public static Block AQUA_VOID_CRYSTAL;
     public static Block ELDRITCH_PLATFORM_CENTER;
     public static Block ELDRITCH_PLATFORM;
+    public static Block IGNIS_VOID_CRYSTAL;
+    public static Block ORDO_VOID_CRYSTAL;
+    public static Block PERDITIO_VOID_CRYSTAL;
+    public static Block PRIMAL_VOID_CRYSTAL;
+    public static Block TERRA_VOID_CRYSTAL;
+    public static Block VITIUM_VOID_CRYSTAL;
     public static Block WAYS_BETWEEN_STARFIELD;
     public static final List<Block> MOD_BLOCKS = new ArrayList<>();
     public static final List<BlockMaterialCopy> ORE_BLOCKS = new ArrayList<>();
@@ -28,6 +37,14 @@ public class ModBlocksTF {
         MOD_BLOCKS.add(ELDRITCH_PLATFORM_CENTER = new BlockPortalFrameCenter("eldritch_platform_center"));
         MOD_BLOCKS.add(ELDRITCH_PLATFORM = new BlockPortalFrame("eldritch_platform"));
         MOD_BLOCKS.add(WAYS_BETWEEN_STARFIELD = new BlockStarfield("ways_between_starfield"));
+        MOD_BLOCKS.add(AER_VOID_CRYSTAL = new BlockVoidCrystal("aer_void_crystal", 0xFFFF7E, 0L));
+        MOD_BLOCKS.add(AQUA_VOID_CRYSTAL = new BlockVoidCrystal("aqua_void_crystal", 0x0090FF, 2L));
+        MOD_BLOCKS.add(IGNIS_VOID_CRYSTAL = new BlockVoidCrystal("ignis_void_crystal", 0xFF3C01, 1L));
+        MOD_BLOCKS.add(ORDO_VOID_CRYSTAL = new BlockVoidCrystal("ordo_void_crystal", 0xEECCFF, 4L));
+        MOD_BLOCKS.add(PERDITIO_VOID_CRYSTAL = new BlockVoidCrystal("perditio_void_crystal", 0x555577, 5L));
+        MOD_BLOCKS.add(TERRA_VOID_CRYSTAL = new BlockVoidCrystal("terra_void_crystal", 0x00A000, 3L));
+        MOD_BLOCKS.add(VITIUM_VOID_CRYSTAL = new BlockVoidCrystal("vitium_void_crystal", 0xAA32FC, 7L));
+        MOD_BLOCKS.add(PRIMAL_VOID_CRYSTAL = new BlockVoidMixedCrystal("primal_void_crystal"));
 
         for (ShardType shardType : ShardType.values()) {
             addInfusedVoidStone(shardType);
@@ -53,6 +70,7 @@ public class ModBlocksTF {
 
     public static void registerTileEntities() {
         GameRegistry.registerTileEntity(TileEldritchPlatformCenter.class, new ResourceLocation(ThaumicFracture.MOD_ID, "eldritch_platform_keystone"));
+        GameRegistry.registerTileEntity(TileVoidCrystal.class, new ResourceLocation(ThaumicFracture.MOD_ID, "void_crystal"));
     }
 
     public static void addInfusedVoidStone(Aspect aspect, ShardType shardType) {
