@@ -39,7 +39,6 @@ The following mods have void ore blocks and ore veins registered for their assoc
   - Lead
   - Mithril
   - Nickel
-  - Osmium
   - Platinum
   - Saltpeter
   - Silver
@@ -56,6 +55,7 @@ The following mods have void ore blocks and ore veins registered for their assoc
 - Thaumcraft
   - Amber
   - Cinnabar
+  - Vis Crystals (Infused Void Stone)
 
 ---
 
