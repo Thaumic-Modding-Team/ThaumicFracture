@@ -40,11 +40,11 @@ public class MapGenCrustedChambers extends MapGenBase {
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_VOID);
 
     // Chamber Frequency
-    private static final float CHAMBER_CHANCE = (float) ConfigHandlerTF.crustedChambersFrequency;
+    private static final float CHAMBER_CHANCE = (float) ConfigHandlerTF.structures.crustedChambersFrequency;
 
     // Chamber Height Limits
-    private static final int MIN_Y = ConfigHandlerTF.crustedChambersMinY;
-    private static final int MAX_Y = ConfigHandlerTF.crustedChambersMaxY;
+    private static final int MIN_Y = ConfigHandlerTF.structures.crustedChambersMinY;
+    private static final int MAX_Y = ConfigHandlerTF.structures.crustedChambersMaxY;
 
     // Chamber Entrances
     private static final int MIN_ENTRANCES = 1;

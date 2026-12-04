@@ -23,21 +23,21 @@ public class CrystalGenerator extends WorldGenerator {
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, ITAStoneType.StoneType.STONE_VOID);
 
     // Min and Max Y for spawning
-    private static final int MIN_Y = ConfigHandlerTF.crystalsMinY;
-    private static final int MAX_Y = ConfigHandlerTF.crystalsMaxY;
+    private static final int MIN_Y = ConfigHandlerTF.decorations.crystalClusters.crystalsMinY;
+    private static final int MAX_Y = ConfigHandlerTF.decorations.crystalClusters.crystalsMaxY;
 
     // Crystal Spawn Frequency
-    private static final int MIN_CLUSTERS = ConfigHandlerTF.crystalsMinClusters;
-    private static final int MAX_CLUSTERS = ConfigHandlerTF.crystalsMaxClusters;
+    private static final int MIN_CLUSTERS = ConfigHandlerTF.decorations.crystalClusters.crystalsMinClusters;
+    private static final int MAX_CLUSTERS = ConfigHandlerTF.decorations.crystalClusters.crystalsMaxClusters;
 
     // Amount of crystals per gen
-    private static final int MIN_RADIUS = ConfigHandlerTF.crystalsMinRadius;
-    private static final int MAX_RADIUS = ConfigHandlerTF.crystalsMaxRadius;
+    private static final int MIN_RADIUS = ConfigHandlerTF.decorations.crystalClusters.crystalsMinRadius;
+    private static final int MAX_RADIUS = ConfigHandlerTF.decorations.crystalClusters.crystalsMaxRadius;
 
     // Eldritch/Primal Crystal Generation
-    private static final int ELDRITCH_MAX_Y = ConfigHandlerTF.crystalsEldritchMaxY;
-    private static final float ELDRITCH_CHANCE = (float) ConfigHandlerTF.crystalsEldritchFrequency;
-    private static final float PRIMAL_CHANCE = (float) ConfigHandlerTF.crystalsPrimordialFrequency;
+    private static final int ELDRITCH_MAX_Y = ConfigHandlerTF.decorations.crystalClusters.crystalsEldritchMaxY;
+    private static final float ELDRITCH_CHANCE = (float) ConfigHandlerTF.decorations.crystalClusters.crystalsEldritchFrequency;
+    private static final float PRIMAL_CHANCE = (float) ConfigHandlerTF.decorations.crystalClusters.crystalsPrimordialFrequency;
 
     private static final EnumFacing[] FACES = EnumFacing.values();
 

@@ -39,12 +39,12 @@ public class MapGenObeliskRooms extends MapGenBase {
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, StoneType.STONE_VOID);
 
     // Chamber Frequency
-    private static final float CHAMBER_CHANCE = (float) ConfigHandlerTF.portalRoomsFrequency;
-    private static final int MIN_CHAMBER_DISTANCE = ConfigHandlerTF.portalRoomsDistanceLimit;
+    private static final float CHAMBER_CHANCE = (float) ConfigHandlerTF.structures.portalRoomsFrequency;
+    private static final int MIN_CHAMBER_DISTANCE = ConfigHandlerTF.structures.portalRoomsDistanceLimit;
 
     // Chamber Height Limits
-    private static final int MIN_Y = ConfigHandlerTF.portalRoomsMinY;
-    private static final int MAX_Y = ConfigHandlerTF.portalRoomsMaxY;
+    private static final int MIN_Y = ConfigHandlerTF.structures.portalRoomsMinY;
+    private static final int MAX_Y = ConfigHandlerTF.structures.portalRoomsMaxY;
 
     // Chamber Entrances
     private static final int MAX_ENTRANCE_LENGTH = 48;

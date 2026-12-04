@@ -36,7 +36,7 @@ public class EventCrabSpawn {
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         World world = event.getWorld();
-        if (world.isRemote || world.provider.getDimension() != ConfigHandlerTF.dimensionId || event.getPlayer().capabilities.isCreativeMode || world.getDifficulty() == EnumDifficulty.PEACEFUL) {
+        if (world.isRemote || world.provider.getDimension() != ConfigHandlerTF.settings.dimensionId || event.getPlayer().capabilities.isCreativeMode || world.getDifficulty() == EnumDifficulty.PEACEFUL) {
             return;
         }
 

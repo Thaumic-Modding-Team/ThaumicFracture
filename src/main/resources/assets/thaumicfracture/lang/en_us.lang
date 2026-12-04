@@ -1,6 +1,6 @@
 itemGroup.ThaumicFractureTab=Thaumic Fracture
 
-# BLOCKS
+# Blocks
 tile.thaumicfracture:aer_void_crystal.name=Aer Void Crystal
 tile.thaumicfracture:aqua_void_crystal.name=Aqua Void Crystal
 tile.thaumicfracture:eldritch_platform_center.name=Eldritch Platform Keystone
@@ -15,12 +15,11 @@ tile.thaumicfracture:terra_void_crystal.name=Terra Void Crystal
 tile.thaumicfracture:vitium_void_crystal.name=Vitium Void Crystal
 tile.thaumicfracture:ways_between_starfield.name=Ways Between Starfield
 
-
 # Chat
 chat.thaumicfracture:entered_the_ways_between=Journeyed between dimensions.
 chat.thaumicfracture:teleport.lost=You have gotten lost in The Ways Between. Search for a portal to escape.
 
-# COMMANDS
+# Commands
 command.thaumicfracture:invalid=Usage: /tfrac <reset|reload>
 command.thaumicfracture:reset.copied_ores.success=Loaded default copied ores. Restart game for changes to take effect.
 command.thaumicfracture:reset.invalid=Usage: /tfrac reset <customOres|oreGen>
@@ -29,6 +28,11 @@ command.thaumicfracture:reload.invalid=Usage: /tfrac reload <oreGen>
 command.thaumicfracture:reload.ore_gen.success=Reloaded ore generation configuration settings.
 
 # Config
+config.thaumicfracture:crystal_clusters=Crystal Clusters
+config.thaumicfracture:decorations=Decorations
+config.thaumicfracture:settings=Settings
+config.thaumicfracture:structures=Structures
+config.thaumicfracture:urns=Urns
 
 # Items
 item.thaumicfracture:fracture_knife.name=Fracture Knife
@@ -101,7 +105,7 @@ tile.thaumicfracture:void_ore_cinnabar.name=Void Cinnabar Ore
 # Tooltips
 tooltip.thaumicfracture:fracture_knife.creative=CREATIVE: Sneak right-click to enter or leave The Ways Between
 
-# RESEARCH
+# Research
 research.m_ENTER_THE_WAYS_BETWEEN.text=Enter The Ways Between
 thaumicfracture.research.the_ways_between.title=Journey into The Ways Between
 thaumicfracture.research.the_ways_between.stage.1=By their appearance alone, flux rifts and dimensional fractures seem to be similar, but the process by which they are formed is completely different.<BR>Dimensional fractures are formed where two worlds nearly interest, and are relatively stable.<BR>Flux rifts, however, are unstable tears in reality that leak vast amounts of unknown energy.<BR>If impetus was the key to opening a dimensional fracture, perhaps it is also the key to finding where the rifts lead...

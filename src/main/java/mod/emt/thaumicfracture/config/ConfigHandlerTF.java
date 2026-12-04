@@ -5,151 +5,189 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = ThaumicFracture.MOD_ID, name = ThaumicFracture.MOD_ID + "/" + ThaumicFracture.MOD_ID)
 public class ConfigHandlerTF {
-    @Config.RequiresMcRestart
-    @Config.Name("Dimension Id")
-    @Config.Comment("The dimension id for The Ways Between dimension.")
-    public static int dimensionId = 42;
+    @Config.LangKey("config.thaumicfracture:decorations")
+    public static final DecorationsConfig decorations = new DecorationsConfig();
+    @Config.LangKey("config.thaumicfracture:settings")
+    public static final DimensionSettingsConfig settings = new DimensionSettingsConfig();
+    @Config.LangKey("config.thaumicfracture:structures")
+    public static final StructuresConfig structures = new StructuresConfig();
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crusted Chambers: Frequency")
-    @Config.Comment("The chance for Crusted Chambers to spawn.")
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double crustedChambersFrequency = 0.025D;
+    public static class DecorationsConfig {
+        @Config.LangKey("config.thaumicfracture:crystal_clusters")
+        public final CrystalClustersConfig crystalClusters = new CrystalClustersConfig();
+        @Config.LangKey("config.thaumicfracture:urns")
+        public final UrnConfig urns = new UrnConfig();
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crusted Chambers: Max Y")
-    @Config.Comment("The maximum Y level for Crusted Chambers to spawn.")
-    public static int crustedChambersMaxY = 128;
+        public static class CrystalClustersConfig {
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[00] Crystals: Min Y")
+            @Config.Comment("The minimum Y level for crystals to spawn.")
+            public int crystalsMinY = 1;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crusted Chambers: Min Y")
-    @Config.Comment("The minimum Y level for Crusted Chambers to spawn.")
-    public static int crustedChambersMinY = 20;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[01] Crystals: Max Y")
+            @Config.Comment("The maximum Y level for crystals to spawn.")
+            public int crystalsMaxY = 128;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals: Max Clusters")
-    @Config.Comment("The maximum amount of crystal clusters that spawn per chunk.")
-    @Config.RangeInt(min = 0, max = 999)
-    public static int crystalsMaxClusters = 6;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 0, max = 999)
+            @Config.Name("[02] Crystals: Min Clusters")
+            @Config.Comment("The minimum amount of crystal clusters that spawn per chunk.")
+            public int crystalsMinClusters = 3;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals: Max Radius")
-    @Config.Comment("The maximum size of crystal clusters spawned.")
-    @Config.RangeInt(min = 0, max = 999)
-    public static int crystalsMaxRadius = 2;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 0, max = 999)
+            @Config.Name("[03] Crystals: Max Clusters")
+            @Config.Comment("The maximum amount of crystal clusters that spawn per chunk.")
+            public int crystalsMaxClusters = 6;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals: Max Y")
-    @Config.Comment("The maximum Y level for crystals to spawn.")
-    public static int crystalsMaxY = 128;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 0, max = 999)
+            @Config.Name("[04] Crystals: Max Radius")
+            @Config.Comment("The minimum size of crystal clusters spawned.")
+            public int crystalsMinRadius = 1;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals: Min Clusters")
-    @Config.Comment("The minimum amount of crystal clusters that spawn per chunk.")
-    @Config.RangeInt(min = 0, max = 999)
-    public static int crystalsMinClusters = 3;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 0, max = 999)
+            @Config.Name("[05] Crystals: Max Radius")
+            @Config.Comment("The maximum size of crystal clusters spawned.")
+            public int crystalsMaxRadius = 2;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals: Max Radius")
-    @Config.Comment("The minimum size of crystal clusters spawned.")
-    @Config.RangeInt(min = 0, max = 999)
-    public static int crystalsMinRadius = 1;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[06] Crystals (Eldritch): Max Y")
+            @Config.Comment("The maximum Y level for Eldritch Void Crystals to spawn.")
+            public int crystalsEldritchMaxY = 32;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals: Min Y")
-    @Config.Comment("The minimum Y level for crystals to spawn.")
-    public static int crystalsMinY = 1;
+            @Config.RequiresMcRestart
+            @Config.RangeDouble(min = 0, max = 1.0)
+            @Config.Name("[07] Crystals (Eldritch): Frequency")
+            @Config.Comment("The chance for Strange Crystals to become Eldritch Void Crystals.")
+            public double crystalsEldritchFrequency = 0.33;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals (Eldritch): Frequency")
-    @Config.Comment("The chance for Strange Crystals to become Eldritch Void Crystals.")
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double crystalsEldritchFrequency = 0.33;
+            @Config.RequiresMcRestart
+            @Config.RangeDouble(min = 0, max = 1.0)
+            @Config.Name("[08] Crystals (Primordial): Frequency")
+            @Config.Comment("The chance for Eldritch Void Crystals to become Primordial Void Crystals.")
+            public double crystalsPrimordialFrequency = 0.1;
+        }
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals (Eldritch): Max Y")
-    @Config.Comment("The maximum Y level for Eldritch Void Crystals to spawn.")
-    public static int crystalsEldritchMaxY = 32;
+        public static class UrnConfig {
+            @Config.RequiresMcRestart
+            @Config.RangeDouble(min = 0, max = 1.0)
+            @Config.Name("[00] Urn Depth Bonus")
+            @Config.Comment({
+                    "The maximum additional chance for urns to spawn when going a deeper Y level.",
+                    "The deeper Y level you go, the higher the bonus becomes."
+            })
+            public double urnsCommonFrequencyDepthBonus = 0.4;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Crystals (Primordial): Frequency")
-    @Config.Comment("The chance for Eldritch Void Crystals to become Primordial Void Crystals.")
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double crystalsPrimordialFrequency = 0.1D;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[01] Urns (Common): Min Y")
+            @Config.Comment("The minimum Y level for common urns to spawn.")
+            public int urnsCommonMinY = 96;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Portal Rooms: Distance Limit")
-    @Config.Comment("The distance limit between each portal room spawned.")
-    @Config.RangeInt(min = 0)
-    public static int portalRoomsDistanceLimit = 96;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[02] Urns (Common): Max Y")
+            @Config.Comment("The maximum Y level for common urns to spawn.")
+            public int urnsCommonMaxY = 192;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Portal Rooms: Frequency")
-    @Config.Comment("The chance for portal rooms to spawn.")
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double portalRoomsFrequency = 0.04D;
+            @Config.RequiresMcRestart
+            @Config.RangeDouble(min = 0, max = 1.0)
+            @Config.Name("[03] Urns (Common): Frequency")
+            @Config.Comment("The chance for common urns to spawn.")
+            public double urnsCommonFrequency = 0.1;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Portal Rooms: Max Y")
-    @Config.Comment("The maximum Y level for portal rooms to spawn.")
-    public static int portalRoomsMaxY = 240;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[04] Urns (Uncommon): Min Y")
+            @Config.Comment("The minimum Y level for uncommon urns to spawn.")
+            public int urnsUncommonMinY = 1;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Portal Rooms: Min Y")
-    @Config.Comment("The minimum Y level for portal rooms to spawn.")
-    public static int portalRoomsMinY = 220;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[05] Urns (Uncommon): Max Y")
+            @Config.Comment("The maximum Y level for uncommon urns to spawn.")
+            public int urnsUncommonMaxY = 128;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Common): Frequency")
-    @Config.Comment("The chance for common urns to spawn.")
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double urnsCommonFrequency = 0.1D;
+            @Config.RequiresMcRestart
+            @Config.RangeDouble(min = 0, max = 1.0)
+            @Config.Name("[06] Urns (Uncommon): Frequency")
+            @Config.Comment("The chance for common urns to become uncommon.")
+            public double urnsUncommonFrequency = 0.17;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Common): Frequency Depth Bonus")
-    @Config.Comment({"The maximum additional chance for common urns to spawn when going a deeper Y level.", "The deeper Y level you go, the higher the bonus becomes."})
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double urnsCommonFrequencyDepthBonus = 0.4D;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[07] Urns (Rare): Min Y")
+            @Config.Comment("The minimum Y level for rare urns to spawn.")
+            public int urnsRareMinY = 1;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Common): Max Y")
-    @Config.Comment("The maximum Y level for common urns to spawn.")
-    public static int urnsCommonMaxY = 192;
+            @Config.RequiresMcRestart
+            @Config.RangeInt(min = 1, max = 255)
+            @Config.Name("[08] Urns (Rare): Max Y")
+            @Config.Comment("The maximum Y level for rare urns to spawn.")
+            public int urnsRareMaxY = 64;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Common): Min Y")
-    @Config.Comment("The minimum Y level for common urns to spawn.")
-    public static int urnsCommonMinY = 96;
+            @Config.RequiresMcRestart
+            @Config.RangeDouble(min = 0, max = 1.0)
+            @Config.Name("[09] Urns (Rare): Frequency")
+            @Config.Comment("The chance for common urns to become rare.")
+            public double urnsRareFrequency = 0.03;
+        }
+    }
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Rare): Frequency")
-    @Config.Comment("The chance for common urns to become rare.")
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double urnsRareFrequency = 0.03D;
+    public static class DimensionSettingsConfig {
+        @Config.RequiresMcRestart
+        @Config.Name("[00] Dimension Id")
+        @Config.Comment("The dimension id for The Ways Between dimension.")
+        public int dimensionId = 42;
+    }
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Rare): Max Y")
-    @Config.Comment("The maximum Y level for rare urns to spawn.")
-    public static int urnsRareMaxY = 64;
+    public static class StructuresConfig {
+        @Config.RequiresMcRestart
+        @Config.RangeInt(min = 1, max = 255)
+        @Config.Name("[00] Portal Rooms: Min Y")
+        @Config.Comment("The minimum Y level for portal rooms to spawn.")
+        public int portalRoomsMinY = 220;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Rare): Min Y")
-    @Config.Comment("The minimum Y level for rare urns to spawn.")
-    public static int urnsRareMinY = 1;
+        @Config.RequiresMcRestart
+        @Config.RangeInt(min = 1, max = 255)
+        @Config.Name("[01] Portal Rooms: Max Y")
+        @Config.Comment("The maximum Y level for portal rooms to spawn.")
+        public int portalRoomsMaxY = 240;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Uncommon): Frequency")
-    @Config.Comment("The chance for common urns to become uncommon.")
-    @Config.RangeDouble(min = 0.0D, max = 1.0D)
-    public static double urnsUncommonFrequency = 0.17D;
+        @Config.RequiresMcRestart
+        @Config.RangeDouble(min = 0, max = 1.0)
+        @Config.Name("[02] Portal Rooms: Frequency")
+        @Config.Comment("The chance for portal rooms to spawn.")
+        public double portalRoomsFrequency = 0.04;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Uncommon): Max Y")
-    @Config.Comment("The maximum Y level for uncommon urns to spawn.")
-    public static int urnsUncommonMaxY = 128;
+        @Config.RequiresMcRestart
+        @Config.RangeInt(min = 0, max = 1000)
+        @Config.Name("[03] Portal Rooms: Distance Limit")
+        @Config.Comment("The distance limit between each portal room spawned.")
+        public int portalRoomsDistanceLimit = 96;
 
-    @Config.RequiresMcRestart
-    @Config.Name("Urns (Uncommon): Min Y")
-    @Config.Comment("The minimum Y level for uncommon urns to spawn.")
-    public static int urnsUncommonMinY = 1;
+        @Config.RequiresMcRestart
+        @Config.RangeInt(min = 1, max = 255)
+        @Config.Name("[04] Crusted Chambers: Min Y")
+        @Config.Comment("The minimum Y level for Crusted Chambers to spawn.")
+        public int crustedChambersMinY = 20;
+
+        @Config.RequiresMcRestart
+        @Config.RangeInt(min = 1, max = 255)
+        @Config.Name("[05] Crusted Chambers: Max Y")
+        @Config.Comment("The maximum Y level for Crusted Chambers to spawn.")
+        public int crustedChambersMaxY = 128;
+
+        @Config.RequiresMcRestart
+        @Config.RangeDouble(min = 0, max = 1.0)
+        @Config.Name("[06] Crusted Chambers: Frequency")
+        @Config.Comment("The chance for Crusted Chambers to spawn.")
+        public double crustedChambersFrequency = 0.025;
+    }
 }

@@ -109,7 +109,7 @@ public class ItemFractureKnife extends ItemSword {
             }
 
             int currDimension = world.provider.getDimension();
-            int waysBetweenId = ConfigHandlerTF.dimensionId;
+            int waysBetweenId = ConfigHandlerTF.settings.dimensionId;
 
             if(player.isCreative() && player.isSneaking()) {
                 //Creative teleporting
@@ -194,7 +194,7 @@ public class ItemFractureKnife extends ItemSword {
             this.updateTeleportAnimation(world, player, riftId, platform, 1.0F, true);
             this.stopTeleport(stack);
 
-            if(world.provider.getDimension() == ConfigHandlerTF.dimensionId) {
+            if(world.provider.getDimension() == ConfigHandlerTF.settings.dimensionId) {
                 this.leaveTheWaysBetween(world, player);
             } else {
                 this.teleportToTheWaysBetween(world, player, stack);
@@ -255,7 +255,7 @@ public class ItemFractureKnife extends ItemSword {
     }
 
     public void teleportToTheWaysBetween(World world, EntityPlayer player, ItemStack stack) {
-        int waysBetweenId = ConfigHandlerTF.dimensionId;
+        int waysBetweenId = ConfigHandlerTF.settings.dimensionId;
         World targetWorld = WorldHelper.getWorldObject(waysBetweenId, true);
         if(targetWorld != null) {
             player.changeDimension(waysBetweenId, new TeleporterWaysBetween(new SerializablePosition(player)));

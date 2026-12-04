@@ -20,25 +20,25 @@ public class UrnGenerator extends WorldGenerator {
     private static final IBlockState VOID_STONE = TABlocks.STONE.getDefaultState().withProperty(ITAStoneType.STONE_TYPE, ITAStoneType.StoneType.STONE_VOID);
 
     // Min and Max Y for spawning
-    private static final int COMMON_MIN_Y = ConfigHandlerTF.urnsCommonMinY;
-    private static final int COMMON_MAX_Y = ConfigHandlerTF.urnsCommonMaxY;
+    private static final int COMMON_MIN_Y = ConfigHandlerTF.decorations.urns.urnsCommonMinY;
+    private static final int COMMON_MAX_Y = ConfigHandlerTF.decorations.urns.urnsCommonMaxY;
 
-    private static final int UNCOMMON_MIN_Y = ConfigHandlerTF.urnsUncommonMinY;
-    private static final int UNCOMMON_MAX_Y = ConfigHandlerTF.urnsUncommonMaxY;
+    private static final int UNCOMMON_MIN_Y = ConfigHandlerTF.decorations.urns.urnsUncommonMinY;
+    private static final int UNCOMMON_MAX_Y = ConfigHandlerTF.decorations.urns.urnsUncommonMaxY;
 
-    private static final int RARE_MIN_Y = ConfigHandlerTF.urnsRareMinY;
-    private static final int RARE_MAX_Y = ConfigHandlerTF.urnsRareMaxY;
+    private static final int RARE_MIN_Y = ConfigHandlerTF.decorations.urns.urnsRareMinY;
+    private static final int RARE_MAX_Y = ConfigHandlerTF.decorations.urns.urnsRareMaxY;
 
     // Urn Spawn Attempts
     private static final int MAX_ATTEMPTS = 6;
 
     // Urn Spawn Frequency
-    private static final double URN_TYPE_CHANCE = ConfigHandlerTF.urnsCommonFrequency;
-    private static final double MAX_DEPTH_BONUS = ConfigHandlerTF.urnsCommonFrequencyDepthBonus;
+    private static final double URN_TYPE_CHANCE = ConfigHandlerTF.decorations.urns.urnsCommonFrequency;
+    private static final double MAX_DEPTH_BONUS = ConfigHandlerTF.decorations.urns.urnsCommonFrequencyDepthBonus;
 
     // Urn Rarity
-    private static final float UNCOMMON_CHANCE = (float) ConfigHandlerTF.urnsUncommonFrequency;
-    private static final float RARE_CHANCE = (float) ConfigHandlerTF.urnsRareFrequency;
+    private static final float UNCOMMON_CHANCE = (float) ConfigHandlerTF.decorations.urns.urnsUncommonFrequency;
+    private static final float RARE_CHANCE = (float) ConfigHandlerTF.decorations.urns.urnsRareFrequency;
 
     protected UrnType getRandomUrnType(Random rand) {
         float chance = rand.nextFloat();
