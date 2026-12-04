@@ -24,6 +24,7 @@ public class ModBlocksTF {
     public static Block ELDRITCH_PLATFORM;
     public static Block ELDRITCH_VOID_CRYSTAL;
     public static Block IGNIS_VOID_CRYSTAL;
+    public static Block MIXED_VOID_CRYSTAL;
     public static Block ORDO_VOID_CRYSTAL;
     public static Block PERDITIO_VOID_CRYSTAL;
     public static Block PRIMAL_VOID_CRYSTAL;
@@ -45,8 +46,9 @@ public class ModBlocksTF {
         MOD_BLOCKS.add(PERDITIO_VOID_CRYSTAL = new BlockVoidCrystal("perditio_void_crystal", 0x555577, 5L));
         MOD_BLOCKS.add(TERRA_VOID_CRYSTAL = new BlockVoidCrystal("terra_void_crystal", 0x00A000, 3L));
         MOD_BLOCKS.add(VITIUM_VOID_CRYSTAL = new BlockVoidCrystal("vitium_void_crystal", 0xAA32FC, 7L));
-        MOD_BLOCKS.add(PRIMAL_VOID_CRYSTAL = new BlockVoidMixedCrystal());
+        MOD_BLOCKS.add(MIXED_VOID_CRYSTAL = new BlockVoidMixedCrystal("mixed_void_crystal"));
         MOD_BLOCKS.add(ELDRITCH_VOID_CRYSTAL = new BlockVoidEldritchCrystal("eldritch_void_crystal", 0x020104, 8L));
+        MOD_BLOCKS.add(PRIMAL_VOID_CRYSTAL = new BlockVoidMixedCrystal());
 
         for (ShardType shardType : ShardType.values()) {
             addInfusedVoidStone(shardType);

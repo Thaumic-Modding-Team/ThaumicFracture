@@ -81,6 +81,10 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
         return false;
     }
 
+    public boolean isPrimalCrystal() {
+        return false;
+    }
+
     @Override
     @SideOnly(Side.CLIENT)
     public boolean addHitEffects(@NotNull IBlockState state, World world, RayTraceResult target, @NotNull ParticleManager manager) {

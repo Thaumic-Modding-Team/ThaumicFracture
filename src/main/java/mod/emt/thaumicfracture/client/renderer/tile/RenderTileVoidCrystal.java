@@ -18,6 +18,15 @@ public class RenderTileVoidCrystal extends TileEntitySpecialRenderer<TileVoidCry
     private static final ResourceLocation TEXTURE = new ResourceLocation(Thaumcraft.MODID, "textures/models/crystal.png");
     private final ModelVoidCrystal model = new ModelVoidCrystal();
 
+    private static final int[] PRIMAL_COLORS = {
+            0xEECCFF, // Ordo
+            0xFFFF7E, // Aer
+            0xFF3C01, // Ignis
+            0x0090FF, // Aqua
+            0x00A000, // Terra
+            0x555577  // Perditio
+    };
+
     protected void translateFromOrientation(EnumFacing facing, double x, double y, double z) {
         switch (facing) {
             case DOWN:
@@ -68,38 +77,45 @@ public class RenderTileVoidCrystal extends TileEntitySpecialRenderer<TileVoidCry
         GlStateManager.popMatrix();
     }
 
-    protected int getShardColor(int color, boolean mixed, int index) {
-        if (!mixed) {
-            return color;
+    protected int getShardColor(int color, boolean mixed, boolean primal, int index, float ticks) {
+        if (primal) {
+            float progress = ticks / 12.0F + index;
+            int cycle = MathHelper.floor(progress);
+            float blend = progress - cycle;
+            int currentColor = PRIMAL_COLORS[Math.floorMod(cycle, PRIMAL_COLORS.length)];
+            int nextColor = PRIMAL_COLORS[Math.floorMod(cycle + 1, PRIMAL_COLORS.length)];
+            blend = blend * blend * (3.0F - 2.0F * blend);
+            return interpolateColor(currentColor, nextColor, blend);
         }
 
-        // Primal (Mixed) Colors
-        switch (index) {
-            case 0:
-                return 0xEECCFF; // Ordo
-            case 1:
-                return 0xFFFF7E; // Aer
-            case 2:
-                return 0xFF3C01; // Ignis
-            case 3:
-                return 0x0090FF; // Aqua
-            case 4:
-                return 0x00A000; // Terra
-            case 5:
-                return 0x555577; // Perditio
-            default:
-                return 0xFFFFFF;
+        if (mixed) {
+            return PRIMAL_COLORS[index % PRIMAL_COLORS.length];
         }
+
+        return color;
+    }
+
+    protected int interpolateColor(int start, int end, float blend) {
+        int r1 = (start >> 16) & 255;
+        int g1 = (start >> 8) & 255;
+        int b1 = start & 255;
+        int r2 = (end >> 16) & 255;
+        int g2 = (end >> 8) & 255;
+        int b2 = end & 255;
+        int r = Math.round(r1 + (r2 - r1) * blend);
+        int g = Math.round(g1 + (g2 - g1) * blend);
+        int b = Math.round(b1 + (b2 - b1) * blend);
+        return (r << 16) | (g << 8) | b;
     }
 
     @Override
     public void render(TileVoidCrystal tile, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
         BlockPos pos = tile.getPos();
         long seed = tile.getCrystalSeed() + pos.getX() + (long) pos.getY() * pos.getZ();
-        renderCrystal(tile.getFacing(), x, y, z, seed, partialTicks, tile.getCrystalColor(), tile.isMixedCrystal(), false);
+        renderCrystal(tile.getFacing(), x, y, z, seed, partialTicks, tile.getCrystalColor(), tile.isMixedCrystal(), tile.isPrimalCrystal(), false);
     }
 
-    public void renderCrystal(EnumFacing facing, double x, double y, double z, long seed, float partialTicks, int color, boolean mixed, boolean inventory) {
+    public void renderCrystal(EnumFacing facing, double x, double y, double z, long seed, float partialTicks, int color, boolean mixed, boolean primal, boolean inventory) {
         Minecraft mc = Minecraft.getMinecraft();
         Random rand = new Random(seed);
         float ticks = mc.player != null ? mc.player.ticksExisted + partialTicks : 0.0F;
@@ -116,12 +132,12 @@ public class RenderTileVoidCrystal extends TileEntitySpecialRenderer<TileVoidCry
             GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         }
 
-        drawCrystal(facing, x, y, z, (rand.nextFloat() - rand.nextFloat()) * 5.0F, (rand.nextFloat() - rand.nextFloat()) * 5.0F, rand, getShardColor(color, mixed, 0), 1.1F, ticks, inventory);
+        drawCrystal(facing, x, y, z, (rand.nextFloat() - rand.nextFloat()) * 5.0F, (rand.nextFloat() - rand.nextFloat()) * 5.0F, rand, getShardColor(color, mixed, primal, 0, ticks), 1.1F, ticks, inventory);
 
         for (int i = 1; i < 6; i++) {
             float angle1 = rand.nextInt(36) + 72 * i;
             float angle2 = 15 + rand.nextInt(15);
-            drawCrystal(facing, x, y, z, angle1, angle2, rand, getShardColor(color, mixed, i), 0.8F, ticks, inventory);
+            drawCrystal(facing, x, y, z, angle1, angle2, rand, getShardColor(color, mixed, primal, i, ticks), 0.8F, ticks, inventory);
         }
 
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);

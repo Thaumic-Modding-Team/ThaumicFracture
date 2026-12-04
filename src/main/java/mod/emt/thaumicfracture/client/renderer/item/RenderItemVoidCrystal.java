@@ -22,7 +22,7 @@ public class RenderItemVoidCrystal extends TileEntityItemStackRenderer {
         GlStateManager.translate(0.5F, 0.5F, 0.5F);
         GlStateManager.rotate(90.0F, 0.0F, 1.0F, 0.0F);
         GlStateManager.translate(-0.5F, -0.5F, -0.5F);
-        renderer.renderCrystal(EnumFacing.UP, 0.0D, 0.0D, 0.0D, crystal.getCrystalSeed(), 0.0F, crystal.getCrystalColor(), crystal.isMixedCrystal(), true);
+        renderer.renderCrystal(EnumFacing.UP, 0.0D, 0.0D, 0.0D, crystal.getCrystalSeed(), 0.0F, crystal.getCrystalColor(), crystal.isMixedCrystal(), crystal.isPrimalCrystal(), true);
         GlStateManager.popMatrix();
     }
 }

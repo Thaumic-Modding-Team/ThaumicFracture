@@ -50,6 +50,19 @@ public class TileVoidCrystal extends TileEntity {
                 return ((BlockVoidCrystal) block).isMixedCrystal();
             }
         }
+
+        return false;
+    }
+
+    public boolean isPrimalCrystal() {
+        if (world != null) {
+            Block block = world.getBlockState(pos).getBlock();
+
+            if (block instanceof BlockVoidCrystal) {
+                return ((BlockVoidCrystal) block).isPrimalCrystal();
+            }
+        }
+
         return false;
     }
 

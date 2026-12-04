@@ -33,9 +33,10 @@ public class CrystalGenerator extends WorldGenerator {
     private static final int MIN_RADIUS = 1;
     private static final int MAX_RADIUS = 2;
 
-    // Eldritch Crystal Generation
+    // Eldritch/Primal Crystal Generation
     private static final int ELDRITCH_MAX_Y = 32;
     private static final float ELDRITCH_CHANCE = 0.33F;
+    private static final float PRIMAL_CHANCE = 0.1F;
 
     private static final EnumFacing[] FACES = EnumFacing.values();
 
@@ -93,8 +94,10 @@ public class CrystalGenerator extends WorldGenerator {
 
         Block crystal = TABlocks.STRANGE_CRYSTAL;
         Block eldritchCrystal = ModBlocksTF.ELDRITCH_VOID_CRYSTAL;
+        Block primalCrystal = ModBlocksTF.PRIMAL_VOID_CRYSTAL;
         IBlockState crystalState = crystal.getDefaultState();
         IBlockState eldritchState = eldritchCrystal.getDefaultState();
+        IBlockState primalState = primalCrystal.getDefaultState();
         int clusters = getClusterCount(position, rand);
         MutableBlockPos mutable = new MutableBlockPos();
 
@@ -134,6 +137,12 @@ public class CrystalGenerator extends WorldGenerator {
                         if (worldY <= ELDRITCH_MAX_Y && rand.nextFloat() < ELDRITCH_CHANCE) {
                             if (eldritchCrystal.canPlaceBlockOnSide(world, mutable, facing)) {
                                 state = eldritchState;
+
+                                if (rand.nextFloat() < PRIMAL_CHANCE) {
+                                    if (primalCrystal.canPlaceBlockOnSide(world, mutable, facing)) {
+                                        state = primalState;
+                                    }
+                                }
                             }
                         }
 
