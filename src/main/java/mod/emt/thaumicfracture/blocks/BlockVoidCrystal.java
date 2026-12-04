@@ -224,8 +224,8 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
     }
 
     @Override
-    public void getDrops(NonNullList<ItemStack> drops, @NotNull IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
-        drops.add(new ItemStack(this, 1, 0));
+    public void getDrops(@NotNull NonNullList<ItemStack> drops, @NotNull IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
+        //No drops if broken without silk touch
     }
 
     @Override
