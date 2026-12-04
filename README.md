@@ -18,23 +18,44 @@ The Ways Between also features an all new dungeon, the Crusted Chambers. Spawnin
 The following mods have void ore blocks and ore veins registered for their associated ores by default.
 
 - Applied Energistics 2
+  - Certus Quartz
+  - Charged Certus Quartz
 - Ars Magica 2: Rekindled
-- Base Metals (partial)
-- Bewitchment (partial)
-- Biomes O' Plenty
-- Blue Power (partial)
+  - Blue Topaz
+  - Chimerite
+  - Vinteum
+- Biomes O' Plenty (affects mods with the same gems)
+  - Amethyst
+  - Malachite
+  - Peridot
+  - Ruby
+  - Sapphire
+  - Tanzanite
+  - Topaz
+- Common (affects many mods)
+  - Aluminum
+  - Copper
+  - Iridium
+  - Lead
+  - Mithril
+  - Nickel
+  - Osmium
+  - Platinum
+  - Saltpeter
+  - Silver
+  - Sulfur
+  - Tin
+  - Uranium
+  - Zinc
 - Electroblob's Wizardry
-- Embers
+  - Crystal
 - Forestry
-- Galacticraft
-- Industrial Craft 2
-- Immersive Engineering
+  - Apatite
 - Mekanism
-- Metallury (partial)
-- Railcraft (partial)
-- Tech Reborn (partial)
-- Thermal Foundation
-- Tinkers' Construct
+  - Osmium
+- Thaumcraft
+  - Amber
+  - Cinnabar
 
 ---
 
