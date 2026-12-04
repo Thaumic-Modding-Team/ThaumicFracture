@@ -19,7 +19,7 @@ public class BlockVoidMixedCrystal extends BlockVoidCrystal {
     private final boolean isPrimal;
 
     public BlockVoidMixedCrystal(String unlocName) {
-        super(unlocName, 0xFFFFFF, 6L);
+        super(unlocName, 0xFFFFFF, 6L, false);
         this.isPrimal = false;
     }
 

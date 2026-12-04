@@ -32,7 +32,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.registries.IForgeRegistry;
+import thaumcraft.api.blocks.BlocksTC;
 import thecodex6824.thaumicaugmentation.api.block.property.IStarfieldGlassType;
 
 import java.util.Objects;
@@ -126,10 +128,14 @@ public class RegistrarTF {
         });
     }
 
-    /*@SubscribeEvent
-    public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
-        ModRecipesTF.initRecipes(event);
-    }*/
+    public static void registerOreDictionaries() {
+        OreDictionary.registerOre("oreCrystalPrimal", BlocksTC.crystalAir);
+        OreDictionary.registerOre("oreCrystalPrimal", BlocksTC.crystalEarth);
+        OreDictionary.registerOre("oreCrystalPrimal", BlocksTC.crystalEntropy);
+        OreDictionary.registerOre("oreCrystalPrimal", BlocksTC.crystalFire);
+        OreDictionary.registerOre("oreCrystalPrimal", BlocksTC.crystalOrder);
+        OreDictionary.registerOre("oreCrystalPrimal", BlocksTC.crystalWater);
+    }
 
     /*@SubscribeEvent
     public static void onSoundEventRegistry(RegistryEvent.Register<SoundEvent> event) {

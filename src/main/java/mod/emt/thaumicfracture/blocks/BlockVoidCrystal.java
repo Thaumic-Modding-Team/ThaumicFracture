@@ -27,7 +27,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.api.crafting.IInfusionStabiliser;
+import thaumcraft.api.crafting.IInfusionStabiliserExt;
 import thaumcraft.client.fx.FXDispatcher;
 import thaumcraft.client.fx.ParticleEngine;
 import thaumcraft.common.lib.SoundsTC;
@@ -37,8 +37,7 @@ import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.Random;
 
-@SuppressWarnings("deprecation")
-public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfusionStabiliser {
+public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfusionStabiliserExt {
     protected static final AxisAlignedBB DOWN_BOX = new AxisAlignedBB(0.125, 0.25, 0.125, 0.875, 1.0, 0.875);
     protected static final AxisAlignedBB UP_BOX = new AxisAlignedBB(0.125, 0.0, 0.125, 0.875, 0.75, 0.875);
     protected static final AxisAlignedBB NORTH_BOX = new AxisAlignedBB(0.125, 0.125, 0.25, 0.875, 0.875, 1.0);
@@ -48,11 +47,17 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
 
     private final int crystalColor;
     private final long crystalSeed;
+    private final boolean needsSilkTouch;
 
     public BlockVoidCrystal(String unlocName, int color, long seed) {
+        this(unlocName, color, seed, true);
+    }
+
+    public BlockVoidCrystal(String unlocName, int color, long seed, boolean needsSilkTouch) {
         super(MaterialCrystal.CRYSTAL);
         this.crystalColor = color;
         this.crystalSeed = seed;
+        this.needsSilkTouch = needsSilkTouch;
         this.setRegistryName(ThaumicFracture.MOD_ID, unlocName);
         this.setTranslationKey(Objects.requireNonNull(this.getRegistryName()).toString());
         this.setCreativeTab(ThaumicFracture.tabTF);
@@ -83,6 +88,10 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
 
     public boolean isPrimalCrystal() {
         return false;
+    }
+
+    public boolean needsSilkTouch() {
+        return this.needsSilkTouch;
     }
 
     @Override
@@ -118,6 +127,7 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
         return new BlockStateContainer.Builder(this).add(DIRECTION).build();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(DIRECTION, EnumFacing.byIndex(meta));
@@ -154,6 +164,7 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(@NotNull IBlockState state, World world, @NotNull BlockPos pos, @NotNull Block block, @NotNull BlockPos fromPos) {
         if (world.isRemote) {
@@ -169,6 +180,7 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull AxisAlignedBB getBoundingBox(IBlockState state, @NotNull IBlockAccess world, @NotNull BlockPos pos) {
         switch (state.getValue(DIRECTION)) {
@@ -188,17 +200,20 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Nullable
     @Override
     public AxisAlignedBB getCollisionBoundingBox(@NotNull IBlockState state, @NotNull IBlockAccess world, @NotNull BlockPos pos) {
         return NULL_AABB;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull IBlockState withRotation(IBlockState state, Rotation rotation) {
         return state.withProperty(DIRECTION, rotation.rotate(state.getValue(DIRECTION)));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull IBlockState withMirror(IBlockState state, Mirror mirror) {
         return state.withRotation(mirror.toRotation(state.getValue(DIRECTION)));
@@ -215,21 +230,25 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
         return new TileVoidCrystal();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull EnumBlockRenderType getRenderType(@NotNull IBlockState state) {
         return EnumBlockRenderType.ENTITYBLOCK_ANIMATED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(@NotNull IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(@NotNull IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullBlock(@NotNull IBlockState state) {
         return false;
@@ -240,16 +259,19 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isTranslucent(@NotNull IBlockState state) {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull BlockFaceShape getBlockFaceShape(@NotNull IBlockAccess world, @NotNull IBlockState state, @NotNull BlockPos pos, @NotNull EnumFacing face) {
         return BlockFaceShape.UNDEFINED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull EnumPushReaction getPushReaction(@NotNull IBlockState state) {
         return EnumPushReaction.DESTROY;
@@ -263,6 +285,9 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
     @Override
     public void getDrops(@NotNull NonNullList<ItemStack> drops, @NotNull IBlockAccess world, @NotNull BlockPos pos, @NotNull IBlockState state, int fortune) {
         //No drops if broken without silk touch
+        if (!this.needsSilkTouch()) {
+            drops.add(new ItemStack(this, 1, 0));
+        }
     }
 
     @Override
@@ -274,10 +299,14 @@ public class BlockVoidCrystal extends Block implements IDirectionalBlock, IInfus
     protected @NotNull ItemStack getSilkTouchDrop(@NotNull IBlockState state) {
         return new ItemStack(this, 1, 0);
     }
-
     @Override
     public boolean canStabaliseInfusion(World world, BlockPos pos) {
         return true;
+    }
+
+    @Override
+    public float getStabilizationAmount(World world, BlockPos blockPos) {
+        return 0.25F;
     }
 
     @Override

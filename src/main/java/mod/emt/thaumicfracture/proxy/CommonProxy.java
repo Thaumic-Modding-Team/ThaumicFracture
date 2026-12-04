@@ -7,6 +7,7 @@ import mod.emt.thaumicfracture.network.packets.PacketPortalFX;
 import mod.emt.thaumicfracture.network.packets.PacketTeleportFX;
 import mod.emt.thaumicfracture.registry.ModBlocksTF;
 import mod.emt.thaumicfracture.registry.ModDimensionsTF;
+import mod.emt.thaumicfracture.registry.RegistrarTF;
 import mod.emt.thaumicfracture.tiles.TileEldritchPlatformCenter;
 import mod.emt.thaumicfracture.utils.misc.ScanBlockMessage;
 import net.minecraft.util.ResourceLocation;
@@ -24,6 +25,7 @@ public class CommonProxy {
     }
 
     public void init() {
+        RegistrarTF.registerOreDictionaries();
         registerScans();
     }
 

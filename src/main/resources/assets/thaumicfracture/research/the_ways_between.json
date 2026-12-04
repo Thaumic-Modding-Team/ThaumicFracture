@@ -1,6 +1,39 @@
 {
   "entries": [
     {
+      "key": "TF_DECORATIVE_CRYSTALS",
+      "name": "thaumicfracture.research.decorative_crystals.title",
+      "icons": [
+        "thaumicfracture:aer_void_crystal",
+        "thaumicfracture:aqua_void_crystal",
+        "thaumicfracture:ignis_void_crystal",
+        "thaumicfracture:ordo_void_crystal",
+        "thaumicfracture:perditio_void_crystal",
+        "thaumicfracture:terra_void_crystal",
+        "thaumicfracture:vitium_void_crystal",
+        "thaumicfracture:mixed_void_crystal"
+      ],
+      "category": "ELDRITCH",
+      "parents": ["~TF_ELDRITCH_CRYSTALS", "!TF_CRYSTAL_VOID", "!TF_CRYSTAL_PRIMAL"],
+      "meta": ["ROUND", "HIDDEN"],
+      "location": [8, 0],
+      "stages": [
+        {
+          "text": "thaumicfracture.research.decorative_crystals.stage.1",
+          "recipes": [
+            "thaumicfracture:void_crystal_aer",
+            "thaumicfracture:void_crystal_aqua",
+            "thaumicfracture:void_crystal_ignis",
+            "thaumicfracture:void_crystal_ordo",
+            "thaumicfracture:void_crystal_perditio",
+            "thaumicfracture:void_crystal_terra",
+            "thaumicfracture:void_crystal_vitium",
+            "thaumicfracture:void_crystal_mixed"
+          ]
+        }
+      ]
+    },
+    {
       "key": "TF_ELDRITCH_CRYSTALS",
       "name": "thaumicfracture.research.eldritch_crystals.title",
       "icons": [
