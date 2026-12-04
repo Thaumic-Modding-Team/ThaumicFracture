@@ -8,6 +8,8 @@ import net.minecraftforge.common.config.Config;
 public class ConfigHandlerTF {
     @Config.LangKey("config.thaumicfracture:decorations")
     public static final DecorationsConfig decorations = new DecorationsConfig();
+    @Config.LangKey("config.thaumicfracture:encounters")
+    public static final EncounterConfig encounters = new EncounterConfig();
     @Config.LangKey("config.thaumicfracture:settings")
     public static final DimensionSettingsConfig settings = new DimensionSettingsConfig();
     @Config.LangKey("config.thaumicfracture:structures")
@@ -146,6 +148,26 @@ public class ConfigHandlerTF {
         @Config.Name("[00] Dimension Id")
         @Config.Comment("The dimension id for The Ways Between dimension.")
         public int dimensionId = 42;
+    }
+
+    public static class EncounterConfig {
+        @Config.RangeDouble(min = 0, max = 1.0)
+        @Config.Name("Eldritch Crab: Urn Rarity Multiplier")
+        @Config.Comment("The increased chance an Eldritch Crab will spawn when breaking an urn based on urn rarity.")
+        public double eldritchCrabRarityMultiplier = 0.05;
+
+        @Config.RangeDouble(min = 0, max = 1.0)
+        @Config.Name("Eldritch Crab: Depth Multiplier")
+        @Config.Comment("The increased chance an Eldritch Crab will spawn based on dimension depth.")
+        public double eldritchCrabDepthMultiplier = 0.4;
+
+        @Config.RangeDouble(min = 0, max = 1.0)
+        @Config.Name("Primal Wisp: Spawn Chance")
+        @Config.Comment({
+                "The chance a Primal Wisp will spawn instead of a primal pearl when breaking a Primal Void Crystal",
+                "without silk touch."
+        })
+        public double primalWispChance = 0.25;
     }
 
     public static class StructuresConfig {
