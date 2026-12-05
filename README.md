@@ -1,8 +1,8 @@
 # Thaumic Fracture
 
-[![Requires MixinBooter](https://img.shields.io/badge/Requires-MixinBooter-3498db.svg?labelColor=34495e&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/mixin-booter)
-[![Requires Thaumic AugmentationThaumicAPI](https://img.shields.io/badge/Requires-Thaumic_Augmentation-3498db.svg?labelColor=34495e&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/thaumic-augmentation)
-[![Requires ThaumicAPI](https://img.shields.io/badge/Requires-ThaumicAPI-3498db.svg?labelColor=34495e&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/thaumicapi)
+[![Requires MixinBooter](https://img.shields.io/badge/Requires-MixinBooter-593B91.svg?labelColor=241A35&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/mixin-booter)
+[![Requires Thaumic Augmentation](https://img.shields.io/badge/Requires-Thaumic_Augmentation-593B91.svg?labelColor=241A35&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/thaumic-augmentation)
+[![Requires ThaumicAPI](https://img.shields.io/badge/Requires-ThaumicAPI-593B91.svg?labelColor=241A35&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/thaumicapi)
 
 Thaumic Fracture adds a new dimension to the game named The Ways Between. This dimension is a Thaumcraft-themed mining dimension unlocked after journeying into Thaumic Augmentation's Emptiness and conquering an eldritch spire. To access the dimension, craft a Fracture Knife then right-click on a flux rift.
 
