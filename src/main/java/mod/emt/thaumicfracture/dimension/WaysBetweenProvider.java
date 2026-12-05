@@ -59,12 +59,22 @@ public class WaysBetweenProvider extends WorldProvider {
     }
 
     @Override
+    public boolean canBlockFreeze(@NotNull BlockPos pos, boolean byWater) {
+        return false;
+    }
+
+    @Override
     public boolean canDoLightning(@NotNull Chunk chunk) {
         return false;
     }
 
     @Override
     public boolean canDoRainSnowIce(@NotNull Chunk chunk) {
+        return false;
+    }
+
+    @Override
+    public boolean canSnowAt(@NotNull BlockPos pos, boolean checkLight) {
         return false;
     }
 
