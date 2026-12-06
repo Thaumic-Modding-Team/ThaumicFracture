@@ -369,7 +369,7 @@ public class MapGenCrustedChambers extends MapGenBase {
     protected void reserveObelisk(Chamber chamber, Set<BlockPos> occupied) {
         BlockPos hole = getObeliskPosition(chamber);
 
-        for (int y = 0; y <= OBELISK_HEIGHT + 1; y++) {
+        for (int y = 0; y <= OBELISK_HEIGHT + 2; y++) {
             for (int x = -1; x <= 1; x++) {
                 for (int z = -1; z <= 1; z++) {
                     BlockPos pos = hole.add(x, y, z);
@@ -386,13 +386,13 @@ public class MapGenCrustedChambers extends MapGenBase {
     protected void generateObelisk(World world, Chamber chamber) {
         BlockPos hole = getObeliskPosition(chamber);
         BlockPos capstone = hole.up();
-        BlockPos obelisk = capstone.up();
+        BlockPos obelisk = capstone.up(2);
 
         if (!isCrustedStone(world.getBlockState(hole.down()))) {
             return;
         }
 
-        for (int i = 0; i <= OBELISK_HEIGHT + 1; i++) {
+        for (int i = 0; i <= OBELISK_HEIGHT + 2; i++) {
             BlockPos pos = hole.up(i);
 
             if (!world.isBlockLoaded(pos) || !world.isAirBlock(pos)) {
