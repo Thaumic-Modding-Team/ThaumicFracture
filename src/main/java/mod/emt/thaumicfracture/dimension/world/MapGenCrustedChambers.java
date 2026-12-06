@@ -401,7 +401,7 @@ public class MapGenCrustedChambers extends MapGenBase {
         }
 
         world.setBlockState(hole, crustedStone, 2);
-        world.setBlockState(capstone, TABlocks.CAPSTONE.getStateFromMeta(3), 2);
+        world.setBlockState(capstone, TABlocks.CAPSTONE.getStateFromMeta(1), 2);
         IBlockState obeliskState = TABlocks.OBELISK.getDefaultState().withProperty(IObeliskType.OBELISK_TYPE, ObeliskType.ANCIENT);
 
         for (int i = 0; i < OBELISK_HEIGHT; i++) {
