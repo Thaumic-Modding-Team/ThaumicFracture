@@ -1,0 +1,131 @@
+itemGroup.ThaumicFractureTab=Thaumic Fracture
+
+# Blocks
+tile.thaumicfracture:aer_void_crystal.name=Пустотный кристалл воздуха
+tile.thaumicfracture:aqua_void_crystal.name=Пустотный кристалл воды
+tile.thaumicfracture:eldritch_platform_center.name=Центральный камень древней платформы
+tile.thaumicfracture:eldritch_platform.name=Структура древней платформы
+tile.thaumicfracture:eldritch_void_crystal.name=Древний кристалл пустоты
+tile.thaumicfracture:ignis_void_crystal.name=Пустотный кристалл огня
+tile.thaumicfracture:mixed_void_crystal.name=Смешанный пустотный кристалл
+tile.thaumicfracture:ordo_void_crystal.name=Пустотный кристалл порядка
+tile.thaumicfracture:primal_void_crystal.name=Изначальный пустотный кристалл
+tile.thaumicfracture:perditio_void_crystal.name=Пустотный кристалл хаоса
+tile.thaumicfracture:terra_void_crystal.name=Пустотный кристалл земли
+tile.thaumicfracture:vitium_void_crystal.name=Пустотный кристалл искажения
+tile.thaumicfracture:ways_between_starfield.name=Звёздное поле распутья
+
+# Chat
+chat.thaumicfracture:entered_the_ways_between=Путешествие между измерениями.
+chat.thaumicfracture:scanned_primal_crystal=Этот кристалл резонирует со всеми шестью базовыми аспектами. Как любопытно...
+chat.thaumicfracture:scanned_strange_crystal=Этот кристалл содержит незнакомый вид энергии.
+chat.thaumicfracture:scanned_void_crystal=Вы ощущаете большую концентрацию древних энергий внутри этого кристалла.
+chat.thaumicfracture:teleport.lost=Вы заблудились на Распутье. Найдите портал, чтобы выбраться.
+
+# Commands
+command.thaumicfracture:invalid=Использование: /tfrac <reset|reload>
+command.thaumicfracture:reset.copied_ores.success=Загружены стандартные скопированные руды. Перезапустите игру, чтобы изменения вступили в силу.
+command.thaumicfracture:reset.invalid=Использование: /tfrac reset <customOres|oreGen>
+command.thaumicfracture:reset.ore_gen.success=Загружены стандартные настройки генерации руд.
+command.thaumicfracture:reload.invalid=Использование: /tfrac reload <oreGen>
+command.thaumicfracture:reload.ore_gen.success=Настройки генерации руд перезагружены.
+
+# Config
+config.thaumicfracture:crystal_clusters=Кристальные кластеры
+config.thaumicfracture:decorations=Декорации
+config.thaumicfracture:encounters=Встречи
+config.thaumicfracture:settings=Настройки
+config.thaumicfracture:structures=Структуры
+config.thaumicfracture:urns=Урны
+
+# Items
+item.thaumicfracture:fracture_knife.name=Клинок раскола
+
+# -- ORES - VANILLA
+tile.thaumicfracture:void_ore_coal.name=Пустотная угольная руда
+tile.thaumicfracture:void_ore_diamond.name=Пустотная алмазная руда
+tile.thaumicfracture:void_ore_emerald.name=Пустотная изумрудная руда
+tile.thaumicfracture:void_ore_gold.name=Пустотная золотая руда
+tile.thaumicfracture:void_ore_iron.name=Пустотная железная руда
+tile.thaumicfracture:void_ore_lapis_lazuli.name=Пустотная лазуритовая руда
+tile.thaumicfracture:void_ore_quartz.name=Пустотная кварцевая руда
+tile.thaumicfracture:void_ore_redstone.name=Пустотная редстоуновая руда
+
+# -- ORES - THAUMIC FRACTURE
+tile.thaumicfracture:infused_void_stone_aer.name=Пустотная руда воздуха
+tile.thaumicfracture:infused_void_stone_ignis.name=Пустотная руда огня
+tile.thaumicfracture:infused_void_stone_aqua.name=Пустотная руда воды
+tile.thaumicfracture:infused_void_stone_terra.name=Пустотная руда земли
+tile.thaumicfracture:infused_void_stone_ordo.name=Пустотная руда порядка
+tile.thaumicfracture:infused_void_stone_perditio.name=Пустотная руда хаоса
+tile.thaumicfracture:infused_void_stone_vitium.name=Пустотная руда порчи
+
+# -- ORES - APPLIED ENERGISTICS
+tile.thaumicfracture:void_ore_certus_quartz.name=Пустотная руда истинного кварца
+tile.thaumicfracture:void_ore_certus_quartz_charged.name=Пустотная руда заряженного истинного кварца
+
+# -- ORES - ARS MAGICA 2
+tile.thaumicfracture:void_ore_blue_topaz.name=Пустотная руда синего топаза
+tile.thaumicfracture:void_ore_chimerite.name=Пустотная химеритовая руда
+tile.thaumicfracture:void_ore_vinteum.name=Пустотная винтиумовая руда
+
+# -- ORES - EB WIZARDRY
+tile.thaumicfracture:void_ore_magic_crystal.name=Пустотная кристаллическая руда
+
+# -- ORES - FORESTRY
+tile.thaumicfracture:void_ore_apatite.name=Пустотная апатитовая руда
+
+# -- ORES - GEMS
+tile.thaumicfracture:void_ore_amethyst.name=Пустотная аметистовая руда
+tile.thaumicfracture:void_ore_malachite.name=Пустотная малахитовая руда
+tile.thaumicfracture:void_ore_peridot.name=Пустотная перидотовая руда
+tile.thaumicfracture:void_ore_ruby.name=Пустотная рубиновая руда
+tile.thaumicfracture:void_ore_sapphire.name=Пустотная сапфировая руда
+tile.thaumicfracture:void_ore_tanzanite.name=Пустотная танзанитовая руда
+tile.thaumicfracture:void_ore_topaz.name=Пустотная топазовая руда
+
+# -- ORES - METALS
+tile.thaumicfracture:void_ore_aluminum.name=Пустотная алюминиевая руда
+tile.thaumicfracture:void_ore_copper.name=Пустотная медная руда
+tile.thaumicfracture:void_ore_iridium.name=Пустотная иридиевая руда
+tile.thaumicfracture:void_ore_lead.name=Пустотная свинцовая руда
+tile.thaumicfracture:void_ore_mithril.name=Пустотная мифриловая руда
+tile.thaumicfracture:void_ore_nickel.name=Пустотная никелевая руда
+tile.thaumicfracture:void_ore_osmium.name=Пустотная осмиевая руда
+tile.thaumicfracture:void_ore_platinum.name=Пустотная платиновая руда
+tile.thaumicfracture:void_ore_silver.name=Пустотная серебряная руда
+tile.thaumicfracture:void_ore_tin.name=Пустотная оловянная руда
+tile.thaumicfracture:void_ore_uranium.name=Пустотная урановая руда
+tile.thaumicfracture:void_ore_zinc.name=Пустотная цинковая руда
+
+# -- ORES - MISCELLANEOUS
+tile.thaumicfracture:void_ore_saltpeter.name=Пустотная селитряная руда
+tile.thaumicfracture:void_ore_sulfur.name=Пустотная серная руда
+
+# -- ORES - THAUMCRAFT
+tile.thaumicfracture:void_ore_amber.name=Пустотный янтароносный камень
+tile.thaumicfracture:void_ore_cinnabar.name=Пустотная киноварная руда
+
+# Tooltips
+tooltip.thaumicfracture:fracture_knife.creative=ТВОРЧЕСКИЙ РЕЖИМ: ПКМ присев, чтобы войти на Распутье или выйти с него
+
+# Research
+research.m_ENTER_THE_WAYS_BETWEEN.text=Войти на Распутье
+
+thaumicfracture.research.decorative_crystals.title=Декоративные пустотные кристаллы
+thaumicfracture.research.decorative_crystals.title.subtitle=Чистое чудачество
+thaumicfracture.research.decorative_crystals.stage.1=Открытие пустотных кристаллов вдохновило меня на попытку вырастить собственные. К сожалению, мои усилия заставить семя пустоты развиться в одно из таких кристаллических образований не принесли особого успеха. Какое бы влияние Древние ни оказывали на эти семена, для меня это остаётся загадкой.<BR>Однако я обнаружил, что при скрещивании семян пустоты с обычными кристаллами вис можно получить кристаллические образования схожего вида, каждое из которых приобретает цвет своего аспекта.<BR>Хотя у этих кристаллов, похоже, отсутствуют более необычные свойства их природных сородичей, они совершенно безвредны и довольно приятны глазу. Что ещё важнее, их стабильная кристаллическая структура делает их удивительно эффективными для стабилизации наполнений.
+
+thaumicfracture.research.eldritch_crystals.title=Древние кристаллы
+thaumicfracture.research.eldritch_crystals.title.subtitle=Прекрасные, но зловещие...
+thaumicfracture.research.eldritch_crystals.stage.1=Хотя миры Древних кажутся совершенно лишёнными растительности, в них есть свои причудливые кристаллические образования. Я буду записывать сведения обо всех, которые смогу обнаружить во время своих экспедиций.
+thaumicfracture.research.eldritch_crystals.primal_crystal=§lИзначальный кристалл§r<DIV>Я наткнулся на исключительно редкую разновидность пустотного кристалла. Его отдельные осколки постоянно меняют цвет, словно базовые аспекты внутри находятся в состоянии вечного превращения.<BR>Однако в этих кристаллах есть нечто глубоко тревожащее. Я чувствую присутствие могущественной силы, охраняющей их, и мне следует проявлять крайнюю осторожность, если я попытаюсь добыть такой кристалл без Шёлкового касания.
+thaumicfracture.research.eldritch_crystals.strange_crystal=§lСтранный кристалл§r<DIV>Естественное явление в мирах Древних. Они источают крошечные частицы света, а его нейтральный оттенок, похоже, является результатом идеального баланса аспектов.<BR>К сожалению, разрушение этих кристаллов нарушает это хрупкое равновесие, из-за чего они распадаются на осколки. Хотя жаль уничтожать столь завораживающие образования, полученные кусочки могут оказаться весьма полезными в моих исследованиях.
+thaumicfracture.research.eldritch_crystals.void_crystal=§lПустотный кристалл§r<DIV>В более глубоких уголках Распутья я обнаружил гораздо более тёмную разновидность кристаллов.<BR>Вполне вероятно, что именно отсюда происходят те самые семена пустоты, что я ранее извлекал из разломов порчи. Похоже, то, что находится передо мной, является их стадией дальнейшего "роста", так что разрушив эти кристаллы я получу несколько семян пустоты.<BR>Впрочем, чтобы это сделать, для начала потребуется крепкая кирка.
+
+thaumicfracture.research.the_ways_between.title=Путешествие на Распутье
+thaumicfracture.research.the_ways_between.subtitle=У неё нет дна...
+thaumicfracture.research.the_ways_between.stage.1=По одному лишь внешнему виду разломы порчи и пространственные трещины кажутся похожими, но процесс их образования совершенно разный.<BR>Пространственные трещины возникают там, где два мира почти соприкасаются, и являются относительно стабильными.<BR>Разломы порчи же - это нестабильные бреши в реальности, через которые просачивается огромное количество неизвестной энергии.<BR>Если ключом к открытию пространственной трещины был импульс, возможно, он же поможет понять, куда ведут разломы...
+thaumicfracture.research.the_ways_between.stage.2=Этот нож настолько острый, что меня по-настоящему пугает. Само лезвие практически эфемерно.<BR>Будучи использованным как оружие, он прорезает броню так, словно её вовсе не существует.<BR>Остаётся лишь применить его на разломе потока и посмотреть, что произойдёт...
+thaumicfracture.research.the_ways_between.stage.3=В то время как Пустота была... пустой, за неимением лучшего слова, это новое место представляет собой сводящий с ума набор переплетающихся геометрий, который, кажется, тянется бесконечно.<BR>Как бы глубоко я ни спускался, я неизменно нахожу очередную пропасть, уходящую в темноту.<BR>Хотя измерение кажется необитаемым, оно чрезвычайно богато ресурсами. Трудно сказать, образовались ли они здесь естественным образом или просочились откуда-то ещё.
+thaumicfracture.research.the_ways_between.addenda.1=Преодолев первую панику от осознания того, что я не знаю, как выбраться отсюда, я заметил, что нож, с помощью которого я вошёл в разлом, ощущается как-то не так - словно часть его осталась за пределами этого измерения.<BR>Взаимодействие с ножом выпускает поток частиц, указывающих на центр странной структуры.<BR>Возможно, использование ножа на этой платформе станет моим путём домой?
