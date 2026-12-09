@@ -4,6 +4,7 @@ import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.dimension.WaysBetweenProvider;
 import net.minecraft.world.DimensionType;
 import net.minecraftforge.common.DimensionManager;
+import thaumcraft.common.world.biomes.BiomeHandler;
 
 public class ModDimensionsTF {
     public static DimensionType WAYS_BETWEEN;
@@ -11,6 +12,7 @@ public class ModDimensionsTF {
     public static void init() {
         registerDimensionTypes();
         registerDimensions();
+        BiomeHandler.addDimBlacklist(WAYS_BETWEEN.getId(), 0);
     }
 
     private static void registerDimensionTypes() {

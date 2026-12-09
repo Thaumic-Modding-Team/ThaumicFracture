@@ -1,4 +1,8 @@
 # Thaumic Fracture Changelog
+## 1.0.3
+### Fixed
+- Fixed vis crystals generating in The Ways Between.
+---
 ## 1.0.2
 ### Added
 - Added `ru_ru.lang` courtesy of leskovetz.
