@@ -1,4 +1,10 @@
 # Thaumic Fracture Changelog
+## 1.0.2
+### Added
+- Added `ru_ru.lang` courtesy of leskovetz.
+### Changed
+- Eldritch Guardians spawned in The Ways Between will now be visible and stronger, just like in The Emptiness.
+---
 ## 1.0.1
 ### Fixed
 - Fixed snow layers possibly spawning in The Ways Between
