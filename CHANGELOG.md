@@ -1,5 +1,9 @@
 # Thaumic Fracture Changelog
 ## 1.0.3
+### Update Notes
+The minimum version of ThaumicAPI required to run this mod is now v1.3.0.
+### Changed
+- A portion of aura generated in The Ways Between is now flux, this is similar to how it works in The Emptiness.
 ### Fixed
 - Fixed vis crystals generating in The Ways Between.
 ---

@@ -25,7 +25,7 @@ public class ThaumicFracture {
     public static final String MOD_NAME = Tags.MOD_NAME;
     public static final String MOD_VERSION = Tags.VERSION;
     public static final String DEPENDENCIES = "required-after:thaumcraft" +
-            ";required-after:thaumicapi" +
+            ";required-after:thaumicapi@[1.3.0,)" +
             ";required-after:thaumicaugmentation";
 
     public static final String CLIENT_PROXY = "mod.emt.thaumicfracture.proxy.ClientProxy";

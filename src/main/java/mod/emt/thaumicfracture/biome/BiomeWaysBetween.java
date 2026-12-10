@@ -1,5 +1,6 @@
 package mod.emt.thaumicfracture.biome;
 
+import com.invadermonky.thaumicapi.api.biome.ITaintedBiome;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.ChunkPrimer;
@@ -9,7 +10,7 @@ import thecodex6824.thaumicaugmentation.api.block.property.ITAStoneType;
 
 import java.util.Random;
 
-public class BiomeWaysBetween extends Biome {
+public class BiomeWaysBetween extends Biome implements ITaintedBiome {
     public static BiomeProperties properties = new BiomeProperties("The Ways Between");
 
     static {
@@ -43,5 +44,10 @@ public class BiomeWaysBetween extends Biome {
 
     @Override
     public void genTerrainBlocks(@NotNull World world, @NotNull Random rand, @NotNull ChunkPrimer chunkPrimer, int x, int z, double noiseVal) {
+    }
+
+    @Override
+    public float getBaseFluxConcentration() {
+        return 0.2F;
     }
 }
