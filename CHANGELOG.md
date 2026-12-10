@@ -4,6 +4,7 @@
 The minimum version of ThaumicAPI required to run this mod is now v1.3.0.
 ### Changed
 - A portion of aura generated in The Ways Between is now flux, this is similar to how it works in The Emptiness.
+- Taint placed or generated in The Ways Between no longer decay without nearby taint seeds and will always spread.
 ### Fixed
 - Fixed vis crystals generating in The Ways Between.
 ---
