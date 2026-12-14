@@ -5,6 +5,7 @@ import mod.emt.thaumicfracture.blocks.BlockVoidCrystal;
 import mod.emt.thaumicfracture.config.ConfigHandlerTF;
 import mod.emt.thaumicfracture.dimension.world.UrnGenerator;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -23,7 +24,9 @@ public class EncounterEventHandler {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onBlockHarvested(BlockEvent.HarvestDropsEvent event) {
         World world = event.getWorld();
-        if (world.isRemote || world.provider.getDimension() != ConfigHandlerTF.settings.dimensionId || event.getHarvester().capabilities.isCreativeMode || world.getDifficulty() == EnumDifficulty.PEACEFUL) {
+        EntityPlayer harvester = event.getHarvester();
+
+        if (world.isRemote || world.provider.getDimension() != ConfigHandlerTF.settings.dimensionId || harvester == null || harvester.capabilities.isCreativeMode || world.getDifficulty() == EnumDifficulty.PEACEFUL) {
             return;
         }
 
@@ -35,7 +38,7 @@ public class EncounterEventHandler {
             EntityPrimalWisp wisp = new EntityPrimalWisp(world);
             wisp.setLocationAndAngles(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0, 0);
             wisp.onInitialSpawn(world.getDifficultyForLocation(pos), null);
-            wisp.setRevengeTarget(event.getHarvester());
+            wisp.setRevengeTarget(harvester);
             world.spawnEntity(wisp);
         }
     }

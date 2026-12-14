@@ -1,4 +1,8 @@
 # Thaumic Fracture Changelog
+## 1.0.4
+### Fixed
+- Fixed a crash caused by the lack of a null check.
+---
 ## 1.0.3
 ### Update Notes
 The minimum version of ThaumicAPI required to run this mod is now v1.3.0.
