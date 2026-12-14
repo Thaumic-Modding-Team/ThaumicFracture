@@ -1,4 +1,8 @@
 # Thaumic Fracture Changelog
+## 1.0.5
+### Changed
+- Disabled taint spread in The Ways Between.
+---
 ## 1.0.4
 ### Fixed
 - Fixed a crash caused by the lack of a null check.
